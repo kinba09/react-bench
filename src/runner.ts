@@ -39,11 +39,13 @@ async function runTrial(browser: Browser, url: string, scenario: Scenario, index
       trialId: scenario.id, instructions: taskRegistry[scenario.category].instructions, signal: controller.signal,
       input: {
         async click(x, y) {
-          if (controller.signal.aborted || attempted) return;
+          if (controller.signal.aborted || (attempted && scenario.category !== 'multi-step-reaction')) return;
           if (!started) throw new Error('Input is unavailable during preparation.');
           if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x >= 1280 || y >= 720) throw new Error('Click coordinates must be finite viewport CSS pixels.');
+          if (scenario.category === 'multi-step-reaction'
+            && await page.evaluate(() => window.reactBenchEnvironment.snapshot().phase === 'complete')) return;
           attempted = true;
-          const action: ActionRecord = { id: `${scenario.id}/action-1`, type: 'click', x, y,
+          const action: ActionRecord = { id: `${scenario.id}/action-${actions.length + 1}`, type: 'click', x, y,
             submittedAtMs: performance.now(), decisionCompletedAtMs: null,
             dispatchedAtMs: performance.now(), returnedAtMs: null, clock: 'runner-performance' };
           actions.push(action);
@@ -80,6 +82,7 @@ async function runTrial(browser: Browser, url: string, scenario: Scenario, index
     const graded = grade(snapshot.events, scenario);
     return { id: scenario.id, scenario, outcome: graded.outcome,
       ...(graded.conditionOutcome ? { conditionOutcome: graded.conditionOutcome } : {}), events: snapshot.events,
+      ...(graded.multiStepSteps ? { multiStepSteps: graded.multiStepSteps } : {}),
       actions,
       timing: { preparationMs, reactionLatencyMs: graded.reactionLatencyMs, modelProcessingMs: null,
         preparationClock: 'runner-performance', browserTimeOriginMs, runnerClock: 'runner-performance', reactionClock: 'browser-performance',

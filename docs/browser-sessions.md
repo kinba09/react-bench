@@ -1,6 +1,6 @@
 # Scored browser sessions
 
-ReactBench runs the task and records browser events. The agent uses its existing browser or computer tools to observe the page and click. Scored sessions support Visual Reaction, Target Acquisition, Dynamic Tracking, and Inhibitory Control, including go, no-go, and delayed-stop trials.
+ReactBench runs the task and records browser events. The agent uses its existing browser or computer tools to observe the page and click. Scored sessions support Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control (go, no-go, and delayed-stop), and Multi-Step Reaction.
 
 ## Run an agent with its own tools
 
@@ -25,7 +25,7 @@ The agent chooses when to observe and what action to take. If it takes a screens
 ## Session lifecycle
 
 1. **Ready.** The server builds the selected run from its configuration and seed. The page shows the session ID, trial number, level, game rules, relevant reference cues, and a Start button. The browser can preview this state before the timed task begins.
-2. **Active.** The first participant tab to press Start claims the session. Each later trial has its own explicit Start. The browser records preparation separately and then begins the timed game. The first registered game click ends the trial, or the trial ends at the deadline. Inhibitory Control can score correct withholding when time expires.
+2. **Active.** The first participant tab to press Start claims the session. Each later trial has its own explicit Start. The browser records preparation separately and then begins the timed game. A registered game click ends a trial except in Multi-Step Reaction, where each correct cue advances the sequence; the first wrong or early click ends it. Otherwise the trial ends at its deadline. Inhibitory Control can score correct withholding when time expires.
 3. **Between trials.** The result is recorded and the board stops accepting scored input. Wait for the agent's pending observations and actions to settle, check **Pending tool actions have finished**, then choose **Prepare next trial**. The page resets the game and shows the next trial. Its clock starts on the next explicit Start.
 4. **Complete or cancelled.** The final results appear on the page, with links to download the files. **Cancel session** ends scoring and saves only finished trials. Keep the server running for the browser download links. Ctrl+C stops the server and saves a partial report if the run is still open. Use a new session if the active trial tab is reloaded. Cancel the affected session first, since a reload cannot resume or restart that trial.
 
@@ -54,6 +54,23 @@ An invalid trace returns HTTP 400; a participant, trial, lifecycle, readiness, o
 Each browser event includes `trialId`, `type`, `atMs`, `clock`, and `phase`. `atMs` is a `performance.now()` timestamp in milliseconds. The trial records `timing.browserTimeOriginMs` to identify the browser clock. Preparation and Start are recorded as `prepared` and `started`. `activated` records the actual scoring-window onset and deadline. Dynamic Tracking records `phase-transition` for occlusion and reappearance. Delayed-stop trials distinguish the scheduled stop time from an observed `stop-signal`. A terminal `action-registered` event records the click and category-specific hit evidence. An `expired` event records a deadline reached without a scored click. An expired trial can represent successful withholding. The `outcome` and, for Inhibitory Control, `conditionOutcome` determine the score.
 
 Reaction latency is the elapsed browser time from the scoring-window onset to the registered click on a successful response. On Dynamic Tracking levels 4 and 5, the scoring window opens when the objects reappear. Withholding and other outcomes without a valid response have null reaction latency. The session records browser input in `events` and leaves the separate runner `actions` list empty. Model processing time and any unavailable external tool timing stay unknown. The benchmark measures browser software timing.
+
+Multi-Step Reaction uses one activation and five-second deadline per cue. Its scenario has 2, 3, 4, 6, or 8 cues by level. Each click records the current `stepIndex`, cue direction, selected arrow (`objectIndex`), and hit. `multiStepSteps` in trial results reports activation time, action time, step outcome, and successful activation-to-click latency for each cue; cues after a failed step are marked `not-reached`. The whole trial succeeds only when every cue is completed in order. Its total timeout budget includes all step windows and the 350 ms pauses between cues.
+
+## Issue #8 acceptance evidence
+
+The Multi-Step Reaction implementation maps to the full checklist in [issue #8](https://github.com/kinba09/react-bench/issues/8):
+
+| Requirement | Implementation and evidence |
+| --- | --- |
+| 2, 3, 4, 6, and 8 cues; three whole-sequence trials per level | Seeded plan and defaults in the [task registry](../src/registry.ts); replay and plan tests in [multi-step-reaction.test.mjs](../tests/multi-step-reaction.test.mjs). |
+| One cue at a time and five seconds for each response | Browser announces one direction in the visible instruction, displays its remaining time, and advances after each correct arrow. |
+| First wrong or premature click ends the sequence | The browser finishes on the first invalid action; runner input is closed after completion. Runner tests confirm a second correct click cannot recover a first wrong click and an early click ends the sequence. |
+| Trial duration derived from all sequence phases | Scenario response budget sums every five-second step and each 350 ms inter-cue pause. An eight-cue Chromium test takes over 15 seconds and completes without the runner cutting it off. |
+| Per-step activation, click, outcome, and successful latency | `multiStepSteps` is part of `TrialResult`, JSON/JSONL exports, level summaries, and the HTML per-step table. |
+| Success, first error, timeout, cue order, and trial isolation | Runner-to-report and scored native-browser session coverage is in [multi-step-reaction.test.mjs](../tests/multi-step-reaction.test.mjs); the session test follows visible cues without benchmark screenshot capture. |
+
+Scripted participants and the privileged oracle are test/control evidence, not live model-performance results.
 
 | File | Contents |
 | --- | --- |

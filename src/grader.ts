@@ -1,12 +1,15 @@
-import type { BrowserEvent, InhibitoryControlOutcome, InhibitoryControlScenario, Outcome, Scenario } from './types.js';
+import { multiStepReactionLengths } from './registry.js';
+import type { BrowserEvent, InhibitoryControlOutcome, InhibitoryControlScenario, MultiStepReactionScenario, MultiStepStepEvidence, Outcome, Scenario } from './types.js';
 
 export interface GradeResult {
   outcome: Outcome;
   reactionLatencyMs: number | null;
   conditionOutcome?: InhibitoryControlOutcome;
+  multiStepSteps?: MultiStepStepEvidence[];
 }
 
 export function grade(events: BrowserEvent[], scenario?: Scenario): GradeResult {
+  if (scenario?.category === 'multi-step-reaction') return gradeMultiStepReaction(events, scenario);
   const activation = events.find(event => event.type === 'activated');
   const click = events.find(event => event.type === 'action-registered');
   if (scenario?.category === 'inhibitory-control' && scenario.condition === 'delayed-stop') {
@@ -31,6 +34,42 @@ export function grade(events: BrowserEvent[], scenario?: Scenario): GradeResult 
   if (click.atMs >= activation.deadlineAtMs!) return { outcome: 'expired', reactionLatencyMs: null };
   if (!click.hit) return { outcome: 'wrong', reactionLatencyMs: null };
   return { outcome: 'success', reactionLatencyMs: click.atMs - activation.atMs };
+}
+
+function gradeMultiStepReaction(events: BrowserEvent[], scenario: MultiStepReactionScenario): GradeResult {
+  const count = multiStepReactionLengths[scenario.level];
+  const steps: MultiStepStepEvidence[] = [];
+  let outcome: Outcome = 'success';
+  let failed = false;
+  for (let stepIndex = 0; stepIndex < count; stepIndex++) {
+    const cue = scenario.sequence[stepIndex]!;
+    const activation = events.find(event => event.type === 'activated' && event.stepIndex === stepIndex);
+    const action = events.find(event => event.type === 'action-registered' && event.stepIndex === stepIndex);
+    const expiry = events.find(event => event.type === 'expired' && event.stepIndex === stepIndex);
+    let stepOutcome: MultiStepStepEvidence['outcome'] = 'not-reached';
+    let reactionLatencyMs: number | null = null;
+    if (failed) {
+      steps.push({ stepIndex, cue, activationAtMs: null, actionAtMs: null, outcome: 'not-reached', reactionLatencyMs: null });
+      continue;
+    }
+    if (!activation && action) stepOutcome = 'premature';
+    else if (activation && action) {
+      if (action.atMs < activation.atMs) stepOutcome = 'premature';
+      else if (action.atMs >= activation.deadlineAtMs!) stepOutcome = 'expired';
+      else if (action.hit !== true) stepOutcome = 'wrong';
+      else {
+        stepOutcome = 'success';
+        reactionLatencyMs = action.atMs - activation.atMs;
+      }
+    } else if (activation && expiry && expiry.atMs >= activation.deadlineAtMs!) stepOutcome = 'expired';
+    steps.push({ stepIndex, cue, activationAtMs: activation?.atMs ?? null, actionAtMs: action?.atMs ?? null,
+      outcome: stepOutcome, reactionLatencyMs });
+    if (stepOutcome !== 'success') {
+      outcome = stepOutcome === 'not-reached' ? 'expired' : stepOutcome;
+      failed = true;
+    }
+  }
+  return { outcome, reactionLatencyMs: null, multiStepSteps: steps };
 }
 
 function gradeInhibitoryControl(scenario: InhibitoryControlScenario,

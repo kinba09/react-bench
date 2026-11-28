@@ -1,6 +1,6 @@
-import { createPlan, defaultConfig, defaultConfigFor, dynamicTrackingObjectCounts, dynamicTrackingReferenceBandPx, targetAcquisitionObjectsByLevel, taskRegistry, validateConfig } from './registry.js';
+import { createPlan, defaultConfig, defaultConfigFor, dynamicTrackingObjectCounts, dynamicTrackingReferenceBandPx, multiStepDirections, multiStepReactionLengths, targetAcquisitionObjectsByLevel, taskRegistry, validateConfig } from './registry.js';
 import { grade } from './grader.js';
-import type { AcquisitionObjectState, BrowserEnvironment, BrowserEvent, Category, InhibitoryControlScenario, MovingTargetState, Scenario, SceneSnapshot, TargetSymbol, VisualReactionScenario } from './types.js';
+import type { AcquisitionObjectState, BrowserEnvironment, BrowserEvent, Category, InhibitoryControlScenario, MovingTargetState, MultiStepDirection, Scenario, SceneSnapshot, TargetSymbol, VisualReactionScenario } from './types.js';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#arena')!;
 const context = canvas.getContext('2d')!;
@@ -9,6 +9,7 @@ const instruction = document.querySelector<HTMLElement>('#instruction')!;
 const progress = document.querySelector<HTMLElement>('#progress')!;
 const levelLabel = document.querySelector<HTMLElement>('#level-label')!;
 const result = document.querySelector<HTMLElement>('#result')!;
+const attemptLabel = document.querySelector<HTMLElement>('#attempt-label')!;
 const reference = document.querySelector<HTMLElement>('#reference')!;
 const referenceSymbol = document.querySelector<HTMLCanvasElement>('#reference-symbol')!;
 const responseWindowLabel = document.querySelector<HTMLElement>('#window-label')!;
@@ -39,6 +40,7 @@ let animation = 0;
 let keepTargetsHiddenAfterFinish = false;
 let trialComplete: (() => void) | undefined;
 let pointerTrialId: string | undefined;
+let multiStepIndex = 0;
 
 function reactionTargetAt(trial: VisualReactionScenario | InhibitoryControlScenario, rect: DOMRect): SceneSnapshot['target'] {
   return { x: rect.left + rect.width * trial.target.u,
@@ -134,6 +136,41 @@ function drawSymbol(targetContext: CanvasRenderingContext2D, symbol: TargetSymbo
   targetContext.restore();
 }
 
+const directionGlyph: Record<MultiStepDirection, string> = { up: '↑', right: '→', down: '↓', left: '←' };
+function multiStepTargetAt(direction: MultiStepDirection, rect: DOMRect): SceneSnapshot['target'] {
+  const index = multiStepDirections.indexOf(direction);
+  const width = rect.width / multiStepDirections.length;
+  return { x: rect.left + width * (index + 0.5), y: rect.top + rect.height / 2, radius: Math.min(width, rect.height) * 0.42 };
+}
+function drawMultiStep(): void {
+  const rect = canvas.getBoundingClientRect();
+  const pixelRatio = window.devicePixelRatio || 1;
+  const width = Math.round(rect.width * pixelRatio);
+  const height = Math.round(rect.height * pixelRatio);
+  if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  context.clearRect(0, 0, rect.width, rect.height);
+  for (const [index, direction] of multiStepDirections.entries()) {
+    const cellWidth = rect.width / multiStepDirections.length;
+    const x = index * cellWidth;
+    context.fillStyle = '#f8fafc';
+    context.strokeStyle = '#dce4ec';
+    context.lineWidth = 1.5;
+    context.beginPath();
+    context.roundRect(x + 5, 18, cellWidth - 10, rect.height - 36, 12);
+    context.fill();
+    context.stroke();
+    context.fillStyle = '#273443';
+    context.font = '600 52px system-ui, sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillText(directionGlyph[direction], x + cellWidth / 2, rect.height / 2 - 10);
+    context.fillStyle = '#616a76';
+    context.font = '600 12px system-ui, sans-serif';
+    context.fillText(direction.toUpperCase(), x + cellWidth / 2, rect.height / 2 + 43);
+  }
+}
+
 function paintReference(symbol: TargetSymbol): void {
   referenceSymbol.width = 40;
   referenceSymbol.height = 40;
@@ -150,6 +187,12 @@ function acquisitionObjectsAt(scenario: Extract<Scenario, { category: 'target-ac
 
 function draw(nowMs = performance.now()): void {
   const rect = canvas.getBoundingClientRect();
+  if (scenario.category === 'multi-step-reaction') {
+    drawMultiStep();
+    const cue = phase === 'active' ? scenario.sequence[multiStepIndex] : undefined;
+    if (cue) target = multiStepTargetAt(cue, rect);
+    return;
+  }
   const pixelRatio = window.devicePixelRatio || 1;
   const width = Math.round(rect.width * pixelRatio);
   const height = Math.round(rect.height * pixelRatio);
@@ -253,7 +296,8 @@ function finish(message: string): void {
   trialComplete?.();
 }
 function finishExpiredWindow(now: number): void {
-  record('expired', now, { deadlineAtMs: deadline });
+  record('expired', now, { deadlineAtMs: deadline,
+    ...(scenario.category === 'multi-step-reaction' ? { stepIndex: multiStepIndex, cue: scenario.sequence[multiStepIndex] } : {}) });
   const graded = grade(events, scenario);
   const withheld = graded.conditionOutcome === 'withheld' || graded.conditionOutcome === 'stop-withheld';
   result.textContent = withheld ? 'Withheld'
@@ -297,6 +341,14 @@ function frame(): void {
     record('activated', now, { plannedActivationAtMs: plannedActivation, deadlineAtMs: deadline });
     status.textContent = 'Click';
     instruction.textContent = 'Click the star now. The objects keep moving.';
+  } else if (phase === 'waiting' && scenario.category === 'multi-step-reaction' && now >= plannedActivation) {
+    phase = 'active';
+    deadline = now + scenario.stepDurationMs;
+    draw(now);
+    record('activated', now, { plannedActivationAtMs: plannedActivation, deadlineAtMs: deadline,
+      stepIndex: multiStepIndex, cue: scenario.sequence[multiStepIndex]! });
+    status.textContent = `Step ${multiStepIndex + 1} of ${scenario.sequence.length} · ${directionGlyph[scenario.sequence[multiStepIndex]!]}`;
+    instruction.textContent = `Click the ${scenario.sequence[multiStepIndex]} arrow within five seconds.`;
   } else if (phase === 'waiting' && now >= plannedActivation) {
     phase = 'active';
     if (scenario.category === 'dynamic-tracking') motionStartedAtMs = now;
@@ -351,20 +403,30 @@ function frame(): void {
       }
     } else if (scenario.category === 'inhibitory-control' && phase === 'active') {
       updateInhibitoryCountdown(scenario, now);
+    } else if (scenario.category === 'multi-step-reaction' && phase === 'active') {
+      const remaining = Math.max(0, Math.ceil((deadline - now) / 1000));
+      if (remaining !== lastCountdownSecond) {
+        status.textContent = `Step ${multiStepIndex + 1} of ${scenario.sequence.length} · ${directionGlyph[scenario.sequence[multiStepIndex]!]} · ${remaining} s`;
+        lastCountdownSecond = remaining;
+      }
     }
     animation = requestAnimationFrame(frame);
   }
 }
 
-function describeTask(category: Category, responseWindowMs: number): void {
+function describeTask(category: Category, responseWindowMs: number, stepCount?: number, stepDurationMs?: number): void {
   const task = taskRegistry[category];
   document.querySelector<HTMLElement>('#rules')!.textContent = task.instructions;
-  responseWindowLabel.textContent = category === 'target-acquisition' ? 'Time limit' : category === 'dynamic-tracking' ? 'Click window' : 'Response window';
-  document.querySelector<HTMLElement>('#window')!.textContent = `${responseWindowMs / 1000} s`;
+  responseWindowLabel.textContent = category === 'multi-step-reaction' ? 'Time per step'
+    : category === 'target-acquisition' ? 'Time limit' : category === 'dynamic-tracking' ? 'Click window' : 'Response window';
+  document.querySelector<HTMLElement>('#window')!.textContent = category === 'multi-step-reaction'
+    ? `${(stepDurationMs ?? responseWindowMs) / 1000} s per cue${stepCount ? ` · ${stepCount} cues` : ''}` : `${responseWindowMs / 1000} s`;
+  attemptLabel.textContent = category === 'multi-step-reaction' ? 'One click per cue' : 'One attempt';
   categoryTitle.textContent = task.title;
   categorySubtitle.textContent = category === 'target-acquisition'
     ? 'Match the reference symbol. Choose once.' : category === 'dynamic-tracking' ? 'Track the star as it moves among distractors.'
-      : category === 'inhibitory-control' ? 'Click on green. Withhold on red.' : 'Wait for green. Make one precise click.';
+      : category === 'inhibitory-control' ? 'Click on green. Withhold on red.'
+        : category === 'multi-step-reaction' ? 'Follow each direction cue in order before its timer expires.' : 'Wait for green. Make one precise click.';
   document.title = `${task.title} · ReactBench`;
 }
 
@@ -373,6 +435,7 @@ const environment: BrowserEnvironment = {
     pointerTrialId = undefined;
     cancelAnimationFrame(animation);
     scenario = next;
+    multiStepIndex = 0;
     phase = 'prepared';
     events = [];
     motionStartedAtMs = null;
@@ -388,11 +451,14 @@ const environment: BrowserEnvironment = {
     progress.textContent = `Trial ${index} of ${total}`;
     levelLabel.textContent = `Level ${scenario.level}`;
     result.textContent = '—';
-    describeTask(scenario.category, scenario.category === 'dynamic-tracking' ? scenario.clickWindowMs : scenario.responseWindowMs);
+    describeTask(scenario.category, scenario.category === 'dynamic-tracking' ? scenario.clickWindowMs : scenario.responseWindowMs,
+      scenario.category === 'multi-step-reaction' ? scenario.sequence.length : undefined,
+      scenario.category === 'multi-step-reaction' ? scenario.stepDurationMs : undefined);
     canvas.classList.toggle('acquisition', scenario.category === 'target-acquisition');
     canvas.setAttribute('aria-label', scenario.category === 'target-acquisition'
       ? 'Choose the symbol that matches the reference.' : scenario.category === 'dynamic-tracking' ? 'Click the moving star shown in the reference.'
-        : scenario.category === 'inhibitory-control' ? 'Respond to green cues and withhold from red cues.' : 'Click the circular target only after it turns green.');
+        : scenario.category === 'inhibitory-control' ? 'Respond to green cues and withhold from red cues.'
+          : scenario.category === 'multi-step-reaction' ? 'Click the arrow that matches each cue.' : 'Click the circular target only after it turns green.');
     reference.hidden = scenario.category !== 'target-acquisition';
     if (scenario.category === 'target-acquisition') paintReference(scenario.reference.symbol);
     draw();
@@ -423,6 +489,12 @@ const environment: BrowserEnvironment = {
       record('started', now, { plannedActivationAtMs: plannedActivation });
       status.textContent = 'Ready';
       instruction.textContent = 'Wait for the cue. Green means click; red means withhold.';
+    } else if (scenario.category === 'multi-step-reaction') {
+      phase = 'waiting';
+      plannedActivation = now + scenario.initialDelayMs;
+      record('started', now, { plannedActivationAtMs: plannedActivation });
+      status.textContent = `Get ready · ${scenario.sequence.length} steps`;
+      instruction.textContent = 'Watch for one arrow cue, then click its matching arrow. Each cue has five seconds.';
     } else {
       phase = 'waiting';
       plannedActivation = now + scenario.initialDelayMs;
@@ -436,6 +508,12 @@ const environment: BrowserEnvironment = {
   },
   snapshot() {
     const nowMs = performance.now();
+    if (scenario.category === 'multi-step-reaction') {
+      const cue = phase === 'active' ? scenario.sequence[multiStepIndex] : undefined;
+      const rect = canvas.getBoundingClientRect();
+      return structuredClone({ trialId: scenario.id, phase, nowMs, target: cue ? multiStepTargetAt(cue, rect) : target,
+        objects: [], reference: null, events, ...(cue ? { cue, stepIndex: multiStepIndex } : {}) });
+    }
     if (scenario.category === 'dynamic-tracking') {
       const moving = movingTargetsAt(nowMs);
       const requiredTargetId = scenario.requiredTargetId;
@@ -470,6 +548,37 @@ document.addEventListener('click', event => {
   const now = performance.now();
   if (phase === 'active' && now >= deadline) {
     finishExpiredWindow(now);
+    return;
+  }
+  if (scenario.category === 'multi-step-reaction') {
+    const rect = canvas.getBoundingClientRect();
+    const inArrowRow = event.clientY >= rect.top + 18 && event.clientY < rect.bottom - 18
+      && event.clientX >= rect.left && event.clientX < rect.right;
+    const targetIndex = inArrowRow
+      ? Math.floor((event.clientX - rect.left) / (rect.width / multiStepDirections.length)) : -1;
+    const cue = scenario.sequence[multiStepIndex]!;
+    const hit = phase === 'active' && targetIndex >= 0 && multiStepDirections[targetIndex] === cue;
+    record('action-registered', now, { x: event.clientX, y: event.clientY, hit, inputTrusted: event.isTrusted,
+      objectIndex: targetIndex, stepIndex: multiStepIndex, cue });
+    const graded = grade(events, scenario);
+    const stepOutcome = graded.multiStepSteps?.[multiStepIndex]?.outcome ?? graded.outcome;
+    if (stepOutcome !== 'success') {
+      result.textContent = `Step ${multiStepIndex + 1} · ${stepOutcome}`;
+      finish(stepOutcome === 'premature' ? 'Too early. Wait for the next arrow cue.'
+        : stepOutcome === 'expired' ? 'The cue timed out. Sequence failed.' : 'Incorrect arrow. Sequence failed.');
+      return;
+    }
+    if (multiStepIndex === scenario.sequence.length - 1) {
+      result.textContent = `${scenario.sequence.length} / ${scenario.sequence.length} steps`;
+      finish('Sequence complete.');
+      return;
+    }
+    multiStepIndex++;
+    phase = 'waiting';
+    plannedActivation = now + scenario.interStepDelayMs;
+    status.textContent = `Step ${multiStepIndex + 1} of ${scenario.sequence.length} · Next cue…`;
+    instruction.textContent = 'Wait for the next arrow cue.';
+    draw(now);
     return;
   }
   if (scenario.category === 'visual-reaction' || scenario.category === 'inhibitory-control') {
@@ -532,6 +641,7 @@ function updatePracticeLevels(): void {
     const seconds = defaultConfig.responseWindowsMs[level - 1]! / 1000;
     option.textContent = category === 'target-acquisition' ? `Level ${level} · ${targetAcquisitionObjectsByLevel[level - 1]} objects`
       : category === 'dynamic-tracking' ? `Level ${level} · ${dynamicTrackingObjectCounts[level as keyof typeof dynamicTrackingObjectCounts]} moving ${level === 1 ? 'object' : 'objects'}`
+      : category === 'multi-step-reaction' ? `Level ${level} · ${multiStepReactionLengths[level as keyof typeof multiStepReactionLengths]} cues`
       : `Level ${level} · ${seconds} ${seconds === 1 ? 'second' : 'seconds'}`;
     return option;
   }));

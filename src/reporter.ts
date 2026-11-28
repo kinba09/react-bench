@@ -12,6 +12,9 @@ function median(values: number[]): number | null {
 function responseTimes(trials: TrialResult[]): number[] {
   return trials.flatMap(trial => trial.timing.reactionLatencyMs === null ? [] : [trial.timing.reactionLatencyMs]);
 }
+function multiStepResponseTimes(trials: TrialResult[]): number[] {
+  return trials.flatMap(trial => trial.multiStepSteps?.flatMap(step => step.reactionLatencyMs === null ? [] : [step.reactionLatencyMs]) ?? []);
+}
 function summarizeInhibitoryCondition(trials: TrialResult[], condition: InhibitoryControlCondition) {
   const group = trials.filter(trial => trial.scenario.category === 'inhibitory-control' && trial.scenario.condition === condition);
   return { condition, total: group.length,
@@ -33,8 +36,22 @@ export function summarize(trials: TrialResult[], category: Category = 'visual-re
       .map(condition => summarizeInhibitoryCondition(inhibitoryTrials.filter(trial => trial.scenario.level === level), condition)) })),
     outcomes: inhibitoryOutcomes,
   } : undefined;
+  const multiStepTrials = trials.filter(trial => trial.scenario.category === 'multi-step-reaction');
+  const multiStepReaction = category === 'multi-step-reaction' ? {
+    byStep: [...new Set(multiStepTrials.map(trial => trial.scenario.level))].sort().flatMap(level => {
+      const stepCount = Math.max(...multiStepTrials.filter(trial => trial.scenario.level === level)
+        .map(trial => trial.scenario.category === 'multi-step-reaction' ? trial.scenario.sequence.length : 0));
+      return Array.from({ length: stepCount }, (_, stepIndex) => {
+        const steps = multiStepTrials.flatMap(trial => trial.scenario.category === 'multi-step-reaction' && trial.scenario.level === level
+          ? trial.multiStepSteps?.filter(step => step.stepIndex === stepIndex) ?? [] : []);
+        return { level: level as Level, stepIndex: stepIndex + 1, total: steps.length,
+          correct: steps.filter(step => step.outcome === 'success').length,
+          medianReactionLatencyMs: median(steps.flatMap(step => step.reactionLatencyMs === null ? [] : [step.reactionLatencyMs])) };
+      });
+    }),
+  } : undefined;
   return { category, total: trials.length, correct, completionRate: trials.length ? correct / trials.length : 0,
-    medianReactionLatencyMs: median(responseTimes(trials)),
+    medianReactionLatencyMs: median(category === 'multi-step-reaction' ? multiStepResponseTimes(trials) : responseTimes(trials)),
     p95: { value: null, status: 'insufficient-samples' },
     failures: { premature: trials.filter(x => x.outcome === 'premature').length,
       wrong: trials.filter(x => x.outcome === 'wrong').length, expired: trials.filter(x => x.outcome === 'expired').length },
@@ -42,10 +59,13 @@ export function summarize(trials: TrialResult[], category: Category = 'visual-re
       const group = trials.filter(trial => trial.scenario.level === level);
       const scenario = group[0]?.scenario;
       return { level: level as Level, total: group.length,
-        correct: group.filter(x => x.outcome === 'success').length, medianReactionLatencyMs: median(responseTimes(group)),
-        objectsPerTrial: scenario?.category === 'target-acquisition' || scenario?.category === 'dynamic-tracking' ? scenario.objects.length : null };
+        correct: group.filter(x => x.outcome === 'success').length,
+        medianReactionLatencyMs: median(category === 'multi-step-reaction' ? multiStepResponseTimes(group) : responseTimes(group)),
+        objectsPerTrial: scenario?.category === 'target-acquisition' || scenario?.category === 'dynamic-tracking' ? scenario.objects.length : null,
+        ...(scenario?.category === 'multi-step-reaction' ? { sequenceLength: scenario.sequence.length } : {}) };
     }),
     ...(inhibitoryControl ? { inhibitoryControl } : {}),
+    ...(multiStepReaction ? { multiStepReaction } : {}),
   };
 }
 const escape = (value: unknown): string => String(value).replace(/[&<>"']/g, character => ({
@@ -98,13 +118,17 @@ export function renderReport(report: RunReport): string {
   const dynamicTracking = report.category === 'dynamic-tracking';
   const showObjectCounts = targetAcquisition || dynamicTracking;
   const inhibitory = report.category === 'inhibitory-control';
+  const multiStep = report.category === 'multi-step-reaction';
   const categoryTitle = taskRegistry[report.category].title;
   const crowdingNote = targetAcquisition
     ? `One matching shape among static objects. Each object is ${report.environment.acquisitionObjectSizePx} CSS pixels in diameter; response limit is 10 seconds.`
     : dynamicTracking ? `Click the moving star among 1, 5, 15, 30, or 60 objects. Levels 4–5 add a 1.5-second Watch phase and a level-specific Hidden phase. Radius: ${report.environment.targetRadiusPx} CSS px; speed: ${report.environment.movementSpeedPxPerSecond} CSS px/s. Timing starts when the target reappears.`
     : inhibitory ? 'Go cues require one correct click. No-go and delayed-stop trials require withholding every click. Delayed-stop trials start green and then show a red stop cue.'
-      : 'A single target changes from red to green, with response windows that shorten by level.';
+      : multiStep ? 'Follow the ordered direction cues. Each step has a five-second response window. The first early or incorrect click fails the sequence.'
+        : 'A single target changes from red to green, with response windows that shorten by level.';
   const inhibitoryResults = renderInhibitoryResults(report);
+  const multiStepResults = multiStep ? `<h2>Step summary</h2><div class="scroll"><table><thead><tr><th>Level</th><th>Step</th><th>Successful / recorded</th><th>Valid response median</th></tr></thead><tbody>${(report.summary.multiStepReaction?.byStep ?? []).map(step => `<tr><td>${step.level}</td><td>${step.stepIndex}</td><td>${step.correct} / ${step.total}</td><td>${duration(step.medianReactionLatencyMs)}</td></tr>`).join('')}</tbody></table></div>
+<h2>Per-step responses</h2><div class="scroll"><table><thead><tr><th>Trial</th><th>Step</th><th>Cue</th><th>Step result</th><th>Activation to click</th></tr></thead><tbody>${report.trials.flatMap(trial => (trial.multiStepSteps ?? []).map(step => `<tr><td>${escape(trial.id)}</td><td>${step.stepIndex + 1}</td><td>${escape(step.cue)}</td><td>${escape(step.outcome)}</td><td>${duration(step.reactionLatencyMs)}</td></tr>`)).join('')}</tbody></table></div>` : '';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReactBench · ${categoryTitle} results</title><style>
 body{font:15px/1.6 system-ui,sans-serif;color:#20252e;background:#f5f6f8;max-width:1080px;margin:48px auto;padding:0 24px}h1{font-size:32px;letter-spacing:-.03em}h2{margin-top:36px;font-size:20px}p{max-width:75ch}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #dce0e5}th{font-size:12px}code{overflow-wrap:anywhere}details{margin-top:24px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.scroll{overflow-x:auto}.note{padding:18px;background:#fff}dt{color:#616a76}dd{margin:0 0 12px}a{color:#245b8b;text-underline-offset:3px}
@@ -114,7 +138,8 @@ body{font:15px/1.6 system-ui,sans-serif;color:#20252e;background:#f5f6f8;max-wid
 <p>Run status: ${report.status}. Recorded ${report.trials.length} of ${report.plannedTrials} planned trials. Cancelled runs are incomplete.</p>
 <p><strong>${report.summary.correct} / ${report.summary.total}</strong> correct · ${inhibitory ? 'Valid go-response' : 'Successful-response'} median: ${duration(report.summary.medianReactionLatencyMs)} · P95: insufficient samples (unavailable in this initial slice).</p>
 <p>${inhibitory ? 'Latency includes successful go responses only. Withholding has no click time and receives no reaction latency.' : 'Median includes successful responses only.'} Failures remain in the counts. Timings measure software activation to browser input registration, not physical display onset.</p>
-<h2>By difficulty</h2><div class="scroll"><table><thead><tr><th>Level</th>${showObjectCounts ? '<th>Objects</th>' : ''}<th>Correct / total</th><th>Successful-response median</th></tr></thead><tbody>${report.summary.byLevel.map(level => `<tr><td>${level.level}</td>${showObjectCounts ? `<td>${level.objectsPerTrial ?? 'Unavailable'}</td>` : ''}<td>${level.correct} / ${level.total}</td><td>${duration(level.medianReactionLatencyMs)}</td></tr>`).join('')}</tbody></table></div>
+<h2>By difficulty</h2><div class="scroll"><table><thead><tr><th>Level</th>${showObjectCounts ? '<th>Objects</th>' : ''}${multiStep ? '<th>Sequence length</th>' : ''}<th>Correct / total</th><th>${multiStep ? 'Valid step median' : 'Successful-response median'}</th></tr></thead><tbody>${report.summary.byLevel.map(level => `<tr><td>${level.level}</td>${showObjectCounts ? `<td>${level.objectsPerTrial ?? 'Unavailable'}</td>` : ''}${multiStep ? `<td>${level.sequenceLength ?? 'Unavailable'}</td>` : ''}<td>${level.correct} / ${level.total}</td><td>${duration(level.medianReactionLatencyMs)}</td></tr>`).join('')}</tbody></table></div>
+${multiStepResults}
 ${inhibitoryResults}
 <h2>Failures</h2><p>Premature: ${report.summary.failures.premature} · ${targetAcquisition ? 'Wrong choice' : 'Wrong target'}: ${report.summary.failures.wrong} · Expired: ${report.summary.failures.expired}</p>
 <h2>Individual trials</h2><div class="scroll"><table><thead><tr><th>Trial</th><th>Level</th>${inhibitory ? '<th>Condition</th>' : ''}${showObjectCounts ? '<th>Objects</th>' : ''}<th>Outcome</th><th>Response</th></tr></thead><tbody>${report.trials.map(trial => `<tr><td>${escape(trial.id)}</td><td>${trial.scenario.level}</td>${inhibitory && trial.scenario.category === 'inhibitory-control' ? `<td>${trial.scenario.condition}</td>` : ''}${showObjectCounts ? `<td>${trial.scenario.category === 'target-acquisition' || trial.scenario.category === 'dynamic-tracking' ? trial.scenario.objects.length : '—'}</td>` : ''}<td>${escape(trial.conditionOutcome ?? trial.outcome)}</td><td>${duration(trial.timing.reactionLatencyMs)}</td></tr>`).join('')}</tbody></table></div>

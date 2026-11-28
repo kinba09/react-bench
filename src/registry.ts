@@ -1,4 +1,4 @@
-import type { BenchmarkConfig, Category, DynamicTrackingConfig, DynamicTrackingLevel, InhibitoryControlConfig, InhibitoryControlCondition, InhibitoryControlScenario, Level, MovingObject, Scenario, TargetAcquisitionConfig, TargetSymbol, VisualReactionConfig } from './types.js';
+import type { BenchmarkConfig, Category, DynamicTrackingConfig, DynamicTrackingLevel, InhibitoryControlConfig, InhibitoryControlCondition, InhibitoryControlScenario, Level, MovingObject, MultiStepDirection, MultiStepReactionConfig, MultiStepReactionScenario, Scenario, TargetAcquisitionConfig, TargetSymbol, VisualReactionConfig } from './types.js';
 
 export const defaultConfig: VisualReactionConfig = {
   category: 'visual-reaction', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5],
@@ -19,6 +19,14 @@ export const defaultInhibitoryControlConfig: InhibitoryControlConfig = {
   trialsPerLevel: 1, initialDelayMs: [1000, 4000],
   responseWindowsMs: [5000, 4000, 3000, 2000, 1000],
 };
+export const defaultMultiStepReactionConfig: MultiStepReactionConfig = {
+  category: 'multi-step-reaction', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5], trialsPerLevel: 3,
+  initialDelayMs: [1000, 4000],
+};
+export const multiStepReactionLengths: Record<Level, number> = { 1: 2, 2: 3, 3: 4, 4: 6, 5: 8 };
+export const multiStepReactionStepDurationMs = 5000 as const;
+export const multiStepReactionInterStepDelayMs = 350 as const;
+export const multiStepDirections: readonly MultiStepDirection[] = ['up', 'right', 'down', 'left'];
 export const inhibitoryControlConditions = ['go', 'no-go', 'delayed-stop'] as const satisfies readonly InhibitoryControlCondition[];
 const nominalStopDelaysMs: Record<Level, number> = { 1: 100, 2: 250, 3: 400, 4: 550, 5: 700 };
 export const dynamicTrackingTargetRadiusPx = 24;
@@ -47,11 +55,17 @@ export const inhibitoryControl = {
   title: 'Inhibitory Control',
   instructions: 'Click once on green and withhold on red. Some trials start green and switch to a red stop cue. On those trials, withhold for the entire response window.',
 };
+export const multiStepReaction = {
+  id: 'multi-step-reaction' as const,
+  title: 'Multi-Step Reaction',
+  instructions: 'Follow the direction cues in order. Click the matching arrow once for each cue. Each cue has five seconds; the first incorrect, early, or missed response ends the sequence.',
+};
 export const taskRegistry = {
   'visual-reaction': visualReaction,
   'target-acquisition': targetAcquisition,
   'dynamic-tracking': dynamicTracking,
   'inhibitory-control': inhibitoryControl,
+  'multi-step-reaction': multiStepReaction,
 } satisfies Record<Category, { id: Category; title: string; instructions: string }>;
 
 export const targetAcquisitionObjectsByLevel = [6, 16, 36, 64, 100] as const;
@@ -81,6 +95,7 @@ function opaqueTrialId(seed: string): string {
 }
 
 export function defaultConfigFor(category: Category): BenchmarkConfig {
+  if (category === 'multi-step-reaction') return structuredClone(defaultMultiStepReactionConfig);
   if (category === 'dynamic-tracking') return structuredClone(defaultDynamicTrackingConfig);
   if (category === 'inhibitory-control') return structuredClone(defaultInhibitoryControlConfig);
   return category === 'visual-reaction' ? structuredClone(defaultConfig) : structuredClone(targetAcquisitionConfig);
@@ -90,7 +105,7 @@ export function validateConfig(input: unknown): BenchmarkConfig {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Configuration must be an object.');
   const config = input as Record<string, unknown>;
   const category = config.category;
-  if (category !== 'visual-reaction' && category !== 'target-acquisition' && category !== 'dynamic-tracking' && category !== 'inhibitory-control') throw new Error('category must be visual-reaction, target-acquisition, dynamic-tracking, or inhibitory-control.');
+  if (category !== 'visual-reaction' && category !== 'target-acquisition' && category !== 'dynamic-tracking' && category !== 'inhibitory-control' && category !== 'multi-step-reaction') throw new Error('category must be visual-reaction, target-acquisition, dynamic-tracking, inhibitory-control, or multi-step-reaction.');
   const keys = ['category', 'seed', 'levels', 'trialsPerLevel',
     'initialDelayMs', ...(category === 'visual-reaction' || category === 'inhibitory-control' ? ['responseWindowsMs'] : category === 'dynamic-tracking' ? ['clickWindowMs'] : []),
     ...(category === 'inhibitory-control' ? ['conditions'] : [])];
@@ -195,6 +210,16 @@ export function createPlan(input: BenchmarkConfig): Scenario[] {
           watchDurationMs: level >= 4 ? dynamicTrackingWatchDurationMs : 0,
           hiddenDurationMs: level >= 4 ? dynamicTrackingHiddenDurationMs[level as 4 | 5] : 0,
           requiredTargetId: 'required-star', objects: createMovingObjects(seed, dynamicTrackingObjectCounts[level as DynamicTrackingLevel]) });
+      } else if (config.category === 'multi-step-reaction') {
+        const sequenceRandom = randomFrom(`${seed}/sequence`);
+        const sequence = Array.from({ length: multiStepReactionLengths[level] }, () =>
+          multiStepDirections[Math.floor(sequenceRandom() * multiStepDirections.length)]!);
+        const stepBudget = multiStepReactionLengths[level] * multiStepReactionStepDurationMs
+          + (multiStepReactionLengths[level] - 1) * multiStepReactionInterStepDelayMs;
+        const trial: MultiStepReactionScenario = { id: `multi-step-reaction-l${level}-t${repetition}`, category: 'multi-step-reaction',
+          seed, level, repetition, initialDelayMs, responseWindowMs: stepBudget, sequence,
+          stepDurationMs: multiStepReactionStepDurationMs, interStepDelayMs: multiStepReactionInterStepDelayMs };
+        trials.push(trial);
       } else if (config.category === 'target-acquisition') {
         trials.push(createTargetAcquisitionTrial(seed, level as Level, repetition, initialDelayMs));
       } else if (config.category === 'inhibitory-control') {
