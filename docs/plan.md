@@ -4,7 +4,7 @@
 
 ReactBench opens or serves a benchmark game in a browser. Agents work on that page through their own browser/computer tools. ReactBench owns rules, seeded scheduling, deadlines, browser-registered events, deterministic grading, and exports. Agents own observation and task input. Remove the benchmark-owned screenshot feed, continuous sampler requirement, fixed screenshot cadence, and mandatory screenshot/action MCP bridge from external-agent evaluation.
 
-Visual Reaction, Target Acquisition, Dynamic Tracking, and Inhibitory Control support scored browser sessions with explicit preparation and start controls, native-tool input, cancellation, and result exports. The merged browser-session work is documented in the [session guide](browser-sessions.md). [Native timing validation](timing-validation.md) maps all #10 criteria to implementation and tests. Continuous screenshot capture has been removed from both sessions and the separately labelled offline oracle.
+Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control, and Temporal Decision-Making support scored browser sessions with explicit preparation and start controls, native-tool input, cancellation, and result exports. The merged browser-session work is documented in the [session guide](browser-sessions.md). [Native timing validation](timing-validation.md) maps all #10 criteria to implementation and tests. Continuous screenshot capture has been removed from both sessions and the separately labelled offline oracle.
 
 ## Scored sessions delivered
 
@@ -13,6 +13,7 @@ Visual Reaction, Target Acquisition, Dynamic Tracking, and Inhibitory Control su
 - Target Acquisition sessions use the existing five levels and seeded boards. The report records each level's object count, outcomes, and reaction latency for successful picks.
 - Dynamic Tracking sessions use all five levels. At levels 4 and 5, the report records Watch, Hidden, and Click phases and measures reaction latency from reappearance.
 - Inhibitory Control sessions report go responses, no-go withholding, and delayed-stop outcomes, including clicks before or after the stop signal.
+- Temporal Decision-Making uses 4, 3, 2, 1, and 0.5-second valid intervals. Browser sessions and offline reports retain early, valid, late, and omitted outcomes plus signed and absolute error from the actual window center, or the scheduled center for clicks before activation.
 - The participant claims the session on Start. Before preparing the next trial, the participant confirms that pending tool actions have finished. The clock for that trial waits for Start.
 - Completed traces are submitted once, retries are idempotent, and export failures offer Retry. Cancellation writes an explicitly incomplete report.
 - Schema 2 removes required screenshots/capture cadence. Actual per-trial display settings are exported; native-tool dispatch/model timing is not invented.
@@ -20,7 +21,7 @@ Visual Reaction, Target Acquisition, Dynamic Tracking, and Inhibitory Control su
 
 ## Next priorities
 
-1. **Complete game coverage — [#8](https://github.com/kinba09/react-bench/issues/8) and [#9](https://github.com/kinba09/react-bench/issues/9).** Add Multi-Step Reaction and Temporal Decision-Making with their browser-event metrics. Delayed-stop [#7](https://github.com/kinba09/react-bench/issues/7) works in scored sessions, practice, and the offline oracle.
+1. **Complete game coverage — [#8](https://github.com/kinba09/react-bench/issues/8).** Add Multi-Step Reaction with per-step browser-event metrics. Temporal Decision-Making is implemented in #9; delayed-stop [#7](https://github.com/kinba09/react-bench/issues/7) works in scored sessions, practice, and the offline oracle.
 2. **Validate real clients — [#12](https://github.com/kinba09/react-bench/issues/12) and [#13](https://github.com/kinba09/react-bench/issues/13).** Demonstrate Codex CLI and Claude Code playing through their own browser/computer tools. Document supported connection, authentication, reset, and cancellation setup. Record evidence from actual client runs before claiming support.
 
    The local Codex CLI smoke attempt authenticated and reached its configured tools, but browser transport and native-app permissions failed before Start. See [the recorded evidence and repeat procedure](codex-cli-smoke.md).
@@ -31,7 +32,7 @@ Visual Reaction, Target Acquisition, Dynamic Tracking, and Inhibitory Control su
 Agree on the session/trial lifecycle and event/result schema before concurrent implementations. Share session/trial IDs, readiness/start/complete/cancel states, browser event clocks, export shape, and metadata for the external tool setup. No observation buffer or screenshot rate belongs in the required session contract.
 
 - **Native timing validation (#10)** builds on the merged session contract in #11. Its acceptance evidence is in [the timing guide](timing-validation.md).
-- **Game work (#8/#9)** uses the shared session and timing contract. Game changes own scenarios, rendering, events, and grading. Coordinate shared type and report changes between branches.
+- **Game work (#8)** uses the shared session and timing contract. Game changes own scenarios, rendering, events, and grading. Temporal Decision-Making (#9) records actual activation-window boundaries and center-relative error through the same contract.
 - **Codex and Claude work (#12/#13)** can proceed in parallel through their existing browser tools. Genuine client runs require working access to the local browser and session URL.
 - **Reports (#14)** can use agreed event/result fixtures while sessions and categories are implemented. The complete integration check (#15) follows all six games and the session/export work; genuine paid-client access is not a prerequisite for offline validation.
 

@@ -1,4 +1,4 @@
-import type { BenchmarkConfig, Category, DynamicTrackingConfig, DynamicTrackingLevel, InhibitoryControlConfig, InhibitoryControlCondition, InhibitoryControlScenario, Level, MovingObject, Scenario, TargetAcquisitionConfig, TargetSymbol, VisualReactionConfig } from './types.js';
+import type { BenchmarkConfig, Category, DynamicTrackingConfig, DynamicTrackingLevel, InhibitoryControlConfig, InhibitoryControlCondition, InhibitoryControlScenario, Level, MovingObject, Scenario, TargetAcquisitionConfig, TargetSymbol, TemporalDecisionMakingConfig, TemporalDecisionMakingScenario, VisualReactionConfig } from './types.js';
 
 export const defaultConfig: VisualReactionConfig = {
   category: 'visual-reaction', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5],
@@ -19,6 +19,12 @@ export const defaultInhibitoryControlConfig: InhibitoryControlConfig = {
   trialsPerLevel: 1, initialDelayMs: [1000, 4000],
   responseWindowsMs: [5000, 4000, 3000, 2000, 1000],
 };
+export const defaultTemporalDecisionMakingConfig: TemporalDecisionMakingConfig = {
+  category: 'temporal-decision-making', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5],
+  trialsPerLevel: 3, initialDelayMs: [1000, 4000], lateResponseMs: 2000,
+};
+export const temporalDecisionWindowWidthsMs: Record<Level, number> = { 1: 4000, 2: 3000, 3: 2000, 4: 1000, 5: 500 };
+export const temporalDecisionTimelineDurationMs = 10_000;
 export const inhibitoryControlConditions = ['go', 'no-go', 'delayed-stop'] as const satisfies readonly InhibitoryControlCondition[];
 const nominalStopDelaysMs: Record<Level, number> = { 1: 100, 2: 250, 3: 400, 4: 550, 5: 700 };
 export const dynamicTrackingTargetRadiusPx = 24;
@@ -47,11 +53,17 @@ export const inhibitoryControl = {
   title: 'Inhibitory Control',
   instructions: 'Click once on green and withhold on red. Some trials start green and switch to a red stop cue. On those trials, withhold for the entire response window.',
 };
+export const temporalDecisionMaking = {
+  id: 'temporal-decision-making' as const,
+  title: 'Temporal Decision-Making',
+  instructions: 'Watch the progress marker move toward the green activation window. Click once anywhere on the track while the marker is in the green band. Early and late clicks fail; no click is recorded as an omission.',
+};
 export const taskRegistry = {
   'visual-reaction': visualReaction,
   'target-acquisition': targetAcquisition,
   'dynamic-tracking': dynamicTracking,
   'inhibitory-control': inhibitoryControl,
+  'temporal-decision-making': temporalDecisionMaking,
 } satisfies Record<Category, { id: Category; title: string; instructions: string }>;
 
 export const targetAcquisitionObjectsByLevel = [6, 16, 36, 64, 100] as const;
@@ -81,6 +93,7 @@ function opaqueTrialId(seed: string): string {
 }
 
 export function defaultConfigFor(category: Category): BenchmarkConfig {
+  if (category === 'temporal-decision-making') return structuredClone(defaultTemporalDecisionMakingConfig);
   if (category === 'dynamic-tracking') return structuredClone(defaultDynamicTrackingConfig);
   if (category === 'inhibitory-control') return structuredClone(defaultInhibitoryControlConfig);
   return category === 'visual-reaction' ? structuredClone(defaultConfig) : structuredClone(targetAcquisitionConfig);
@@ -90,10 +103,10 @@ export function validateConfig(input: unknown): BenchmarkConfig {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Configuration must be an object.');
   const config = input as Record<string, unknown>;
   const category = config.category;
-  if (category !== 'visual-reaction' && category !== 'target-acquisition' && category !== 'dynamic-tracking' && category !== 'inhibitory-control') throw new Error('category must be visual-reaction, target-acquisition, dynamic-tracking, or inhibitory-control.');
+  if (category !== 'visual-reaction' && category !== 'target-acquisition' && category !== 'dynamic-tracking' && category !== 'inhibitory-control' && category !== 'temporal-decision-making') throw new Error('category must be visual-reaction, target-acquisition, dynamic-tracking, inhibitory-control, or temporal-decision-making.');
   const keys = ['category', 'seed', 'levels', 'trialsPerLevel',
     'initialDelayMs', ...(category === 'visual-reaction' || category === 'inhibitory-control' ? ['responseWindowsMs'] : category === 'dynamic-tracking' ? ['clickWindowMs'] : []),
-    ...(category === 'inhibitory-control' ? ['conditions'] : [])];
+    ...(category === 'inhibitory-control' ? ['conditions'] : []), ...(category === 'temporal-decision-making' ? ['lateResponseMs'] : [])];
   for (const key of Object.keys(config)) if (!keys.includes(key)) throw new Error(`Unknown configuration option: ${key}`);
   if (typeof config.seed !== 'string' || !config.seed.length || config.seed.length > 200) throw new Error('seed must be a nonempty string of at most 200 characters.');
   const levels = config.levels;
@@ -103,7 +116,12 @@ export function validateConfig(input: unknown): BenchmarkConfig {
 
   const delay = config.initialDelayMs ?? (category === 'visual-reaction' ? undefined : defaultConfig.initialDelayMs);
   if (!Array.isArray(delay) || delay.length !== 2 || delay.some(x => !Number.isFinite(x) || x < 100 || x > 60_000) || delay[0] > delay[1]) throw new Error('initialDelayMs must be an ordered pair between 100 and 60000 milliseconds.');
+  if (category === 'temporal-decision-making' && (levels as Level[]).some(level =>
+    delay[1] + temporalDecisionWindowWidthsMs[level] + Number(config.lateResponseMs) > temporalDecisionTimelineDurationMs)) {
+    throw new Error('The initial delay, activation window, and late-response grace must fit within the 10-second progress timeline.');
+  }
   if (category === 'dynamic-tracking' && (!Number.isFinite(config.clickWindowMs) || Number(config.clickWindowMs) < 100 || Number(config.clickWindowMs) > 60_000)) throw new Error('clickWindowMs must be between 100 and 60000 milliseconds.');
+  if (category === 'temporal-decision-making' && (!Number.isFinite(config.lateResponseMs) || Number(config.lateResponseMs) < 100 || Number(config.lateResponseMs) > 60_000)) throw new Error('lateResponseMs must be between 100 and 60000 milliseconds.');
   if (category === 'visual-reaction' || category === 'inhibitory-control') {
     const windows = config.responseWindowsMs;
     if (!Array.isArray(windows) || windows.length !== 5 || windows.some(x => !Number.isFinite(x) || x < 100 || x > 60_000)) throw new Error('responseWindowsMs must contain five durations between 100 and 60000 milliseconds.');
@@ -218,6 +236,13 @@ export function createPlan(input: BenchmarkConfig): Scenario[] {
           }
           trials.push(trial);
         }
+      } else if (config.category === 'temporal-decision-making') {
+        const trial: TemporalDecisionMakingScenario = {
+          id: `temporal-decision-making-l${level}-t${repetition}`, category: 'temporal-decision-making', seed,
+          level, repetition, initialDelayMs, activationWindowMs: temporalDecisionWindowWidthsMs[level],
+          lateResponseMs: config.lateResponseMs,
+        };
+        trials.push(trial);
       } else {
         const trialRandom = randomFrom(seed);
         trials.push({ id: `visual-reaction-l${level}-t${repetition}`, category: 'visual-reaction', seed,

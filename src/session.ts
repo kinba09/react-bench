@@ -8,7 +8,7 @@ import { createPlan, defaultConfig, validateConfig } from './registry.js';
 import { createRunReport } from './run-report.js';
 import { renderReport, writeReport } from './reporter.js';
 import { startServer } from './server.js';
-import type { AgentMetadata, BenchmarkConfig, BrowserDisplay, BrowserEvent, DynamicTrackingScenario, InhibitoryControlScenario, RunReport, Scenario, SessionCompletion, SessionView, TrialResult } from './types.js';
+import type { AgentMetadata, BenchmarkConfig, BrowserDisplay, BrowserEvent, DynamicTrackingScenario, InhibitoryControlScenario, RunReport, Scenario, SessionCompletion, SessionView, TemporalDecisionMakingScenario, TrialResult } from './types.js';
 
 export interface SessionOptions {
   config?: BenchmarkConfig;
@@ -141,6 +141,43 @@ function validateInhibitoryTimeline(events: BrowserEvent[], scenario: Inhibitory
   }
 }
 
+function validateTemporalTimeline(events: BrowserEvent[], scenario: TemporalDecisionMakingScenario): void {
+  const [prepared, started] = events;
+  const terminal = events.at(-1)!;
+  const activations = events.filter(event => event.type === 'activated');
+  const transitions = events.filter(event => event.type === 'phase-transition');
+  const plannedStart = started!.atMs + scenario.initialDelayMs;
+  const message = 'Trace does not match the Temporal Decision-Making window.';
+  requireThat(prepared?.phase === 'prepared' && started?.phase === 'waiting'
+    && started.plannedActivationAtMs === plannedStart, message);
+  if (!activations.length) {
+    requireThat(terminal.type === 'action-registered' && terminal.phase === 'waiting'
+      && terminal.atMs < plannedStart && transitions.length === 0, message);
+    return;
+  }
+  requireThat(activations.length === 1, message);
+  const activation = activations[0]!;
+  const validEnd = activation.atMs + scenario.activationWindowMs;
+  const responseDeadline = validEnd + scenario.lateResponseMs;
+  requireThat(activation.phase === 'active' && activation.atMs >= plannedStart
+    && activation.plannedActivationAtMs === plannedStart && activation.deadlineAtMs === validEnd
+    && activation.windowCenterAtMs === activation.atMs + scenario.activationWindowMs / 2, message);
+  if (terminal.type === 'action-registered' && terminal.phase === 'active') {
+    requireThat(terminal.atMs >= activation.atMs && terminal.atMs < validEnd && transitions.length === 0, message);
+  } else {
+    requireThat(transitions.length === 1, message);
+    const late = transitions[0]!;
+    requireThat(late.atMs >= validEnd && late.phase === 'late' && late.phaseDeadlineAtMs === responseDeadline
+      && late.atMs <= terminal.atMs, message);
+    if (terminal.type === 'action-registered') {
+      requireThat(terminal.phase === 'late' && terminal.atMs >= validEnd && terminal.atMs < responseDeadline, message);
+    } else {
+      requireThat(terminal.type === 'expired' && terminal.phase === 'late'
+        && terminal.deadlineAtMs === responseDeadline && terminal.atMs >= responseDeadline, message);
+    }
+  }
+}
+
 function completionFrom(body: Record<string, unknown>, scenario: Scenario): SessionCompletion {
   const trialId = scenario.id;
   requireThat(body.trialId === trialId, 'This is not the active trial.', 409);
@@ -152,9 +189,11 @@ function completionFrom(body: Record<string, unknown>, scenario: Scenario): Sess
     requireThat(event && event.trialId === trialId && event.clock === 'browser-performance' && finite(event.atMs)
       && event.atMs >= previous && (['prepared', 'started', 'activated', 'action-registered', 'expired'].includes(event.type)
         || (scenario.category === 'dynamic-tracking' && event.type === 'phase-transition')
+        || (scenario.category === 'temporal-decision-making' && event.type === 'phase-transition')
         || (scenario.category === 'inhibitory-control' && event.type === 'stop-signal')), 'Invalid trial event or clock.');
     requireThat(['prepared', 'waiting', 'active', 'complete'].includes(event.phase)
-      || (scenario.category === 'dynamic-tracking' && (event.phase === 'watching' || event.phase === 'hidden')), 'Invalid event phase.');
+      || (scenario.category === 'dynamic-tracking' && (event.phase === 'watching' || event.phase === 'hidden'))
+      || (scenario.category === 'temporal-decision-making' && event.phase === 'late'), 'Invalid event phase.');
     previous = event.atMs;
     if (event.type === 'action-registered') {
       requireThat(finite(event.x) && finite(event.y)
@@ -166,6 +205,7 @@ function completionFrom(body: Record<string, unknown>, scenario: Scenario): Sess
         const matching = index === undefined ? false : scenario.objects[index]!.matching;
         requireThat(event.hit === matching, 'Click evidence does not match the acquisition board.');
       }
+      if (scenario.category === 'temporal-decision-making') requireThat(event.hit, 'Temporal actions must be registered on the task track.');
     }
     if (event.type === 'activated') requireThat(finite(event.deadlineAtMs) && event.deadlineAtMs > event.atMs, 'Invalid activation deadline.');
   }
@@ -182,6 +222,7 @@ function completionFrom(body: Record<string, unknown>, scenario: Scenario): Sess
   }
   if (scenario.category === 'dynamic-tracking') validateTrackingTimeline(events, scenario);
   if (scenario.category === 'inhibitory-control') validateInhibitoryTimeline(events, scenario);
+  if (scenario.category === 'temporal-decision-making') validateTemporalTimeline(events, scenario);
   return { clientId: body.clientId as string, trialId, events: structuredClone(events),
     browserTimeOriginMs: body.browserTimeOriginMs, display: displayFrom(body.display) };
 }
@@ -215,7 +256,8 @@ export async function startBrowserSession(options: SessionOptions) {
     const scenario = plan[index]!;
     return { id, state, index: index + 1, total: plan.length,
       category: scenario.category, level: scenario.level,
-      responseWindowMs: scenario.category === 'dynamic-tracking' ? scenario.clickWindowMs : scenario.responseWindowMs,
+      responseWindowMs: scenario.category === 'dynamic-tracking' ? scenario.clickWindowMs
+        : scenario.category === 'temporal-decision-making' ? scenario.activationWindowMs : scenario.responseWindowMs,
       scenario: state === 'ready' ? scenario : null, correct: trials.filter(trial => trial.outcome === 'success').length };
   };
   async function save(status: RunReport['status']) {
@@ -281,7 +323,8 @@ export async function startBrowserSession(options: SessionOptions) {
       trials.push({ id: scenario.id, scenario, ...graded, events: completion.events, actions: [], display: completion.display,
         timing: { preparationMs: started.atMs - prepared.atMs, preparationClock: 'browser-performance',
           reactionLatencyMs: graded.reactionLatencyMs, modelProcessingMs: null, browserTimeOriginMs: completion.browserTimeOriginMs,
-          runnerClock: 'runner-performance', reactionClock: 'browser-performance', measurement: 'software-activation-to-input-handler' } });
+          runnerClock: 'runner-performance', reactionClock: 'browser-performance', measurement: scenario.category === 'temporal-decision-making'
+            ? 'activation-window-center-to-input-handler' : 'software-activation-to-input-handler' } });
       submitted.set(scenario.id, JSON.stringify(body));
       state = trials.length === plan.length ? 'complete' : 'between-trials';
       readyAfterMs = performance.now() + 500;

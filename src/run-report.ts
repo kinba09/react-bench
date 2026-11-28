@@ -15,7 +15,8 @@ export function createRunReport(config: BenchmarkConfig, agent: AgentMetadata, t
     comparisonClass: agent.access === 'privileged-oracle' ? 'control-only' : 'visual', agent, config,
     environment: { ...display, nodeVersion: process.version, platform: platform(), architecture: arch(),
       cpu: cpus()[0]?.model ?? 'unknown', cpuCount: cpus().length, memoryBytes: totalmem(),
-      targetRadiusPx: config.category === 'target-acquisition' ? 13 : config.category === 'dynamic-tracking' ? dynamicTrackingTargetRadiusPx : 42,
+      targetRadiusPx: config.category === 'temporal-decision-making' ? 0
+        : config.category === 'target-acquisition' ? 13 : config.category === 'dynamic-tracking' ? dynamicTrackingTargetRadiusPx : 42,
       acquisitionObjectSizePx: 26, movementSpeedPxPerSecond: config.category === 'dynamic-tracking' ? dynamicTrackingSpeedPxPerSecond : null },
     trials, summary: summarize(trials, config.category),
   };
