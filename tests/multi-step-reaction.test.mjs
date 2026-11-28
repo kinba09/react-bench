@@ -259,3 +259,44 @@ test('a native browser session follows visible cues in order and exports isolate
     await rm(output, { recursive: true, force: true });
   }
 });
+
+test('a matching arrow clicked while waiting is accepted as premature session evidence', { timeout: 20_000 }, async () => {
+  const output = await mkdtemp(join(tmpdir(), 'reactbench-multi-step-premature-session-'));
+  const selected = config({ initialDelayMs: [1000, 1000], seed: 'multi-step-premature-session' });
+  const scenario = createPlan(selected)[0];
+  const session = await startBrowserSession({ config: selected, outputDir: output });
+  const browser = await chromium.launch();
+  let completionStatus;
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await page.route(`**/api/session/${session.id}/complete`, async route => {
+      const response = await route.fetch();
+      completionStatus = response.status();
+      await route.fulfill({ response });
+    });
+    await page.goto(session.url);
+    await page.getByRole('button', { name: 'Start trial 1', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('#status').textContent.startsWith('Get ready'));
+
+    const rect = await page.locator('#arena').boundingBox();
+    const objectIndex = multiStepDirections.indexOf(scenario.sequence[0]);
+    await page.mouse.click(rect.x + rect.width * ((objectIndex + 0.5) / multiStepDirections.length),
+      rect.y + rect.height / 2);
+
+    await page.getByText('0 / 1 correct. Results saved.', { exact: true }).waitFor();
+    const report = await session.finished;
+    const trial = report.trials[0];
+    const action = trial.events.find(event => event.type === 'action-registered');
+    assert.equal(completionStatus, 200);
+    assert.equal(trial.outcome, 'premature');
+    assert.equal(action.phase, 'waiting');
+    assert.equal(action.cue, scenario.sequence[0]);
+    assert.equal(action.objectIndex, objectIndex);
+    assert.equal(action.hit, false);
+    assert.deepEqual(trial.multiStepSteps.map(step => step.outcome), ['premature', 'not-reached']);
+  } finally {
+    await browser.close();
+    await session.close();
+    await rm(output, { recursive: true, force: true });
+  }
+});

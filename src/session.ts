@@ -215,7 +215,8 @@ function completionFrom(body: Record<string, unknown>, scenario: Scenario): Sess
         requireThat(Number.isInteger(event.stepIndex) && event.stepIndex! >= 0 && event.stepIndex! < scenario.sequence.length
           && event.cue === scenario.sequence[event.stepIndex!] && Number.isInteger(event.objectIndex)
           && event.objectIndex! >= -1 && event.objectIndex! < multiStepDirections.length
-          && event.hit === (event.objectIndex! >= 0 && multiStepDirections[event.objectIndex!] === event.cue),
+          && event.hit === (event.phase === 'active' && event.objectIndex! >= 0
+            && multiStepDirections[event.objectIndex!] === event.cue),
         'Click evidence does not match the active sequence cue.');
       }
     }
