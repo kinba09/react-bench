@@ -164,9 +164,20 @@ function draw(nowMs = performance.now()): void {
     const width = Math.max(1, right - left);
     const centerY = rect.height * 0.56;
     const toX = (offsetMs: number) => left + width * Math.max(0, Math.min(1, offsetMs / temporalDecisionTimelineDurationMs));
-    const validStartX = toX(scenario.initialDelayMs);
-    const validEndX = toX(scenario.initialDelayMs + scenario.activationWindowMs);
-    const targetCenterX = toX(scenario.initialDelayMs + scenario.activationWindowMs / 2);
+    const activation = events.find(event => event.type === 'activated');
+    const timelineOriginAtMs = trialStartedAtMs;
+    const scheduledStartOffsetMs = scenario.initialDelayMs;
+    const windowStartOffsetMs = activation && timelineOriginAtMs !== null
+      ? activation.atMs - timelineOriginAtMs : scheduledStartOffsetMs;
+    const windowEndOffsetMs = activation?.deadlineAtMs !== undefined && timelineOriginAtMs !== null
+      ? activation.deadlineAtMs - timelineOriginAtMs : windowStartOffsetMs + scenario.activationWindowMs;
+    const windowCenterAtMs = activation?.windowCenterAtMs ?? (activation
+      ? activation.atMs + scenario.activationWindowMs / 2 : null);
+    const windowCenterOffsetMs = windowCenterAtMs !== null && windowCenterAtMs !== undefined && timelineOriginAtMs !== null
+      ? windowCenterAtMs - timelineOriginAtMs : scheduledStartOffsetMs + scenario.activationWindowMs / 2;
+    const validStartX = toX(windowStartOffsetMs);
+    const validEndX = toX(windowEndOffsetMs);
+    const targetCenterX = toX(windowCenterOffsetMs);
     const elapsed = trialStartedAtMs === null ? 0 : Math.max(0, nowMs - trialStartedAtMs);
     const markerX = toX(elapsed);
     context.fillStyle = '#f8fafc';
