@@ -1,9 +1,10 @@
 export type Level = 1 | 2 | 3 | 4 | 5;
 export type DynamicTrackingLevel = 1 | 2 | 3 | 4 | 5;
-export type Category = 'visual-reaction' | 'target-acquisition' | 'dynamic-tracking' | 'inhibitory-control';
+export type Category = 'visual-reaction' | 'target-acquisition' | 'dynamic-tracking' | 'inhibitory-control' | 'temporal-decision-making';
 export type TargetSymbol = 'triangle' | 'circle' | 'square' | 'diamond' | 'star' | 'cross' | 'hexagon' | 'crescent' | 'heart' | 'flower';
 export type Outcome = 'success' | 'premature' | 'wrong' | 'expired';
 export type InhibitoryControlCondition = 'go' | 'no-go' | 'delayed-stop';
+export type TemporalDecisionOutcome = 'early' | 'valid' | 'late' | 'omitted';
 export type InhibitoryControlOutcome = 'go-response' | 'go-omission' | 'go-wrong-click' | 'go-premature-click'
   | 'forbidden-click' | 'withheld' | 'pre-stop-click' | 'post-stop-click' | 'stop-withheld';
 
@@ -33,7 +34,12 @@ export interface InhibitoryControlConfig extends SharedConfig {
   initialDelayMs: [number, number];
   responseWindowsMs: [number, number, number, number, number];
 }
-export type BenchmarkConfig = VisualReactionConfig | TargetAcquisitionConfig | DynamicTrackingConfig | InhibitoryControlConfig;
+export interface TemporalDecisionMakingConfig extends SharedConfig {
+  category: 'temporal-decision-making';
+  initialDelayMs: [number, number];
+  lateResponseMs: number;
+}
+export type BenchmarkConfig = VisualReactionConfig | TargetAcquisitionConfig | DynamicTrackingConfig | InhibitoryControlConfig | TemporalDecisionMakingConfig;
 
 interface SharedScenario {
   id: string;
@@ -84,10 +90,16 @@ export type InhibitoryControlScenario = SharedScenario & {
   | { condition: 'go' | 'no-go' }
   | { condition: 'delayed-stop'; nominalStopDelayMs: number; plannedStopDelayMs: number }
 );
-export type Scenario = VisualReactionScenario | TargetAcquisitionScenario | DynamicTrackingScenario | InhibitoryControlScenario;
+export type TemporalDecisionMakingScenario = Omit<SharedScenario, 'responseWindowMs'> & {
+  category: 'temporal-decision-making';
+  initialDelayMs: number;
+  activationWindowMs: number;
+  lateResponseMs: number;
+};
+export type Scenario = VisualReactionScenario | TargetAcquisitionScenario | DynamicTrackingScenario | InhibitoryControlScenario | TemporalDecisionMakingScenario;
 export interface AcquisitionObjectState { id: string; x: number; y: number; radius: number; symbol: TargetSymbol; matching: boolean }
 
-export type TrialPhase = 'prepared' | 'waiting' | 'watching' | 'hidden' | 'active' | 'complete';
+export type TrialPhase = 'prepared' | 'waiting' | 'watching' | 'hidden' | 'active' | 'late' | 'complete';
 export type BrowserEventType = 'prepared' | 'started' | 'phase-transition' | 'activated' | 'stop-signal' | 'action-registered' | 'expired';
 export interface MovingTargetState {
   id: string;
@@ -106,6 +118,7 @@ export interface BrowserEvent {
   plannedStopAtMs?: number;
   phaseDeadlineAtMs?: number;
   deadlineAtMs?: number;
+  windowCenterAtMs?: number;
   x?: number;
   y?: number;
   hit?: boolean;
@@ -124,6 +137,7 @@ export interface SceneSnapshot {
   requiredTargetId?: string;
   reference: { symbol: TargetSymbol } | null;
   condition?: InhibitoryControlCondition;
+  temporalWindow?: { plannedStartAtMs: number; centerAtMs: number; endAtMs: number; responseDeadlineAtMs: number };
   events: BrowserEvent[];
 }
 export interface ActionRecord {
@@ -171,6 +185,12 @@ export interface TrialResult {
   scenario: Scenario;
   outcome: Outcome;
   conditionOutcome?: InhibitoryControlOutcome;
+  temporalDecision?: {
+    outcome: TemporalDecisionOutcome;
+    signedCenterErrorMs: number | null;
+    absoluteCenterErrorMs: number | null;
+    centerSource: 'actual-window' | 'scheduled-window' | 'unavailable';
+  };
   events: BrowserEvent[];
   actions: ActionRecord[];
   display?: BrowserDisplay;
@@ -182,7 +202,7 @@ export interface TrialResult {
     browserTimeOriginMs: number;
     runnerClock: 'runner-performance';
     reactionClock: 'browser-performance';
-    measurement: 'software-activation-to-input-handler';
+    measurement: 'software-activation-to-input-handler' | 'activation-window-center-to-input-handler';
   };
 }
 export interface RunSummary {
@@ -197,6 +217,13 @@ export interface RunSummary {
     byCondition: { condition: InhibitoryControlCondition; total: number; correct: number; medianReactionLatencyMs: number | null }[];
     byLevel: { level: Level; byCondition: { condition: InhibitoryControlCondition; total: number; correct: number; medianReactionLatencyMs: number | null }[] }[];
     outcomes: Record<InhibitoryControlOutcome, number>;
+  };
+  temporalDecision?: {
+    outcomes: Record<TemporalDecisionOutcome, number>;
+    medianSignedCenterErrorMs: number | null;
+    medianAbsoluteCenterErrorMs: number | null;
+    byLevel: { level: Level; total: number; outcomes: Record<TemporalDecisionOutcome, number>;
+      medianSignedCenterErrorMs: number | null; medianAbsoluteCenterErrorMs: number | null }[];
   };
   byLevel: { level: Level; total: number; correct: number; medianReactionLatencyMs: number | null; objectsPerTrial: number | null }[];
 }
