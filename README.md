@@ -121,6 +121,7 @@ Tests exercise real Chromium through the public runner-to-report boundary: defau
 
 - [Implementation plan](docs/plan.md): browser-session migration, priorities, dependencies, and parallel work.
 - [Browser session guide](docs/browser-sessions.md): agent setup, trial lifecycle, scoring evidence, and exports.
+- [Codex CLI smoke guide](docs/codex-cli-smoke.md): local authentication, opt-in one-trial profile, current tool-access evidence, and repeat steps.
 - [Native timing validation](docs/timing-validation.md): slow participants, cancellation, browser clocks, display profiles, and historical reports.
 - [MVP specification](docs/spec.md): scope, requirements, and behavioral validation.
 - [Design specification](docs/design.md): six game categories, five difficulty levels, initial timing settings, scoring rules, and agent integration plans.

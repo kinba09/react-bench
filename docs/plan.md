@@ -24,7 +24,7 @@ Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control, Multi
 
 1. **Validate real clients — [#12](https://github.com/kinba09/react-bench/issues/12) and [#13](https://github.com/kinba09/react-bench/issues/13).** Demonstrate Codex CLI and Claude Code playing through their own browser/computer tools. Document supported connection, authentication, reset, and cancellation setup. Record evidence from actual client runs before claiming support.
 
-   The local Codex CLI smoke attempt authenticated and reached its configured tools, but browser transport and native-app permissions failed before Start. See [the recorded evidence and repeat procedure](codex-cli-smoke.md).
+   A fresh local Codex CLI attempt on 2026-11-29 authenticated but its configured `cua_repl` browser call failed with `native pipe closed before response` before Start. See [the recorded evidence and repeat procedure](codex-cli-smoke.md).
 2. **Reports and complete profile — [#14](https://github.com/kinba09/react-bench/issues/14), [#15](https://github.com/kinba09/react-bench/issues/15).** Compare labelled complete agent setups, keep unknown tool timings unavailable, and validate six categories × five levels × three trials. Preserve the credential-free oracle profile and add browser-session export coverage.
 
 ## Parallel work and dependencies
