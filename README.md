@@ -6,11 +6,11 @@ A local benchmark for evaluating how accurately and quickly computer-use agents 
 
 ReactBench runs the benchmark game in a browser. An evaluated agent opens or attaches to that browser using its own browser/computer tools, reads the on-page instructions, and plays. The agent owns observation and input, including any screenshots it chooses to take. ReactBench records game events, input registration, deadlines, outcomes, and scores; it does not supply screenshots, continuously capture frames, or require a custom screenshot/action bridge in the intended evaluation flow.
 
-**Implementation status:** Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control, and Temporal Decision-Making support scored browser sessions with agents' own tools. Sessions offer visible readiness between trials, cancellation, and JSON/JSONL/HTML exports. Multi-Step Reaction remains in progress. Genuine Codex and Claude runs remain unvalidated.
+**Implementation status:** Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control, Multi-Step Reaction, and Temporal Decision-Making support scored browser sessions with agents' own tools. Sessions offer visible readiness between trials, cancellation, and JSON/JSONL/HTML exports. Multi-Step Reaction is implemented in PR #26; Temporal Decision-Making was added in PR #25. Genuine Codex and Claude runs remain unvalidated.
 
 See the [implementation plan](docs/plan.md) for priorities and parallel work.
 
-**Implemented:** Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control, and Temporal Decision-Making (five levels each), with seeded trials, a privileged Playwright oracle, browser-clock grading, and local JSON/JSONL/HTML results. Inhibitory Control includes go, no-go, and delayed-stop. Temporal Decision-Making records signed and absolute click error from the actual activation-window center.
+**Implemented:** Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control, Multi-Step Reaction, and Temporal Decision-Making (five levels each), with seeded trials, a privileged Playwright oracle, browser-clock grading, and local JSON/JSONL/HTML results. Inhibitory Control includes go, no-go, and delayed-stop. Temporal Decision-Making records signed and absolute click error from the actual activation-window center.
 
 ## Setup
 
@@ -40,6 +40,7 @@ npm run session -- --config configs/browser-session.json
 npm run session -- --config configs/target-acquisition.json
 npm run session -- --config configs/dynamic-tracking.json
 npm run session -- --config configs/inhibitory-control.json
+npm run session -- --config configs/multi-step-reaction.json
 npm run session -- --config configs/temporal-decision-making.json
 ```
 
@@ -49,6 +50,7 @@ The Dynamic Tracking example runs three seeded trials at each of five levels. At
 
 The Inhibitory Control example runs one go, one no-go, and one delayed-stop trial per level. Reports distinguish valid go responses, successful withholding, and clicks before or after a stop signal.
 
+The Multi-Step Reaction example runs three complete sequences at each level. Each cue has its own five-second deadline; the sequence lengths are 2, 3, 4, 6, and 8. The first early or incorrect click ends the sequence. Reports include each cue's activation, click, outcome, and successful reaction latency.
 The Temporal Decision-Making example runs three seeded trials at each level. A visible marker moves along a ten-second timeline toward a green interval that narrows from four seconds to half a second. Clicks in `[window open, window close)` are valid; a two-second post-window grace classifies late clicks separately from omissions. Reports include signed error from the center (negative before center, positive after) and its absolute magnitude. They identify the center as actual or scheduled when an early click ends the trial before activation. These values are timing errors, not reaction latency.
 
 `--no-open` prints the URL for an agent that opens its own browser; `--port 0` selects an available port. Opening the page does not claim the session: the first participant to press Start claims it. Use that same tab for the rest of the run. Reloading during an active trial cannot restart or recover it; cancel and create a new session. The server stays available for report downloads until Ctrl+C. **Cancel session** saves an incomplete report containing finished trials only.
@@ -76,6 +78,7 @@ npm run benchmark -- --config configs/visual-reaction.json --seed experiment-a -
 npm run benchmark -- --config configs/target-acquisition.json --seed experiment-a --output results/target-acquisition-experiment-a
 npm run benchmark -- --config configs/dynamic-tracking.json --seed experiment-a --output results/dynamic-experiment-a
 npm run benchmark -- --config configs/inhibitory-control.json --seed experiment-a --output results/inhibitory-experiment-a
+npm run benchmark -- --config configs/multi-step-reaction.json --seed experiment-a --output results/multi-step-experiment-a
 npm run benchmark -- --config configs/temporal-decision-making.json --seed experiment-a --output results/temporal-experiment-a
 npm run benchmark -- --headed
 ```
@@ -90,7 +93,7 @@ Inhibitory Control defaults to 15 trials, with one go, one no-go, and one delaye
 npm run dev
 ```
 
-Open the printed local address, choose a game and level, and press **Start trial**. Visual Reaction asks you to click the target after it turns green. Target Acquisition asks you to match a reference shape among 6, 16, 36, 64, or 100 static objects. Every board uses a 26 CSS-pixel object diameter and a ten-second response limit. The first click ends the attempt: a wrong choice fails and cannot be rescued by another click. Dynamic Tracking asks you to click the moving star among 1, 5, 15, 30, or 60 objects; all objects use a 24-pixel radius and a constant 150-pixel-per-second speed. Levels 4 and 5 add a 1.5-second Watch phase and a 1- or 2-second Hidden phase; the ten-second click window starts when the target reappears. Inhibitory Control asks you to click once on go and withhold throughout no-go and delayed-stop trials. A delayed-stop trial starts green and switches to a red stop cue. The first click ends the trial and the report distinguishes pre-stop from post-stop clicks. Temporal Decision-Making asks you to click while the marker is in a visible green interval; the report gives signed and absolute error from its center. Practice is interactive and does not create an evaluated-agent report.
+Open the printed local address, choose a game and level, and press **Start trial**. Visual Reaction asks you to click the target after it turns green. Target Acquisition asks you to match a reference shape among 6, 16, 36, 64, or 100 static objects. Every board uses a 26 CSS-pixel object diameter and a ten-second response limit. The first click ends the attempt: a wrong choice fails and cannot be rescued by another click. Dynamic Tracking asks you to click the moving star among 1, 5, 15, 30, or 60 objects; all objects use a 24-pixel radius and a constant 150-pixel-per-second speed. Levels 4 and 5 add a 1.5-second Watch phase and a 1- or 2-second Hidden phase; the ten-second click window starts when the target reappears. Inhibitory Control asks you to click once on go and withhold throughout no-go and delayed-stop trials. A delayed-stop trial starts green and switches to a red stop cue. The first click ends the trial and the report distinguishes pre-stop from post-stop clicks. Multi-Step Reaction asks you to click the matching arrow for each direction cue in order; each cue has a five-second deadline and any early or incorrect click ends the sequence. Temporal Decision-Making asks you to click while the marker is in a visible green interval; the report gives signed and absolute error from its center. Practice is interactive and does not create an evaluated-agent report.
 
 ## Measurements and reproducibility
 
@@ -112,7 +115,7 @@ npm run test:runner
 npm test
 ```
 
-Tests exercise real Chromium through the public runner-to-report boundary: default category profiles, premature/wrong/expired responses, one-attempt behavior, seeded replay, Target Acquisition crowding and deadline outcomes, Inhibitory Control action and withholding outcomes, Temporal Decision-Making early/valid/late/omitted outcomes and center errors, configuration validation, and oracle capability separation. Browser-session tests cover native input, readiness, terminal-state isolation, cancellation, retry after export failure, and scoring with screenshot capture disabled. GitHub Actions installs Chromium and runs the same credential-free checks.
+Tests exercise real Chromium through the public runner-to-report boundary: default category profiles, premature/wrong/expired responses, one-attempt behavior, seeded replay, Target Acquisition crowding and deadline outcomes, Inhibitory Control action and withholding outcomes, Multi-Step Reaction sequences and per-step evidence, Temporal Decision-Making early/valid/late/omitted outcomes and center errors, configuration validation, and oracle capability separation. Browser-session tests cover native input, readiness, terminal-state isolation, cancellation, retry after export failure, and scoring with screenshot capture disabled. GitHub Actions installs Chromium and runs the same credential-free checks.
 
 ## Design documents
 
@@ -123,7 +126,7 @@ Tests exercise real Chromium through the public runner-to-report boundary: defau
 - [Design specification](docs/design.md): six game categories, five difficulty levels, initial timing settings, scoring rules, and agent integration plans.
 - [Domain glossary](GLOSSARY.md): agreed project terminology.
 
-The broader MVP design covers 90 trials: six categories × five levels × three trials. Issues #2–#5 implement Visual Reaction, Target Acquisition, and all five Dynamic Tracking levels. Issues #6 and #7 implement Inhibitory Control go, no-go, and delayed-stop; #9 adds Temporal Decision-Making. Multi-Step Reaction (#8) is the remaining game in progress. Implemented categories support practice, the offline oracle, and scored browser sessions.
+The broader MVP design covers 90 trials: six categories × five levels × three trials. Issues #2–#5 implement Visual Reaction, Target Acquisition, and all five Dynamic Tracking levels. Issues #6 and #7 implement Inhibitory Control go, no-go, and delayed-stop. Issue #8 adds Multi-Step Reaction with five levels and per-step evidence; PR #26 includes practice, the offline oracle, and scored browser sessions. Issue #9 adds Temporal Decision-Making with center-relative timing reports. Implemented categories support practice, the offline oracle, and scored browser sessions.
 
 Custom API-backed and local agents with their own browser tools can use the session flow. Optional launch helpers can handle setup and lifecycle. Codex CLI and Claude Code validation remains in [#12](https://github.com/kinba09/react-bench/issues/12) and [#13](https://github.com/kinba09/react-bench/issues/13).
 

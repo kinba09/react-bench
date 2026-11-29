@@ -19,6 +19,15 @@ export class OracleAdapter implements PrivilegedAdapter {
     if (!await this.waitForActive(context)) return;
     let state = await context.oracle.snapshot();
     if (state.condition === 'no-go' || state.condition === 'delayed-stop') return;
+    if (state.cue) {
+      let current: typeof state | undefined = state;
+      while (!context.signal.aborted && current?.phase === 'active' && current.cue) {
+        await context.input.click(current.target.x, current.target.y);
+        if (!await this.waitForActive(context)) return;
+        current = await context.oracle.snapshot();
+      }
+      return;
+    }
     const temporalWindow = state.temporalWindow;
     if (temporalWindow) {
       while (!context.signal.aborted && state.phase !== 'complete' && state.nowMs < temporalWindow.centerAtMs) {

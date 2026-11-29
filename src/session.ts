@@ -4,11 +4,11 @@ import { performance } from 'node:perf_hooks';
 import { access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { grade } from './grader.js';
-import { createPlan, defaultConfig, validateConfig } from './registry.js';
+import { createPlan, defaultConfig, multiStepDirections, validateConfig } from './registry.js';
 import { createRunReport } from './run-report.js';
 import { renderReport, writeReport } from './reporter.js';
 import { startServer } from './server.js';
-import type { AgentMetadata, BenchmarkConfig, BrowserDisplay, BrowserEvent, DynamicTrackingScenario, InhibitoryControlScenario, RunReport, Scenario, SessionCompletion, SessionView, TemporalDecisionMakingScenario, TrialResult } from './types.js';
+import type { AgentMetadata, BenchmarkConfig, BrowserDisplay, BrowserEvent, DynamicTrackingScenario, InhibitoryControlScenario, MultiStepReactionScenario, RunReport, Scenario, SessionCompletion, SessionView, TemporalDecisionMakingScenario, TrialResult } from './types.js';
 
 export interface SessionOptions {
   config?: BenchmarkConfig;
@@ -141,6 +141,51 @@ function validateInhibitoryTimeline(events: BrowserEvent[], scenario: Inhibitory
   }
 }
 
+function validateMultiStepTimeline(events: BrowserEvent[], scenario: MultiStepReactionScenario): void {
+  const [prepared, started] = events;
+  const message = 'Trace does not match the Multi-Step Reaction sequence.';
+  const plannedFirst = started!.atMs + scenario.initialDelayMs;
+  requireThat(prepared?.phase === 'prepared' && started?.phase === 'waiting'
+    && started.plannedActivationAtMs === plannedFirst, message);
+  let cursor = 2;
+  for (let stepIndex = 0; stepIndex < scenario.sequence.length; stepIndex++) {
+    const activated = events[cursor];
+    if (activated?.type !== 'activated') {
+      const premature = activated?.type === 'action-registered';
+      requireThat(premature && activated.stepIndex === stepIndex && activated.phase === 'waiting'
+        && activated.cue === scenario.sequence[stepIndex] && events.at(-1) === activated, message);
+      return;
+    }
+    const priorAction = events[cursor - 1];
+    const plannedActivation = stepIndex === 0 ? plannedFirst : priorAction!.atMs + scenario.interStepDelayMs;
+    requireThat(activated.phase === 'active' && activated.stepIndex === stepIndex
+      && activated.cue === scenario.sequence[stepIndex] && activated.atMs >= plannedActivation
+      && activated.plannedActivationAtMs === plannedActivation
+      && activated.deadlineAtMs === activated.atMs + scenario.stepDurationMs, message);
+    cursor++;
+    const terminal = events[cursor];
+    if (terminal?.type === 'expired') {
+      requireThat(terminal.phase === 'active' && terminal.stepIndex === stepIndex
+        && terminal.cue === scenario.sequence[stepIndex] && terminal.deadlineAtMs === activated.deadlineAtMs
+        && terminal.atMs >= activated.deadlineAtMs && events.at(-1) === terminal, message);
+      return;
+    }
+    requireThat(terminal?.type === 'action-registered' && terminal.phase === 'active'
+      && terminal.stepIndex === stepIndex && terminal.cue === scenario.sequence[stepIndex]
+      && terminal.atMs < activated.deadlineAtMs, message);
+    cursor++;
+    if (terminal.hit !== true) {
+      requireThat(events.at(-1) === terminal, message);
+      return;
+    }
+    if (stepIndex === scenario.sequence.length - 1) {
+      requireThat(cursor === events.length, message);
+      return;
+    }
+  }
+  throw new Error(message);
+}
+
 function validateTemporalTimeline(events: BrowserEvent[], scenario: TemporalDecisionMakingScenario): void {
   const [prepared, started] = events;
   const terminal = events.at(-1)!;
@@ -205,15 +250,27 @@ function completionFrom(body: Record<string, unknown>, scenario: Scenario): Sess
         const matching = index === undefined ? false : scenario.objects[index]!.matching;
         requireThat(event.hit === matching, 'Click evidence does not match the acquisition board.');
       }
+      if (scenario.category === 'multi-step-reaction') {
+        requireThat(Number.isInteger(event.stepIndex) && event.stepIndex! >= 0 && event.stepIndex! < scenario.sequence.length
+          && event.cue === scenario.sequence[event.stepIndex!] && Number.isInteger(event.objectIndex)
+          && event.objectIndex! >= -1 && event.objectIndex! < multiStepDirections.length
+          && event.hit === (event.phase === 'active' && event.objectIndex! >= 0
+            && multiStepDirections[event.objectIndex!] === event.cue),
+        'Click evidence does not match the active sequence cue.');
+      }
       if (scenario.category === 'temporal-decision-making') requireThat(event.hit, 'Temporal actions must be registered on the task track.');
     }
     if (event.type === 'activated') requireThat(finite(event.deadlineAtMs) && event.deadlineAtMs > event.atMs, 'Invalid activation deadline.');
+    if (scenario.category === 'multi-step-reaction' && event.type === 'activated') {
+      requireThat(Number.isInteger(event.stepIndex) && event.stepIndex! >= 0 && event.stepIndex! < scenario.sequence.length,
+        'Invalid sequence step activation.');
+    }
   }
   requireThat(events[0]?.type === 'prepared' && events[1]?.type === 'started'
     && events.filter(event => event.type === 'prepared').length === 1
     && events.filter(event => event.type === 'started').length === 1
-    && events.filter(event => event.type === 'activated').length <= 1
-    && events.filter(event => event.type === 'action-registered').length <= 1, 'Invalid trial lifecycle.');
+    && (scenario.category === 'multi-step-reaction' || events.filter(event => event.type === 'activated').length <= 1)
+    && (scenario.category === 'multi-step-reaction' || events.filter(event => event.type === 'action-registered').length <= 1), 'Invalid trial lifecycle.');
   const last = events.at(-1)!;
   requireThat(last.type === 'action-registered' || last.type === 'expired', 'The trial has not finished.');
   if (last.type === 'expired') {
@@ -222,6 +279,7 @@ function completionFrom(body: Record<string, unknown>, scenario: Scenario): Sess
   }
   if (scenario.category === 'dynamic-tracking') validateTrackingTimeline(events, scenario);
   if (scenario.category === 'inhibitory-control') validateInhibitoryTimeline(events, scenario);
+  if (scenario.category === 'multi-step-reaction') validateMultiStepTimeline(events, scenario);
   if (scenario.category === 'temporal-decision-making') validateTemporalTimeline(events, scenario);
   return { clientId: body.clientId as string, trialId, events: structuredClone(events),
     browserTimeOriginMs: body.browserTimeOriginMs, display: displayFrom(body.display) };
@@ -257,7 +315,8 @@ export async function startBrowserSession(options: SessionOptions) {
     return { id, state, index: index + 1, total: plan.length,
       category: scenario.category, level: scenario.level,
       responseWindowMs: scenario.category === 'dynamic-tracking' ? scenario.clickWindowMs
-        : scenario.category === 'temporal-decision-making' ? scenario.activationWindowMs : scenario.responseWindowMs,
+        : scenario.category === 'multi-step-reaction' ? scenario.stepDurationMs
+          : scenario.category === 'temporal-decision-making' ? scenario.activationWindowMs : scenario.responseWindowMs,
       scenario: state === 'ready' ? scenario : null, correct: trials.filter(trial => trial.outcome === 'success').length };
   };
   async function save(status: RunReport['status']) {

@@ -1,6 +1,7 @@
 export type Level = 1 | 2 | 3 | 4 | 5;
 export type DynamicTrackingLevel = 1 | 2 | 3 | 4 | 5;
-export type Category = 'visual-reaction' | 'target-acquisition' | 'dynamic-tracking' | 'inhibitory-control' | 'temporal-decision-making';
+export type Category = 'visual-reaction' | 'target-acquisition' | 'dynamic-tracking' | 'inhibitory-control' | 'multi-step-reaction' | 'temporal-decision-making';
+export type MultiStepDirection = 'up' | 'right' | 'down' | 'left';
 export type TargetSymbol = 'triangle' | 'circle' | 'square' | 'diamond' | 'star' | 'cross' | 'hexagon' | 'crescent' | 'heart' | 'flower';
 export type Outcome = 'success' | 'premature' | 'wrong' | 'expired';
 export type InhibitoryControlCondition = 'go' | 'no-go' | 'delayed-stop';
@@ -34,12 +35,16 @@ export interface InhibitoryControlConfig extends SharedConfig {
   initialDelayMs: [number, number];
   responseWindowsMs: [number, number, number, number, number];
 }
+export interface MultiStepReactionConfig extends SharedConfig {
+  category: 'multi-step-reaction';
+  initialDelayMs?: [number, number];
+}
 export interface TemporalDecisionMakingConfig extends SharedConfig {
   category: 'temporal-decision-making';
   initialDelayMs: [number, number];
   lateResponseMs: number;
 }
-export type BenchmarkConfig = VisualReactionConfig | TargetAcquisitionConfig | DynamicTrackingConfig | InhibitoryControlConfig | TemporalDecisionMakingConfig;
+export type BenchmarkConfig = VisualReactionConfig | TargetAcquisitionConfig | DynamicTrackingConfig | InhibitoryControlConfig | MultiStepReactionConfig | TemporalDecisionMakingConfig;
 
 interface SharedScenario {
   id: string;
@@ -90,13 +95,20 @@ export type InhibitoryControlScenario = SharedScenario & {
   | { condition: 'go' | 'no-go' }
   | { condition: 'delayed-stop'; nominalStopDelayMs: number; plannedStopDelayMs: number }
 );
+export interface MultiStepReactionScenario extends SharedScenario {
+  category: 'multi-step-reaction';
+  initialDelayMs: number;
+  sequence: MultiStepDirection[];
+  stepDurationMs: 5000;
+  interStepDelayMs: 350;
+}
 export type TemporalDecisionMakingScenario = Omit<SharedScenario, 'responseWindowMs'> & {
   category: 'temporal-decision-making';
   initialDelayMs: number;
   activationWindowMs: number;
   lateResponseMs: number;
 };
-export type Scenario = VisualReactionScenario | TargetAcquisitionScenario | DynamicTrackingScenario | InhibitoryControlScenario | TemporalDecisionMakingScenario;
+export type Scenario = VisualReactionScenario | TargetAcquisitionScenario | DynamicTrackingScenario | InhibitoryControlScenario | MultiStepReactionScenario | TemporalDecisionMakingScenario;
 export interface AcquisitionObjectState { id: string; x: number; y: number; radius: number; symbol: TargetSymbol; matching: boolean }
 
 export type TrialPhase = 'prepared' | 'waiting' | 'watching' | 'hidden' | 'active' | 'late' | 'complete';
@@ -127,6 +139,8 @@ export interface BrowserEvent {
   objects?: MovingTargetState[];
   requiredTargetId?: string;
   clickedObjectId?: string | null;
+  stepIndex?: number;
+  cue?: MultiStepDirection;
 }
 export interface SceneSnapshot {
   trialId: string;
@@ -137,6 +151,8 @@ export interface SceneSnapshot {
   requiredTargetId?: string;
   reference: { symbol: TargetSymbol } | null;
   condition?: InhibitoryControlCondition;
+  cue?: MultiStepDirection;
+  stepIndex?: number;
   temporalWindow?: { plannedStartAtMs: number; centerAtMs: number; endAtMs: number; responseDeadlineAtMs: number };
   events: BrowserEvent[];
 }
@@ -185,6 +201,7 @@ export interface TrialResult {
   scenario: Scenario;
   outcome: Outcome;
   conditionOutcome?: InhibitoryControlOutcome;
+  multiStepSteps?: MultiStepStepEvidence[];
   temporalDecision?: {
     outcome: TemporalDecisionOutcome;
     signedCenterErrorMs: number | null;
@@ -205,6 +222,14 @@ export interface TrialResult {
     measurement: 'software-activation-to-input-handler' | 'activation-window-center-to-input-handler';
   };
 }
+export interface MultiStepStepEvidence {
+  stepIndex: number;
+  cue: MultiStepDirection;
+  activationAtMs: number | null;
+  actionAtMs: number | null;
+  outcome: 'success' | 'wrong' | 'premature' | 'expired' | 'not-reached';
+  reactionLatencyMs: number | null;
+}
 export interface RunSummary {
   category: Category;
   total: number;
@@ -218,6 +243,10 @@ export interface RunSummary {
     byLevel: { level: Level; byCondition: { condition: InhibitoryControlCondition; total: number; correct: number; medianReactionLatencyMs: number | null }[] }[];
     outcomes: Record<InhibitoryControlOutcome, number>;
   };
+  multiStepReaction?: {
+    byStep: { level: Level; stepIndex: number; total: number; correct: number; medianReactionLatencyMs: number | null }[];
+  };
+  byLevel: { level: Level; total: number; correct: number; medianReactionLatencyMs: number | null; objectsPerTrial: number | null; sequenceLength?: number }[];
   temporalDecision?: {
     outcomes: Record<TemporalDecisionOutcome, number>;
     medianSignedCenterErrorMs: number | null;
@@ -225,7 +254,6 @@ export interface RunSummary {
     byLevel: { level: Level; total: number; outcomes: Record<TemporalDecisionOutcome, number>;
       medianSignedCenterErrorMs: number | null; medianAbsoluteCenterErrorMs: number | null }[];
   };
-  byLevel: { level: Level; total: number; correct: number; medianReactionLatencyMs: number | null; objectsPerTrial: number | null }[];
 }
 export interface RunReport {
   schemaVersion: 2;
