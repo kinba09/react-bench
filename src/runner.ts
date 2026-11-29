@@ -71,7 +71,9 @@ async function runTrial(browser: Browser, url: string, scenario: Scenario, index
         page.waitForFunction(() => window.reactBenchEnvironment.snapshot().phase === 'complete', undefined,
           { timeout: (scenario.category === 'dynamic-tracking'
             ? scenario.watchDurationMs + scenario.hiddenDurationMs + (scenario.level < 4 ? scenario.initialDelayMs : 0) + scenario.clickWindowMs
-            : scenario.initialDelayMs + scenario.responseWindowMs) + 10_000 }),
+            : scenario.category === 'temporal-decision-making'
+              ? scenario.initialDelayMs + scenario.activationWindowMs + scenario.lateResponseMs
+              : scenario.initialDelayMs + scenario.responseWindowMs) + 10_000 }),
         failure,
       ]);
     } finally {
@@ -83,10 +85,12 @@ async function runTrial(browser: Browser, url: string, scenario: Scenario, index
     return { id: scenario.id, scenario, outcome: graded.outcome,
       ...(graded.conditionOutcome ? { conditionOutcome: graded.conditionOutcome } : {}), events: snapshot.events,
       ...(graded.multiStepSteps ? { multiStepSteps: graded.multiStepSteps } : {}),
+      ...(graded.temporalDecision ? { temporalDecision: graded.temporalDecision } : {}),
       actions,
       timing: { preparationMs, reactionLatencyMs: graded.reactionLatencyMs, modelProcessingMs: null,
         preparationClock: 'runner-performance', browserTimeOriginMs, runnerClock: 'runner-performance', reactionClock: 'browser-performance',
-        measurement: 'software-activation-to-input-handler' },
+        measurement: scenario.category === 'temporal-decision-making'
+          ? 'activation-window-center-to-input-handler' : 'software-activation-to-input-handler' },
     };
   } finally {
     controller.abort();

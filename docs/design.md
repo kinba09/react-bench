@@ -54,6 +54,10 @@ Go/no-go and delayed-stop variants are reported separately. A delayed-stop trial
 
 The three initial trials at each level consist of one go, one no-go, and one delayed-stop trial. This composition is included within the 90-trial run, not added on top of it.
 
+### Temporal Decision-Making
+
+A visible ten-second progress track shows a moving marker, the valid interval, and its center. The interval narrows from 4 seconds at level 1 to 0.5 seconds at level 5. The valid boundary is `[open, close)`: a click at opening is valid, while a click at closing is late. After close, a configurable late-response grace (2 seconds by default) records late clicks separately from omitted responses. The report measures signed and absolute browser-clock error from the actual center; if an early click ends the trial before activation, the report identifies that it uses the scheduled center. This category reports timing error rather than reaction latency.
+
 ### Attempts and outcomes
 
 Each target or cue permits one click attempt. An incorrect or premature click fails the trial, and the first incorrect click in Multi-Step Reaction fails the sequence; retries cannot recover the score.
@@ -96,6 +100,6 @@ Visual Reaction, Target Acquisition, and all five Dynamic Tracking levels are im
 
 Scored sessions run at `npm run session`, defaulting to three seeded level-1 Visual Reaction trials. The Target Acquisition and Dynamic Tracking configs each run all five levels with three trials per level. Inhibitory Control defaults to one go, one no-go, and one delayed-stop trial per level. The page connects to a loopback session controller, claims the session on Start, and submits browser event traces for deterministic server grading. Explicit preparation and Start separate trials. Cancellation exports finished trials as an incomplete run, and lost completion responses can be retried without rescoring. The session remains available for report downloads. See the [browser session guide](browser-sessions.md) for operating instructions and the #11 review checklist.
 
-The sampler and screenshot-rate configuration have been removed from session and offline oracle execution. Schema 2 uses browser-clock preparation for sessions and records actual per-trial display settings. External dispatch and model timing remain unavailable. Scoring assumes trusted local browser traces. Issues #10 and #11 are closed. Native slow-participant, pending-input, clock, and display-profile validation for #10 is documented in the [timing guide](timing-validation.md). Active-trial reload recovery, genuine client validation, and Temporal Decision-Making (#9) are follow-up work.
+The sampler and screenshot-rate configuration have been removed from session and offline oracle execution. Schema 2 uses browser-clock preparation for sessions and records actual per-trial display settings. External dispatch and model timing remain unavailable. Scoring assumes trusted local browser traces. Issues #10 and #11 are closed. Native slow-participant, pending-input, clock, and display-profile validation for #10 is documented in the [timing guide](timing-validation.md). Multi-Step Reaction (#8) is implemented in PR #26, and Temporal Decision-Making (#9) is implemented in PR #25. Active-trial reload recovery and genuine client validation remain follow-up work.
 
-See [the implementation plan](plan.md) for dependencies and parallel work. The current #8 PR completes Multi-Step Reaction against the browser-session contract. Temporal Decision-Making remains to be built against the same shared lifecycle and reporting contracts.
+See [the implementation plan](plan.md) for dependencies and parallel work. Multi-Step Reaction (#8) and Temporal Decision-Making (#9) are implemented against the shared browser-session lifecycle and reporting contracts.

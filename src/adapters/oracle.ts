@@ -17,7 +17,7 @@ export class OracleAdapter implements PrivilegedAdapter {
   }
   async run(context: OracleContext): Promise<void> {
     if (!await this.waitForActive(context)) return;
-    const state = await context.oracle.snapshot();
+    let state = await context.oracle.snapshot();
     if (state.condition === 'no-go' || state.condition === 'delayed-stop') return;
     if (state.cue) {
       let current: typeof state | undefined = state;
@@ -26,6 +26,15 @@ export class OracleAdapter implements PrivilegedAdapter {
         if (!await this.waitForActive(context)) return;
         current = await context.oracle.snapshot();
       }
+      return;
+    }
+    const temporalWindow = state.temporalWindow;
+    if (temporalWindow) {
+      while (!context.signal.aborted && state.phase !== 'complete' && state.nowMs < temporalWindow.centerAtMs) {
+        await sleep(Math.min(20, temporalWindow.centerAtMs - state.nowMs), undefined, { signal: context.signal });
+        state = await context.oracle.snapshot();
+      }
+      if (!context.signal.aborted && state.phase !== 'complete') await context.input.click(state.target.x, state.target.y);
       return;
     }
     if (state.target) {

@@ -1,4 +1,4 @@
-import { createPlan, defaultConfig, defaultConfigFor, dynamicTrackingObjectCounts, dynamicTrackingReferenceBandPx, multiStepDirections, multiStepReactionLengths, targetAcquisitionObjectsByLevel, taskRegistry, validateConfig } from './registry.js';
+import { createPlan, defaultConfig, defaultConfigFor, dynamicTrackingObjectCounts, dynamicTrackingReferenceBandPx, multiStepDirections, multiStepReactionLengths, targetAcquisitionObjectsByLevel, taskRegistry, temporalDecisionTimelineDurationMs, temporalDecisionWindowWidthsMs, validateConfig } from './registry.js';
 import { grade } from './grader.js';
 import type { AcquisitionObjectState, BrowserEnvironment, BrowserEvent, Category, InhibitoryControlScenario, MovingTargetState, MultiStepDirection, Scenario, SceneSnapshot, TargetSymbol, VisualReactionScenario } from './types.js';
 
@@ -36,6 +36,8 @@ let stopShown = false;
 let watchDeadline = 0;
 let hiddenDeadline = 0;
 let deadline = 0;
+let lateDeadline = 0;
+let trialStartedAtMs: number | null = null;
 let animation = 0;
 let keepTargetsHiddenAfterFinish = false;
 let trialComplete: (() => void) | undefined;
@@ -199,6 +201,73 @@ function draw(nowMs = performance.now()): void {
   if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   context.clearRect(0, 0, rect.width, rect.height);
+  if (scenario.category === 'temporal-decision-making') {
+    const left = 34;
+    const right = rect.width - 34;
+    const width = Math.max(1, right - left);
+    const centerY = rect.height * 0.56;
+    const toX = (offsetMs: number) => left + width * Math.max(0, Math.min(1, offsetMs / temporalDecisionTimelineDurationMs));
+    const activation = events.find(event => event.type === 'activated');
+    const timelineOriginAtMs = trialStartedAtMs;
+    const scheduledStartOffsetMs = scenario.initialDelayMs;
+    const windowStartOffsetMs = activation && timelineOriginAtMs !== null
+      ? activation.atMs - timelineOriginAtMs : scheduledStartOffsetMs;
+    const windowEndOffsetMs = activation?.deadlineAtMs !== undefined && timelineOriginAtMs !== null
+      ? activation.deadlineAtMs - timelineOriginAtMs : windowStartOffsetMs + scenario.activationWindowMs;
+    const windowCenterAtMs = activation?.windowCenterAtMs ?? (activation
+      ? activation.atMs + scenario.activationWindowMs / 2 : null);
+    const windowCenterOffsetMs = windowCenterAtMs !== null && windowCenterAtMs !== undefined && timelineOriginAtMs !== null
+      ? windowCenterAtMs - timelineOriginAtMs : scheduledStartOffsetMs + scenario.activationWindowMs / 2;
+    const validStartX = toX(windowStartOffsetMs);
+    const validEndX = toX(windowEndOffsetMs);
+    const targetCenterX = toX(windowCenterOffsetMs);
+    const elapsed = trialStartedAtMs === null ? 0 : Math.max(0, nowMs - trialStartedAtMs);
+    const markerX = toX(elapsed);
+    context.fillStyle = '#f8fafc';
+    context.fillRect(0, 0, rect.width, rect.height);
+    context.fillStyle = '#536274';
+    context.font = '600 12px system-ui, sans-serif';
+    context.textAlign = 'center';
+    context.fillText('Progress toward the activation window', rect.width / 2, centerY - 63);
+    context.fillStyle = '#ffffff';
+    context.strokeStyle = '#cfd8e2';
+    context.lineWidth = 2;
+    context.beginPath();
+    context.roundRect(left, centerY - 11, width, 22, 11);
+    context.fill();
+    context.stroke();
+    context.fillStyle = '#d8f0e2';
+    context.beginPath();
+    context.roundRect(validStartX, centerY - 11, Math.max(3, validEndX - validStartX), 22, 8);
+    context.fill();
+    context.strokeStyle = '#16804d';
+    context.lineWidth = 2;
+    context.beginPath();
+    context.moveTo(targetCenterX, centerY - 23);
+    context.lineTo(targetCenterX, centerY + 23);
+    context.stroke();
+    context.fillStyle = '#16804d';
+    context.font = '600 11px system-ui, sans-serif';
+    context.fillText('CENTER', targetCenterX, centerY - 34);
+    context.fillStyle = '#687483';
+    context.font = '500 11px system-ui, sans-serif';
+    context.textAlign = 'left';
+    context.fillText('START', left, centerY + 43);
+    context.textAlign = 'right';
+    context.fillText('10 s', right, centerY + 43);
+    context.fillStyle = '#243446';
+    context.beginPath();
+    context.arc(markerX, centerY, 12, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = '#ffffff';
+    context.beginPath();
+    context.arc(markerX, centerY, 4, 0, Math.PI * 2);
+    context.fill();
+    target = { x: rect.left + rect.width / 2, y: rect.top + centerY, radius: 0 };
+    objects = [];
+    referenceValue = null;
+    return;
+  }
   if (scenario.category === 'visual-reaction' || scenario.category === 'inhibitory-control') {
     target = reactionTargetAt(scenario, rect);
     objects = [];
@@ -296,13 +365,36 @@ function finish(message: string): void {
   trialComplete?.();
 }
 function finishExpiredWindow(now: number): void {
-  record('expired', now, { deadlineAtMs: deadline,
+  const temporal = scenario.category === 'temporal-decision-making';
+  record('expired', now, { deadlineAtMs: temporal ? lateDeadline : deadline,
     ...(scenario.category === 'multi-step-reaction' ? { stepIndex: multiStepIndex, cue: scenario.sequence[multiStepIndex] } : {}) });
   const graded = grade(events, scenario);
   const withheld = graded.conditionOutcome === 'withheld' || graded.conditionOutcome === 'stop-withheld';
-  result.textContent = withheld ? 'Withheld'
+  result.textContent = temporal ? 'Omitted' : withheld ? 'Withheld'
     : graded.conditionOutcome === 'go-omission' ? 'Go omission' : 'No response';
-  finish(withheld ? 'Correctly withheld.' : 'Response window expired.');
+  finish(temporal ? 'No click was registered during the activation window or late-response grace.'
+    : withheld ? 'Correctly withheld.' : 'Response window expired.');
+}
+
+function openTemporalWindow(now: number): void {
+  if (scenario.category !== 'temporal-decision-making' || phase !== 'waiting') return;
+  phase = 'active';
+  deadline = now + scenario.activationWindowMs;
+  lateDeadline = deadline + scenario.lateResponseMs;
+  record('activated', now, { plannedActivationAtMs: plannedActivation, deadlineAtMs: deadline,
+    windowCenterAtMs: now + scenario.activationWindowMs / 2 });
+  status.textContent = 'Window open';
+  instruction.textContent = 'Click once while the moving marker is inside the green window.';
+  draw(now);
+}
+
+function closeTemporalWindow(now: number): void {
+  if (scenario.category !== 'temporal-decision-making' || phase !== 'active') return;
+  phase = 'late';
+  record('phase-transition', now, { phaseDeadlineAtMs: lateDeadline });
+  status.textContent = 'Window closed';
+  instruction.textContent = 'The valid window closed. A click now counts as late.';
+  draw(now);
 }
 
 function inhibitoryCue(trial: InhibitoryControlScenario): 'Go' | 'No-go' | 'Stop' {
@@ -350,6 +442,9 @@ function frame(): void {
     status.textContent = `Step ${multiStepIndex + 1} of ${scenario.sequence.length} · ${directionGlyph[scenario.sequence[multiStepIndex]!]}`;
     instruction.textContent = `Click the ${scenario.sequence[multiStepIndex]} arrow within five seconds.`;
   } else if (phase === 'waiting' && now >= plannedActivation) {
+    if (scenario.category === 'temporal-decision-making') {
+      openTemporalWindow(now);
+    } else {
     phase = 'active';
     if (scenario.category === 'dynamic-tracking') motionStartedAtMs = now;
     deadline = now + (scenario.category === 'dynamic-tracking' ? scenario.clickWindowMs : scenario.responseWindowMs);
@@ -371,6 +466,7 @@ function frame(): void {
       status.textContent = 'Green';
       instruction.textContent = 'Click the target now.';
     }
+    }
   }
   if (scenario.category === 'inhibitory-control' && phase === 'active' && !stopShown
     && plannedStopAtMs !== null && now >= plannedStopAtMs && now < deadline) {
@@ -379,11 +475,15 @@ function frame(): void {
     record('stop-signal', now, { plannedStopAtMs });
     showInhibitoryCue(scenario, now);
   }
-  if (phase === 'active' && now >= deadline) {
+  if (scenario.category === 'temporal-decision-making' && phase === 'active' && now >= deadline) closeTemporalWindow(now);
+  if (scenario.category === 'temporal-decision-making' && phase === 'late' && now >= lateDeadline) finishExpiredWindow(now);
+  if (phase === 'active' && now >= deadline && scenario.category !== 'temporal-decision-making') {
     finishExpiredWindow(now);
   }
   if (phase !== 'complete') {
-    if (scenario.category === 'dynamic-tracking') {
+    if (scenario.category === 'temporal-decision-making') {
+      draw(now);
+    } else if (scenario.category === 'dynamic-tracking') {
       draw(now);
       if (phase === 'hidden') {
         const remaining = Math.max(0, Math.ceil((hiddenDeadline - now) / 1000));
@@ -418,15 +518,19 @@ function describeTask(category: Category, responseWindowMs: number, stepCount?: 
   const task = taskRegistry[category];
   document.querySelector<HTMLElement>('#rules')!.textContent = task.instructions;
   responseWindowLabel.textContent = category === 'multi-step-reaction' ? 'Time per step'
-    : category === 'target-acquisition' ? 'Time limit' : category === 'dynamic-tracking' ? 'Click window' : 'Response window';
+    : category === 'temporal-decision-making' ? 'Valid window width'
+      : category === 'target-acquisition' ? 'Time limit' : category === 'dynamic-tracking' ? 'Click window' : 'Response window';
   document.querySelector<HTMLElement>('#window')!.textContent = category === 'multi-step-reaction'
-    ? `${(stepDurationMs ?? responseWindowMs) / 1000} s per cue${stepCount ? ` · ${stepCount} cues` : ''}` : `${responseWindowMs / 1000} s`;
+    ? `${(stepDurationMs ?? responseWindowMs) / 1000} s per cue${stepCount ? ` · ${stepCount} cues` : ''}`
+    : `${responseWindowMs / 1000} s`;
   attemptLabel.textContent = category === 'multi-step-reaction' ? 'One click per cue' : 'One attempt';
   categoryTitle.textContent = task.title;
   categorySubtitle.textContent = category === 'target-acquisition'
     ? 'Match the reference symbol. Choose once.' : category === 'dynamic-tracking' ? 'Track the star as it moves among distractors.'
-      : category === 'inhibitory-control' ? 'Click on green. Withhold on red.'
-        : category === 'multi-step-reaction' ? 'Follow each direction cue in order before its timer expires.' : 'Wait for green. Make one precise click.';
+      : category === 'temporal-decision-making' ? 'Click near the center of the moving green interval.'
+        : category === 'inhibitory-control' ? 'Click on green. Withhold on red.'
+          : category === 'multi-step-reaction' ? 'Follow each direction cue in order before its timer expires.'
+            : 'Wait for green. Make one precise click.';
   document.title = `${task.title} · ReactBench`;
 }
 
@@ -437,6 +541,9 @@ const environment: BrowserEnvironment = {
     scenario = next;
     multiStepIndex = 0;
     phase = 'prepared';
+    trialStartedAtMs = null;
+    deadline = 0;
+    lateDeadline = 0;
     events = [];
     motionStartedAtMs = null;
     plannedStopAtMs = null;
@@ -451,14 +558,18 @@ const environment: BrowserEnvironment = {
     progress.textContent = `Trial ${index} of ${total}`;
     levelLabel.textContent = `Level ${scenario.level}`;
     result.textContent = '—';
-    describeTask(scenario.category, scenario.category === 'dynamic-tracking' ? scenario.clickWindowMs : scenario.responseWindowMs,
+    describeTask(scenario.category, scenario.category === 'dynamic-tracking' ? scenario.clickWindowMs
+      : scenario.category === 'temporal-decision-making' ? scenario.activationWindowMs : scenario.responseWindowMs,
       scenario.category === 'multi-step-reaction' ? scenario.sequence.length : undefined,
       scenario.category === 'multi-step-reaction' ? scenario.stepDurationMs : undefined);
     canvas.classList.toggle('acquisition', scenario.category === 'target-acquisition');
+    canvas.classList.toggle('temporal', scenario.category === 'temporal-decision-making');
     canvas.setAttribute('aria-label', scenario.category === 'target-acquisition'
       ? 'Choose the symbol that matches the reference.' : scenario.category === 'dynamic-tracking' ? 'Click the moving star shown in the reference.'
         : scenario.category === 'inhibitory-control' ? 'Respond to green cues and withhold from red cues.'
-          : scenario.category === 'multi-step-reaction' ? 'Click the arrow that matches each cue.' : 'Click the circular target only after it turns green.');
+          : scenario.category === 'multi-step-reaction' ? 'Click the arrow that matches each cue.'
+            : scenario.category === 'temporal-decision-making' ? 'Click when the progress marker reaches the center of the green activation window.'
+              : 'Click the circular target only after it turns green.');
     reference.hidden = scenario.category !== 'target-acquisition';
     if (scenario.category === 'target-acquisition') paintReference(scenario.reference.symbol);
     draw();
@@ -468,7 +579,14 @@ const environment: BrowserEnvironment = {
   start() {
     if (phase !== 'prepared') throw new Error('Prepare a trial before starting it.');
     const now = performance.now();
-    if (scenario.category === 'visual-reaction') {
+    if (scenario.category === 'temporal-decision-making') {
+      phase = 'waiting';
+      trialStartedAtMs = now;
+      plannedActivation = now + scenario.initialDelayMs;
+      record('started', now, { plannedActivationAtMs: plannedActivation });
+      status.textContent = 'Approaching window';
+      instruction.textContent = 'Watch the marker approach the green interval. Click once near its center.';
+    } else if (scenario.category === 'visual-reaction') {
       phase = 'waiting';
       plannedActivation = now + scenario.initialDelayMs;
       record('started', now, { plannedActivationAtMs: plannedActivation });
@@ -521,6 +639,17 @@ const environment: BrowserEnvironment = {
       return structuredClone({ trialId: scenario.id, phase, nowMs, target: { x: required.x, y: required.y, radius: required.radius },
         objects: moving, requiredTargetId: scenario.requiredTargetId, reference: null, events });
     }
+    if (scenario.category === 'temporal-decision-making') {
+      const rect = canvas.getBoundingClientRect();
+      const activation = events.find(event => event.type === 'activated');
+      const startAtMs = activation?.atMs ?? plannedActivation;
+      const endAtMs = activation?.deadlineAtMs ?? startAtMs + scenario.activationWindowMs;
+      return structuredClone({ trialId: scenario.id, phase, nowMs,
+        target: { x: rect.left + rect.width / 2, y: rect.top + rect.height * 0.56, radius: 0 },
+        objects: [], reference: null,
+        temporalWindow: { plannedStartAtMs: plannedActivation, centerAtMs: startAtMs + scenario.activationWindowMs / 2,
+          endAtMs, responseDeadlineAtMs: endAtMs + scenario.lateResponseMs }, events });
+    }
     return structuredClone({ trialId: scenario.id, phase, nowMs, target, objects, reference: referenceValue,
       ...(scenario.category === 'inhibitory-control' ? { condition: scenario.condition } : {}), events });
   },
@@ -535,7 +664,8 @@ const environment: BrowserEnvironment = {
 if (!sessionMode) window.reactBenchEnvironment = environment;
 document.addEventListener('pointerdown', event => {
   pointerTrialId = !(event.target as Element).closest('[data-control]')
-    && (phase === 'waiting' || phase === 'watching' || phase === 'hidden' || phase === 'active') ? scenario.id : undefined;
+    && (phase === 'waiting' || phase === 'watching' || phase === 'hidden' || phase === 'active'
+      || (scenario.category === 'temporal-decision-making' && phase === 'late')) ? scenario.id : undefined;
 });
 document.addEventListener('click', event => {
   const originatingTrial = pointerTrialId;
@@ -544,8 +674,26 @@ document.addEventListener('click', event => {
   if (sessionMode && originatingTrial !== scenario.id) return;
   const prematureDynamicPhase = scenario.category === 'dynamic-tracking'
     && (phase === 'waiting' || phase === 'watching' || phase === 'hidden');
-  if ((event.target as Element).closest('[data-control]') || (phase !== 'waiting' && phase !== 'watching' && phase !== 'hidden' && phase !== 'active')) return;
+  if ((event.target as Element).closest('[data-control]') || (phase !== 'waiting' && phase !== 'watching' && phase !== 'hidden'
+    && phase !== 'active' && !(scenario.category === 'temporal-decision-making' && phase === 'late'))) return;
   const now = performance.now();
+  if (scenario.category === 'temporal-decision-making') {
+    if (!canvas.contains(event.target as Node)) return;
+    if (phase === 'waiting' && now >= plannedActivation) openTemporalWindow(now);
+    if (phase === 'active' && now >= deadline) closeTemporalWindow(now);
+    if (phase === 'late' && now >= lateDeadline) {
+      finishExpiredWindow(now);
+      return;
+    }
+    record('action-registered', now, { x: event.clientX, y: event.clientY, hit: true, inputTrusted: event.isTrusted });
+    const graded = grade(events, scenario);
+    const error = graded.temporalDecision?.signedCenterErrorMs;
+    result.textContent = `${graded.temporalDecision?.outcome ?? graded.outcome}${error === null || error === undefined ? '' : ` · ${error >= 0 ? '+' : ''}${error.toFixed(0)} ms`}`;
+    finish(graded.temporalDecision?.outcome === 'valid' ? 'Click registered inside the activation window.'
+      : graded.temporalDecision?.outcome === 'early' ? 'Clicked before the activation window opened.'
+        : graded.temporalDecision?.outcome === 'late' ? 'Clicked after the activation window closed.' : 'No valid timing response.');
+    return;
+  }
   if (phase === 'active' && now >= deadline) {
     finishExpiredWindow(now);
     return;
@@ -639,7 +787,8 @@ function updatePracticeLevels(): void {
     const option = document.createElement('option');
     option.value = String(level);
     const seconds = defaultConfig.responseWindowsMs[level - 1]! / 1000;
-    option.textContent = category === 'target-acquisition' ? `Level ${level} · ${targetAcquisitionObjectsByLevel[level - 1]} objects`
+    option.textContent = category === 'temporal-decision-making' ? `Level ${level} · ${(temporalDecisionWindowWidthsMs[level] / 1000).toString()} s window`
+      : category === 'target-acquisition' ? `Level ${level} · ${targetAcquisitionObjectsByLevel[level - 1]} objects`
       : category === 'dynamic-tracking' ? `Level ${level} · ${dynamicTrackingObjectCounts[level as keyof typeof dynamicTrackingObjectCounts]} moving ${level === 1 ? 'object' : 'objects'}`
       : category === 'multi-step-reaction' ? `Level ${level} · ${multiStepReactionLengths[level as keyof typeof multiStepReactionLengths]} cues`
       : `Level ${level} · ${seconds} ${seconds === 1 ? 'second' : 'seconds'}`;

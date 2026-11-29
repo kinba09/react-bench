@@ -1,17 +1,41 @@
 import { multiStepReactionLengths } from './registry.js';
-import type { BrowserEvent, InhibitoryControlOutcome, InhibitoryControlScenario, MultiStepReactionScenario, MultiStepStepEvidence, Outcome, Scenario } from './types.js';
+import type { BrowserEvent, InhibitoryControlOutcome, InhibitoryControlScenario, MultiStepReactionScenario, MultiStepStepEvidence, Outcome, Scenario, TemporalDecisionOutcome } from './types.js';
 
 export interface GradeResult {
   outcome: Outcome;
   reactionLatencyMs: number | null;
   conditionOutcome?: InhibitoryControlOutcome;
   multiStepSteps?: MultiStepStepEvidence[];
+  temporalDecision?: { outcome: TemporalDecisionOutcome; signedCenterErrorMs: number | null; absoluteCenterErrorMs: number | null;
+    centerSource: 'actual-window' | 'scheduled-window' | 'unavailable' };
 }
 
 export function grade(events: BrowserEvent[], scenario?: Scenario): GradeResult {
   if (scenario?.category === 'multi-step-reaction') return gradeMultiStepReaction(events, scenario);
   const activation = events.find(event => event.type === 'activated');
   const click = events.find(event => event.type === 'action-registered');
+  if (scenario?.category === 'temporal-decision-making') {
+    const plannedStartAtMs = events.find(event => event.type === 'started')?.plannedActivationAtMs;
+    const scheduledCenterAtMs = plannedStartAtMs === undefined ? null : plannedStartAtMs + scenario.activationWindowMs / 2;
+    const centerAtMs = activation
+      ? activation.windowCenterAtMs ?? activation.atMs + scenario.activationWindowMs / 2 : scheduledCenterAtMs;
+    const centerSource = activation ? 'actual-window' : centerAtMs === null ? 'unavailable' : 'scheduled-window';
+    if (!click) return { outcome: 'expired', reactionLatencyMs: null,
+      temporalDecision: { outcome: 'omitted', signedCenterErrorMs: null, absoluteCenterErrorMs: null, centerSource } };
+    if (!activation) {
+      const signedCenterErrorMs = centerAtMs === null ? null : click.atMs - centerAtMs;
+      return { outcome: 'premature', reactionLatencyMs: null, temporalDecision: { outcome: 'early',
+        signedCenterErrorMs, absoluteCenterErrorMs: signedCenterErrorMs === null ? null : Math.abs(signedCenterErrorMs), centerSource } };
+    }
+    const signedCenterErrorMs = click.atMs - centerAtMs!;
+    const absoluteCenterErrorMs = Math.abs(signedCenterErrorMs);
+    const temporalOutcome: TemporalDecisionOutcome = click.atMs < activation.atMs ? 'early'
+      : click.atMs < activation.deadlineAtMs! ? 'valid' : 'late';
+    const outcome: Outcome = temporalOutcome === 'valid' ? 'success'
+      : temporalOutcome === 'early' ? 'premature' : temporalOutcome === 'late' ? 'wrong' : 'expired';
+    return { outcome, reactionLatencyMs: null,
+      temporalDecision: { outcome: temporalOutcome, signedCenterErrorMs, absoluteCenterErrorMs, centerSource } };
+  }
   if (scenario?.category === 'inhibitory-control' && scenario.condition === 'delayed-stop') {
     const signal = events.find(event => event.type === 'stop-signal');
     const expiration = events.find(event => event.type === 'expired');
