@@ -1,25 +1,40 @@
 # Codex CLI browser smoke validation
 
-## Observed result
+This is an opt-in integration check, not a benchmark comparison. It uses one Visual Reaction level 1 trial, a seeded 1.5–2 second initial wait, and a relaxed 45-second response window. Keep it separate from standard profile results.
 
-The local Codex CLI attempt on 2026-11-25 (America/Phoenix) authenticated through the existing ChatGPT sign-in and reached its configured computer-use tools. Browser access failed before the participant pressed Start. No scored agent result was produced.
+## Latest attempt
 
-The run used Codex CLI 0.158.0 and `gpt-6-sol`, which appeared in the CLI's available model catalog. The saved CLI configuration named `gpt-6.1-sol`, which the account rejected, so the smoke attempt supplied an explicit model override. The global configuration was left unchanged.
+On 2026-11-29, Codex CLI 0.158.0 reported `Logged in using ChatGPT` from `codex login status`. The run used `gpt-6-sol` with an explicit model selection. This verifies the local ChatGPT sign-in path used by the CLI; it does not establish an account's subscription entitlement, API billing status, or remaining usage. ReactBench does not receive or store the user's credentials.
 
-The browser tool failed with `native pipe closed before response`. The subsequent native-app attempt reported `Computer Use was not approved to use Brave Browser`. The CLI then stopped without starting the trial. Browser access in the desktop parent chat does not establish that a separate CLI process has that same access.
+`codex mcp list` showed `cua_repl` as enabled and `computer-use` as disabled (the Auth column showed `Unsupported`). In a fresh ephemeral `codex exec` conversation, the CLI attempted `cua.createBrowserTab("iab", "<session URL>", { visible: true })` through `cua_repl` to open the local session in the in-app browser. The call returned `native pipe closed before response`, with no tab state returned. Start was not pressed, and no click was attempted. No alternate browser or screenshot feed was used.
 
-## Trial profile
+The local one-trial session was then cancelled. Its export records `status: cancelled`, `plannedTrials: 1`, and `recordedTrials: 0` under `results/codex-cli-smoke-2026-11-29/`. The tool transport failure is the concrete reason this attempt could not produce a genuine scored Codex run. Treat Codex browser support as **unvalidated** until a fresh attempt completes a scored trial.
 
-The attempted profile used Visual Reaction level 1, one seeded trial, a 1.5–2 second initial wait, and a relaxed 45-second response window. This was an integration check. Keep it labelled separately from the standard response-window profile in any future results.
+An earlier attempt on 2026-11-25 also failed before Start: the browser tool returned `native pipe closed before response`, and the subsequent native-app attempt reported `Computer Use was not approved to use Brave Browser`. Access from a Codex desktop parent chat does not establish that a separate CLI process can use the same browser.
 
-The agent received the session URL and instructions to read the page, press Start, observe with its own tools, and click the target once it turned green. Its prompt excluded source inspection, game-state access, page JavaScript, shell commands, and direct session API access. ReactBench supplied no images.
+## Repeat the check
 
-## Repeating the check
+1. In the terminal that will run Codex, check `codex --version`, `codex login status`, `codex debug models`, and `codex mcp list`. Use a model available to that account. The [smoke profile](../configs/codex-cli-smoke.json) is intentionally not comparable to standard benchmark results.
+2. Start a fresh local session. For example:
 
-1. Confirm `codex login status`, `codex --version`, and `codex debug models` in the terminal that will run the agent. Choose a model listed for that account.
-2. Check `codex mcp list` and confirm that the configured browser/computer tool can open a browser from that CLI process. A listed tool still needs working transport and app permissions.
-3. Start a local session with `npm run session -- --no-open --port 0 --agent "Codex CLI" --model MODEL --tool TOOL`. Record the actual model and tool names.
-4. Run a fresh CLI conversation with the printed URL and the visual task instructions. Keep authentication in the official client. The agent should open the page, press Start, observe, and act through its own tools.
-5. Retain the resulting ReactBench exports and permitted client timing evidence. Record browser/tool access errors as integration failures, and leave unexposed model timings unavailable.
+   ```sh
+   npm run session -- --config configs/codex-cli-smoke.json \
+     --output results/codex-cli-smoke-run --no-open --port 0 \
+     --agent 'Codex CLI' --model MODEL --client 'Codex CLI VERSION' \
+     --tool 'ACTUAL BROWSER TOOL' \
+     --context-policy 'Fresh CLI conversation; single-trial smoke run'
+   ```
 
-Live Codex support still requires a successful authenticated browser-session run. Scripted Chromium tests validate the session implementation separately.
+   Give the printed session URL to a browser tool running on the same host, or use a host-reachable URL if the browser runs elsewhere. A `127.0.0.1` URL works only from the machine that owns the session listener.
+3. Start a fresh, ephemeral Codex CLI conversation with a model available to that account:
+
+   ```sh
+   codex exec --ephemeral --json --model MODEL --sandbox read-only \
+     --skip-git-repo-check -C /private/tmp -
+   ```
+
+   Prompt it to open the printed URL with its own visible browser/computer tool, read the page rules, press Start, observe the live page, and act once. Do not provide screenshots from ReactBench or allow shell commands, source, DOM/canvas inspection, page JavaScript, developer tools, or the session API. If the configured browser tool fails, record the exact error and stop; a desktop browser opened separately is not evidence that the CLI can access it.
+4. After a completed or failed attempt, let pending tool actions settle before acknowledging readiness. If control of pending input is lost, cancel the session rather than preparing another trial. Browser events do not carry a native tool-call ID, so ReactBench cannot cancel or attribute arbitrary queued input. `--context-policy` records the operator's policy; it does not reset the CLI context.
+5. Keep the JSON, JSONL, and HTML exports with the opt-in run record. Browser activation and click timing come from ReactBench's browser clock. Record external tool timing only when the CLI exposes it; model-processing time remains unavailable otherwise. Account usage/limits are determined by the local Codex authentication and selected model, not by ReactBench.
+
+ReactBench's credential-free [session tests](../tests/session.test.mjs) and [handoff tests](../tests/session-handoff.test.mjs) use controlled browser participants to check scoring, readiness, cancellation, and inter-trial isolation. They validate the session protocol only; they are not Codex runs and must not be presented as agent performance evidence.
