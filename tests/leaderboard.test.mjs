@@ -7,7 +7,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { loadComparisonReports } from '../dist/comparison.js';
-import { createLeaderboard, leaderboardData, renderLeaderboard, renderLeaderboardMarkdown, writeLeaderboard } from '../dist/leaderboard.js';
+import { createLeaderboard, scoreAgentSuite, leaderboardData, renderLeaderboard, renderLeaderboardMarkdown, writeLeaderboard } from '../dist/leaderboard.js';
+import { createPlan, defaultFullProfileConfigs } from '../dist/registry.js';
 import { grade } from '../dist/grader.js';
 import { summarize } from '../dist/reporter.js';
 
@@ -36,6 +37,33 @@ test('published genuine exports retain their hashes and all 90 trials pass plan,
   assert.match(html, /There is no head-to-head comparison yet/);
   assert.match(html, /go: 0\/5 · no-go: 5\/5 · delayed-stop: 5\/5/);
   assert.match(html, /including early and late failures/);
+});
+
+test('suite score requires six compatible games and keeps the 90-trial archive opt-in', () => {
+  const historical = scoreAgentSuite(inputs, 'legacy-90');
+  assert.equal(historical.correct, 28);
+  assert.equal(historical.total, 90);
+  assert.throws(() => scoreAgentSuite(inputs), /standard-30/);
+  assert.throws(() => scoreAgentSuite(inputs.slice(1)), /six games/);
+
+  // In-memory test data only. Select matching scenarios to exercise the 30-trial
+  // contract without publishing or treating these inputs as a fresh evaluation.
+  const fixtures = defaultFullProfileConfigs(inputs[0].report.config.seed).map(config => {
+    const input = structuredClone(inputs.find(input => input.report.category === config.category));
+    const report = input.report;
+    report.trials = createPlan(config).map(scenario => report.trials.find(trial => trial.id === scenario.id));
+    report.config = config;
+    report.plannedTrials = report.trials.length;
+    report.summary = summarize(report.trials, config.category);
+    return input;
+  });
+  const result = scoreAgentSuite(fixtures);
+  assert.equal(result.total, 30);
+  assert.deepEqual(result.games.map(game => game.total), [5, 5, 5, 5, 5, 5]);
+  const passes = fixtures.flatMap(input => input.report.trials).filter(trial => trial.outcome === 'success').length;
+  assert.equal(result.score, 100 * passes / 30);
+  fixtures[1].report.agent.model = 'different model';
+  assert.throws(() => scoreAgentSuite(fixtures), /same declared agent/);
 });
 
 test('leaderboard rejects partial, control, fixture, unclassified, incomplete-metadata, and altered evidence', () => {
