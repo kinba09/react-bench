@@ -22,6 +22,8 @@ For example, start a task in your agent's usual client and give it this prompt. 
 
 The agent chooses when to observe and what action to take. If it takes a screenshot, its own tool takes it. ReactBench does not send images, poll the screen, supply pointer actions, or require tool logs. In the latest [Codex CLI smoke attempt](codex-cli-smoke.md), the configured `cua_repl` call failed with `native pipe closed before response` before Start. Genuine client runs remain tracked in [#12](https://github.com/kinba09/react-bench/issues/12) and [#13](https://github.com/kinba09/react-bench/issues/13).
 
+For the local Claude Code route, prerequisites, opt-in session procedure, fixture limits, and this workspace's live-run blocker, see [Claude Code browser-session validation](claude-code-validation.md).
+
 ## Session lifecycle
 
 1. **Ready.** The server builds the selected run from its configuration and seed. The page shows the session ID, trial number, level, game rules, relevant reference cues, and a Start button. The browser can preview this state before the timed task begins.
