@@ -1,6 +1,6 @@
 # Run Codex CLI with its own browser
 
-The standalone Playwright MCP route completed a genuine one-trial smoke check and the standard 90-trial profile on 2026-11-30. The tested setup was Codex CLI 0.158.0, ChatGPT sign-in, gpt-6-luna with xhigh reasoning, and Playwright MCP 0.0.86. See the [evaluation record](evaluations/codex-cli-2026-11-30.md) for results and limits.
+The standalone Playwright MCP route completed a genuine one-trial smoke check and the original 90-trial profile on 2026-11-30. The tested setup was Codex CLI 0.158.0, ChatGPT sign-in, gpt-6-luna with xhigh reasoning, and Playwright MCP 0.0.86. See the [evaluation record](evaluations/codex-cli-2026-11-30.md) for results and limits.
 
 The [published results archive](leaderboard/README.md) includes all six scored exports and readable trial reports. The [category leaderboard](leaderboard/leaderboard.md) shows this first baseline with timing sample counts and complete setup labels.
 
@@ -61,20 +61,20 @@ After the participant finishes, inspect terminal 1 and its `results.json` or `re
 
 ## Run the standard profile
 
-Use the same two-terminal procedure with each configuration below, a new output directory for each category, and `--trials 15` in the participant command. Keep the model, effort, seed, and browser settings matched across categories.
+Use the same two-terminal procedure with each configuration below, a new output directory for each category, and `--trials 5` in the participant command. Keep the model, effort, seed, and browser settings matched across categories.
 
 | Category | Configuration | Trials |
 | --- | --- | ---: |
-| Visual Reaction | configs/visual-reaction.json | 15 |
-| Target Acquisition | configs/target-acquisition.json | 15 |
-| Dynamic Tracking | configs/dynamic-tracking.json | 15 |
-| Inhibitory Control | configs/inhibitory-control.json | 15 |
-| Multi-Step Reaction | configs/multi-step-reaction.json | 15 |
-| Temporal Decision-Making | configs/temporal-decision-making.json | 15 |
+| Visual Reaction | configs/visual-reaction.json | 5 |
+| Target Acquisition | configs/target-acquisition.json | 5 |
+| Dynamic Tracking | configs/dynamic-tracking.json | 5 |
+| Inhibitory Control | configs/inhibitory-control.json | 5 |
+| Multi-Step Reaction | configs/multi-step-reaction.json | 5 |
+| Temporal Decision-Making | configs/temporal-decision-making.json | 5 |
 
-For example, start terminal 1 with `--config configs/target-acquisition.json --output results/codex-target-a`, then start terminal 2 with `--trials 15 --output results/codex-target-a/agent`. Update the context-policy label to say one fresh CLI conversation and isolated browser per category, with context retained across its 15 trials. The recorded 90-trial run used this policy.
+For example, start terminal 1 with `--config configs/target-acquisition.json --output results/codex-target-a`, then start terminal 2 with `--trials 5 --output results/codex-target-a/agent`. Update the context-policy label to say one fresh CLI conversation and isolated browser per category, with context retained across its five trials. These six sessions now total 30 trials. The recorded 90-trial run retains its original 15-trial configurations in the results archive.
 
-Inhibitory Control includes one go, one no-go, and one delayed-stop per level. Each complete Multi-Step sequence counts as one trial. Failed or expired trials remain failures; continue to the next trial without changing deadlines or replaying the outcome. The default `npm run benchmark` command runs the privileged offline oracle, not a Codex participant.
+Inhibitory Control selects one seeded condition per level, balancing go, no-go, and delayed-stop across five trials (counts 2, 2, and 1). Each complete Multi-Step sequence counts as one trial. Failed or expired trials remain failures; continue to the next trial without changing deadlines or replaying the outcome. The default `npm run benchmark` command runs the privileged offline oracle, not a Codex participant.
 
 ## What the launcher configures
 

@@ -12,7 +12,7 @@ All four implemented games support browser practice, the privileged offline orac
 
 ## Solution
 
-Build ReactBench as six controlled Chromium benchmark games, each with five numbered difficulty levels. The initial evaluation contains three trials per category per level, for 90 trials per evaluated agent setup and declared tool profile. The environment continues advancing while an agent observes, reasons, and acts.
+Build ReactBench as six controlled Chromium benchmark games, each with five numbered difficulty levels. The default evaluation contains one trial per category per level, for 30 trials per evaluated agent setup and declared tool profile. The environment continues advancing while an agent observes, reasons, and acts.
 
 Provide a browser evaluation session with visible instructions/readiness, seeded progression, deterministic browser-event grading, honest timing, and local result exports. Agents operate the page using their own tools. Optional client launchers may coordinate setup and context resets, but ReactBench supplies no screenshot feed, continuous capture, or required custom screenshot/action bridge. Retain a separately labelled privileged offline oracle control and category metrics without an overall score.
 
@@ -24,8 +24,8 @@ Provide a browser evaluation session with visible instructions/readiness, seeded
 4. As a local user, I want an offline oracle baseline, so that I can validate the benchmark without a commercial model account.
 5. As a researcher, I want the oracle clearly identified as privileged, so that its results cannot be mistaken for fair visual-agent performance.
 6. As an evaluator, I want six categories and five numbered levels, so that I can inspect performance across distinct tasks and difficulty settings.
-7. As a developer, I want three initial trials per category per level, so that I can validate the workflow before expanding evaluation volume.
-8. As an evaluator, I want configurable trial counts and category selections, so that the initial 90-trial profile can grow without redesigning the benchmark.
+7. As a developer, I want one trial per category per level by default, so that a complete evaluation has 30 trials while the original 90-trial profile remains available.
+8. As an evaluator, I want configurable trial counts and category selections, so that the default 30-trial profile can grow without redesigning the benchmark.
 9. As a researcher, I want configurable game timing and a declared agent tool setup, so that comparisons have explicit conditions without imposing a benchmark screenshot rate.
 10. As a Visual Reaction participant, I want a red target to turn green after a random wait, so that my response delay can be measured from its activation.
 11. As an evaluator, I want Visual Reaction response windows to shorten across levels, so that later levels impose greater response pressure.
@@ -39,7 +39,7 @@ Provide a browser evaluation session with visible instructions/readiness, seeded
 19. As an Inhibitory Control participant, I want green go cues and red no-go cues, so that appropriate action and withholding can both be evaluated.
 20. As an evaluator, I want delayed-stop trials, so that I can evaluate withholding after an initial go cue.
 21. As an evaluator, I want pre-stop and post-stop responses recorded separately, so that failed stops remain interpretable.
-22. As a developer, I want one go, one no-go, and one delayed-stop trial at every Inhibitory Control level initially, so that all three conditions are covered within the agreed trial count.
+22. As a developer, I want one seeded Inhibitory Control condition at each level, balanced across the five trials, so that the default stays at 30 trials while retaining all three condition types. The legacy profile keeps every condition at every level.
 23. As a researcher, I want stop delays to vary reproducibly around their nominal values, so that trials do not always use one fixed stop schedule.
 24. As a Multi-Step Reaction participant, I want cues presented one at a time with individual deadlines, so that I can respond to each step in order.
 25. As an evaluator, I want sequence lengths to increase across levels, so that longer chains of correct responses are evaluated.
@@ -76,7 +76,7 @@ Provide a browser evaluation session with visible instructions/readiness, seeded
 56. As a researcher, I want category and difficulty breakdowns with correct/total counts, so that aggregate results do not hide specific weaknesses.
 57. As a researcher, I want individual trial logs and failure reasons, so that I can inspect misses, premature actions, failed stops, and expired windows.
 58. As a researcher, I want valid response medians alongside success counts, so that fast successful responses do not conceal frequent failures.
-59. As a researcher, I want P95 marked insufficient samples in the initial profile, so that three trials per level do not imply reliable tail-latency comparisons.
+59. As a researcher, I want P95 marked insufficient samples in the initial profile, so that one trial per level does not imply reliable tail-latency comparisons.
 60. As a researcher, I want accuracy-versus-latency comparisons for labelled compatible agent setups, so that differences in game conditions and native tools are visible without a shared screenshot cadence.
 61. As a researcher, I want machine-readable trial data and an offline human-readable report, so that I can analyze and share results without a hosted service.
 62. As a contributor, I want category registration and agent integration separated from game rendering, so that I can extend ReactBench without rewriting the benchmark.
@@ -89,7 +89,7 @@ Provide a browser evaluation session with visible instructions/readiness, seeded
 - Keep the Environment Engine, Task Registry, Session Controller, Deterministic Grader, and Results Reporter separate from agent reasoning. Optional Agent Launchers manage client setup/lifecycle only; they do not supply screenshots or route task input.
 - Run the browser task locally. Use a 1280 × 720 viewport and device scale 1 as the initial controlled profile where supported; record actual settings and label other profiles separately. No benchmark capture cadence is required.
 - Run the environment in real time while agents use their own tools to observe, reason, and act. ReactBench must not continuously capture frames, provide images, or require screenshot telemetry in evaluated sessions.
-- The initial profile comprises six categories × five levels × three trials = 90 trials per evaluated agent setup and declared tool profile. A Multi-Step Reaction trial is one complete sequence. Inhibitory Control uses one go, one no-go, and one delayed-stop trial per level within that total.
+- The default profile comprises six categories × five levels × one trial = 30 trials per evaluated agent setup and declared tool profile. A Multi-Step Reaction trial is one complete sequence. Inhibitory Control selects one condition per level using a seeded balanced schedule, with condition counts 2, 2, and 1. The original 90-trial profile and published results remain available without modification.
 - Use seeded generation for scenario parameters, target placement, initial delays, stop-delay variation, and trial ordering. Compared agents receive identical generated scenarios and ordering under the same configuration. Reproducibility covers inputs and grading of recorded event traces, not identical real-world execution latency.
 - Initial cues follow a seeded random wait of 1–4 seconds after readiness. Keep target size and movement speed constant across the initial difficulty progression; choose explicit implementation defaults and record them in metadata.
 - Use the following initial configurable timings and counts. These settings have been agreed as starting values, not empirically calibrated difficulty levels.
@@ -132,7 +132,7 @@ Provide a browser evaluation session with visible instructions/readiness, seeded
 - Preserve individual trial logs and machine-readable exports with run/configuration identity, seeds, scenario parameters, scheduled and observed events, available observation/action timings, outcomes, failure reasons, and clock/availability metadata.
 - Include available agent/model/client versions, native tool identity, optional launcher version, declared observation/context policy, actual viewport/device scale, browser/runtime, OS, and hardware. Do not require screenshot frequency; unknown values stay unknown.
 - Generate offline reports with category/level outcomes, individual evidence, timing summaries, failure breakdowns, and accuracy-versus-latency views. Compare labelled game/browser profiles and declared agent tool/context setups. Keep oracle controls separate; missing external tool timings do not block reports.
-- Mark P95 as insufficient samples in the initial three-trial profile. Larger profiles may enable P95 summaries with sample counts and explicit calculation rules. Do not claim statistically reliable rankings or millisecond-level physical precision from the initial profile.
+- Mark P95 as insufficient samples in the default one-trial-per-level profile. Larger profiles may enable P95 summaries with sample counts and explicit calculation rules. Do not claim statistically reliable rankings or millisecond-level physical precision from the initial profile.
 - Retain the initial project requirements for an Apache-2.0 license, setup/usage documentation, example configuration and clearly identified example result data, reproducibility guidance, contribution guidelines, automated tests, and GitHub Actions CI. Keep default validation free of commercial model credentials.
 - Retain the small local TypeScript/Chromium architecture, explicit session/event contracts, and documented target-size/movement defaults; avoid databases, distributed services, or mandatory cloud infrastructure.
 
@@ -142,7 +142,7 @@ Provide a browser evaluation session with visible instructions/readiness, seeded
 - Good tests verify observable outcomes, timing availability/provenance, deadline behavior, permitted input routing, reproducibility of generated scenarios, and report contents. Avoid tests of private functions, rendering component internals, or tests that merely duplicate implementation logic.
 - Use scripted browser participants and controlled input schedules for credential-free success/failure tests. They are test fixtures, not offline visual competitors. Retain the privileged oracle as a separately labelled control.
 - Existing Chromium runner tests and oracle reports provide implementation evidence. Extend coverage to scored browser sessions; practice alone is not a complete evaluated run.
-- Run the complete 90-trial oracle profile offline and verify category/level coverage, configuration propagation, and the one-go/one-no-go/one-stop composition at every Inhibitory Control level.
+- Run the complete 30-trial oracle profile offline and verify one trial per category/level, configuration propagation, and balanced Inhibitory Control condition coverage. Check that legacy seeded plans and saved 90-trial grades remain unchanged.
 - Verify each category's successful path and externally distinct failures: early and expired Visual Reaction clicks; correct and incorrect Target Acquisition objects; correct and incorrect moving-target hits; clicks during Watch/Hidden phases; successful reacquisition after reappearance; go omissions, no-go clicks, pre-stop and post-stop failures; complete and failed sequences; and early, valid, and late Temporal Decision-Making clicks.
 - Verify increasing object counts and sequence lengths for all levels, the exact default phase durations/configured windows, and that task completion does not depend on pointer distance.
 - Check boundary behavior at phase transitions and response-window edges, and document consistent registration/deadline semantics. Assert grading against the recorded task conditions, not agent self-reports or an LLM judge.
@@ -160,7 +160,7 @@ Provide a browser evaluation session with visible instructions/readiness, seeded
 - A seventh category or a separate Predictive Reaction game; levels 4–5 of Dynamic Tracking instead use visible reacquisition after occlusion.
 - Clicking invisible targets, continuous pointer-following tasks, or pointer-to-center distance metrics.
 - A separate easy/medium/hard scheme, a mandatory 100-trial-per-category initial run, or a bundled offline pixel-based visual agent.
-- An overall composite score, a public leaderboard service, reliable rankings from the 90-trial development profile, or P95 claims from three trials per level.
+- An overall composite score, a public leaderboard service, reliable rankings from these development profiles, or P95 claims from one trial per level.
 - General-purpose browser workflow tasks, desktop-wide or mobile benchmark environments, agent-side DOM/JavaScript shortcuts, LLM-as-judge grading, or treating the oracle as a legitimate visual competitor.
 - Production isolation of arbitrary untrusted tools/launchers, distributed infrastructure, databases, required cloud services, or hosted credential sharing.
 - Bundled integrations for every named existing framework. Agent S, OpenCUA, UI-TARS, Cua, and Browser Use were examples discussed, not additional adapters already approved for implementation.
@@ -170,7 +170,7 @@ Provide a browser evaluation session with visible instructions/readiness, seeded
 
 ## Further Notes
 
-- This specification incorporates the latest browser-first decision: agents own observation/input through their tools, and ReactBench owns the task and scoring. This supersedes earlier screenshot-feed/MCP-bridge requirements while retaining six categories, five levels, binary tracking hits, reacquisition, and three trials per level.
+- This specification incorporates the latest browser-first decision: agents own observation/input through their tools, and ReactBench owns the task and scoring. This supersedes earlier screenshot-feed/MCP-bridge requirements while retaining six categories, five levels, binary tracking hits, reacquisition, and one trial per level by default. The prior 90-trial results and replay profile are preserved.
 - Preserve modular game/session/grading/reporting boundaries, deterministic scoring, oracle separation, reproducibility, licensing, contribution guidance, and credential-free CI.
 - See [the implementation plan](plan.md) for the remaining games, lifecycle validation, and genuine Codex and Claude runs.
 - Codex CLI and Claude Code remain planned client targets. Their native browser/computer tools and session attachment must be validated; this plan does not establish live compatibility.

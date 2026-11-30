@@ -4,7 +4,7 @@ ReactBench is a local benchmark for computer-use agents. It runs timed games in 
 
 ## Results and leaderboard
 
-The first published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.158.0, and Playwright MCP 0.0.86**. It recorded all 90 standard trials on 2026-11-30:
+The first published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.158.0, and Playwright MCP 0.0.86**. It recorded all 90 trials in the original profile on 2026-11-30:
 
 | Game | Correct / total |
 | --- | ---: |
@@ -34,7 +34,9 @@ Then run the full offline control:
 npm run benchmark -- --seed study-a --output results/study-a
 ```
 
-Without `--config`, this runs the complete **90-trial profile**: six games, five levels per game, and three trials per level. Inhibitory Control has one go, one no-go, and one delayed-stop trial at each level. Multi-Step Reaction counts a whole cue sequence as one trial.
+Without `--config`, this runs the **30-trial profile**: six games × five levels × one trial per level. Inhibitory Control selects one condition per level, with go, no-go, and delayed-stop balanced across its five trials (2, 2, and 1, assigned by the seed). Multi-Step Reaction counts a whole cue sequence as one trial.
+
+The old 90-trial results remain available above. To reproduce that longer control profile, add `--profile legacy-90`. The 30- and 90-trial profiles are kept separate in comparisons and leaderboards.
 
 When it finishes, open `results/study-a/report.html`. That page links to a report for each game. The reports come from a privileged Playwright oracle that reads hidden scenario state. They are control data, not visual-agent performance.
 
@@ -126,7 +128,7 @@ npm run typecheck
 npm test
 ```
 
-The test suite uses Chromium and scripted fixtures. It does not require a commercial model account. The full-profile test runs all 90 trials through the real runner.
+The test suite uses Chromium and scripted fixtures. It does not require a commercial model account. The full-profile test runs the new 30 trials through the real runner. Other tests deliberately wait for real browser deadlines, omissions, withholding, and multi-step sequences, so a complete suite takes several minutes. Type-checking or running only the relevant test file is faster while editing. The old 90-trial archive is checked by replaying saved plans and grades, without running 90 new browser trials.
 
 For contribution steps, see [CONTRIBUTING.md](CONTRIBUTING.md). Other guides cover [Codex CLI](docs/codex-cli-smoke.md), [Claude Code](docs/claude-code-validation.md), [timing validation](docs/timing-validation.md), and [benchmark design](docs/design.md).
 

@@ -1,6 +1,6 @@
 # Codex CLI browser smoke validation
 
-**Current validated route:** use the [standalone Playwright MCP guide](codex-cli-browser.md). On 2026-11-30, Codex CLI with gpt-6-luna/xhigh completed both a one-trial smoke check and the standard 90-trial profile. The [evaluation record](evaluations/codex-cli-2026-11-30.md) gives the exact setup and results. The desktop-bridge procedure below is historical and failed before Start.
+**Current validated route:** use the [standalone Playwright MCP guide](codex-cli-browser.md). On 2026-11-30, Codex CLI with gpt-6-luna/xhigh completed both a one-trial smoke check and the original 90-trial profile. The [evaluation record](evaluations/codex-cli-2026-11-30.md) gives the exact setup and results. The desktop-bridge procedure below is historical and failed before Start.
 
 This is an opt-in integration check, not a benchmark comparison. It uses one Visual Reaction level 1 trial, a seeded 1.5–2 second initial wait, and a relaxed 45-second response window. Keep it separate from standard profile results.
 

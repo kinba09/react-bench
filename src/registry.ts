@@ -2,25 +2,25 @@ import type { BenchmarkConfig, Category, DynamicTrackingConfig, DynamicTrackingL
 
 export const defaultConfig: VisualReactionConfig = {
   category: 'visual-reaction', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5],
-  trialsPerLevel: 3,
+  trialsPerLevel: 1,
   initialDelayMs: [1000, 4000], responseWindowsMs: [5000, 4000, 3000, 2000, 1000],
 };
 export const targetAcquisitionConfig: TargetAcquisitionConfig = {
   category: 'target-acquisition', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5],
-  trialsPerLevel: 3, initialDelayMs: [1000, 4000],
+  trialsPerLevel: 1, initialDelayMs: [1000, 4000],
 };
 
 export const defaultDynamicTrackingConfig: DynamicTrackingConfig = {
   category: 'dynamic-tracking', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5],
-  trialsPerLevel: 3, clickWindowMs: 10_000, initialDelayMs: [1000, 4000],
+  trialsPerLevel: 1, clickWindowMs: 10_000, initialDelayMs: [1000, 4000],
 };
 export const defaultInhibitoryControlConfig: InhibitoryControlConfig = {
   category: 'inhibitory-control', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5],
-  trialsPerLevel: 1, initialDelayMs: [1000, 4000],
+  trialsPerLevel: 1, conditionSampling: 'balanced', initialDelayMs: [1000, 4000],
   responseWindowsMs: [5000, 4000, 3000, 2000, 1000],
 };
 export const defaultMultiStepReactionConfig: MultiStepReactionConfig = {
-  category: 'multi-step-reaction', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5], trialsPerLevel: 3,
+  category: 'multi-step-reaction', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5], trialsPerLevel: 1,
   initialDelayMs: [1000, 4000],
 };
 export const multiStepReactionLengths: Record<Level, number> = { 1: 2, 2: 3, 3: 4, 4: 6, 5: 8 };
@@ -29,13 +29,22 @@ export const multiStepReactionInterStepDelayMs = 350 as const;
 export const multiStepDirections: readonly MultiStepDirection[] = ['up', 'right', 'down', 'left'];
 export const defaultTemporalDecisionMakingConfig: TemporalDecisionMakingConfig = {
   category: 'temporal-decision-making', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5],
-  trialsPerLevel: 3, initialDelayMs: [1000, 4000], lateResponseMs: 2000,
+  trialsPerLevel: 1, initialDelayMs: [1000, 4000], lateResponseMs: 2000,
 };
 
-export function defaultFullProfileConfigs(seed = defaultConfig.seed): BenchmarkConfig[] {
+export type TrialProfile = 'standard-30' | 'legacy-90';
+
+export function defaultFullProfileConfigs(seed = defaultConfig.seed, profile: TrialProfile = 'standard-30'): BenchmarkConfig[] {
+  if (profile !== 'standard-30' && profile !== 'legacy-90') throw new Error('Unknown trial profile. Use standard-30 or legacy-90.');
   return [defaultConfig, targetAcquisitionConfig, defaultDynamicTrackingConfig, defaultInhibitoryControlConfig,
     defaultMultiStepReactionConfig, defaultTemporalDecisionMakingConfig]
-    .map(config => validateConfig({ ...structuredClone(config), seed }));
+    .map(config => {
+      if (profile === 'legacy-90' && config.category === 'inhibitory-control') {
+        const { conditionSampling: _sampling, ...legacy } = config;
+        return validateConfig({ ...legacy, seed });
+      }
+      return validateConfig({ ...structuredClone(config), seed, trialsPerLevel: profile === 'legacy-90' ? 3 : 1 });
+    });
 }
 
 export const temporalDecisionWindowWidthsMs: Record<Level, number> = { 1: 4000, 2: 3000, 3: 2000, 4: 1000, 5: 500 };
@@ -131,7 +140,7 @@ export function validateConfig(input: unknown): BenchmarkConfig {
   }
   const keys = ['category', 'seed', 'levels', 'trialsPerLevel',
     'initialDelayMs', ...(category === 'visual-reaction' || category === 'inhibitory-control' ? ['responseWindowsMs'] : category === 'dynamic-tracking' ? ['clickWindowMs'] : []),
-    ...(category === 'inhibitory-control' ? ['conditions'] : []), ...(category === 'temporal-decision-making' ? ['lateResponseMs'] : [])];
+    ...(category === 'inhibitory-control' ? ['conditions', 'conditionSampling'] : []), ...(category === 'temporal-decision-making' ? ['lateResponseMs'] : [])];
   for (const key of Object.keys(config)) if (!keys.includes(key)) throw new Error(`Unknown configuration option: ${key}`);
   if (typeof config.seed !== 'string' || !config.seed.length || config.seed.length > 200) throw new Error('seed must be a nonempty string of at most 200 characters.');
   const levels = config.levels;
@@ -151,6 +160,9 @@ export function validateConfig(input: unknown): BenchmarkConfig {
     const windows = config.responseWindowsMs;
     if (!Array.isArray(windows) || windows.length !== 5 || windows.some(x => !Number.isFinite(x) || x < 100 || x > 60_000)) throw new Error('responseWindowsMs must contain five durations between 100 and 60000 milliseconds.');
     if (category === 'inhibitory-control') {
+      if (config.conditionSampling !== undefined && config.conditionSampling !== 'all' && config.conditionSampling !== 'balanced') {
+        throw new Error('conditionSampling must be all or balanced.');
+      }
       const conditions = config.conditions === undefined ? inhibitoryControlConditions : config.conditions;
       if (!Array.isArray(conditions) || !conditions.length || conditions.some(condition => !inhibitoryControlConditions.includes(condition))
         || new Set(conditions).size !== conditions.length) {
@@ -227,6 +239,10 @@ export function createPlan(input: BenchmarkConfig): Scenario[] {
   const config = validateConfig(input);
   const random = randomFrom(config.seed);
   const trials: Scenario[] = [];
+  const conditionOrder = config.category === 'inhibitory-control' ? [...(config.conditions ?? inhibitoryControlConditions)] : [];
+  if (config.category === 'inhibitory-control' && config.conditionSampling === 'balanced') {
+    shuffle(conditionOrder, randomFrom(`${config.seed}/inhibitory-control/condition-order`));
+  }
   for (const level of config.levels) {
     for (let repetition = 1; repetition <= config.trialsPerLevel; repetition++) {
       const seed = `${config.seed}/${config.category}/${level}/${repetition}`;
@@ -251,7 +267,11 @@ export function createPlan(input: BenchmarkConfig): Scenario[] {
       } else if (config.category === 'target-acquisition') {
         trials.push(createTargetAcquisitionTrial(seed, level as Level, repetition, initialDelayMs));
       } else if (config.category === 'inhibitory-control') {
-        for (const condition of config.conditions ?? inhibitoryControlConditions) {
+        // An absent sampling option retains the original all-conditions plan exactly.
+        const conditions = config.conditionSampling === 'balanced'
+          ? [conditionOrder[(config.levels.indexOf(level) * config.trialsPerLevel + repetition - 1) % conditionOrder.length]!]
+          : conditionOrder;
+        for (const condition of conditions) {
           const conditionSeed = `${seed}/${condition}`;
           const trialRandom = randomFrom(conditionSeed);
           const base = { id: opaqueTrialId(conditionSeed),

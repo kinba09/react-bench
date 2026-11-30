@@ -2,7 +2,7 @@
 
 ReactBench runs the task and records browser events. The agent uses its existing browser or computer tools to observe the page and click. Scored sessions support Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control (go, no-go, and delayed-stop), Multi-Step Reaction, and Temporal Decision-Making.
 
-To validate the complete offline benchmark without an external agent, run `npm run benchmark` for the [90-trial full profile](full-profile.md). To evaluate a browser agent, use the session flow below.
+To validate the complete offline benchmark without an external agent, run `npm run benchmark` for the [30-trial full profile](full-profile.md). To evaluate a browser agent, use the session flow below.
 
 ## Run an agent with its own tools
 
@@ -67,7 +67,7 @@ The Multi-Step Reaction implementation maps to the full checklist in [issue #8](
 
 | Requirement | Implementation and evidence |
 | --- | --- |
-| 2, 3, 4, 6, and 8 cues; three whole-sequence trials per level | Seeded plan and defaults in the [task registry](../src/registry.ts); replay and plan tests in [multi-step-reaction.test.mjs](../tests/multi-step-reaction.test.mjs). |
+| 2, 3, 4, 6, and 8 cues; one whole-sequence trial per level | Seeded plan and defaults in the [task registry](../src/registry.ts); replay and plan tests in [multi-step-reaction.test.mjs](../tests/multi-step-reaction.test.mjs). |
 | One cue at a time and five seconds for each response | Browser announces one direction in the visible instruction, displays its remaining time, and advances after each correct arrow. |
 | First wrong or premature click ends the sequence | The browser finishes on the first invalid action; runner input is closed after completion. Runner tests confirm a second correct click cannot recover a first wrong click and an early click ends the sequence. |
 | Trial duration derived from all sequence phases | Scenario response budget sums every five-second step and each 350 ms inter-cue pause. An eight-cue Chromium test takes over 15 seconds and completes without the runner cutting it off. |

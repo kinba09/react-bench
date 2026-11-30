@@ -9,6 +9,7 @@
     5
   ],
   "trialsPerLevel": 1,
+  "conditionSampling": "balanced",
   "initialDelayMs": [
     1000,
     4000

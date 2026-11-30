@@ -4,6 +4,8 @@ ReactBench creates an offline leaderboard from saved genuine-agent runs. It does
 
 The [published leaderboard](leaderboard/leaderboard.md) starts with one Codex CLI / gpt-6-luna setup across all six categories. Open `docs/leaderboard/leaderboard.html` in your browser for the visual version, or inspect the [scored exports and provenance](leaderboard/README.md).
 
+New standard runs contain five trials per category (30 total); the published baseline retains its original 15 per category (90 total). Different trial counts and Inhibitory Control sampling policies stay in separate tables. The existing scores are not converted into 30-trial results.
+
 ## Create your own
 
 After installing dependencies, give the command one or more category result files or directories:
@@ -34,6 +36,6 @@ Each table covers one category and matching seed, full configuration, benchmark 
 
 Within a table, individual runs sort by accuracy, highest first. Equal accuracy shares a position. Latency does not break ties: successful-response medians can look faster when an agent misses hard trials. Every supplied run is shown, with no best-attempt selection or pooling of repeated runs. A single entry is labelled **Baseline**.
 
-There is no combined score or overall ranking across games. The initial 15 trials per game do not establish a stable model ranking or P95. Multi-Step Reaction scores full sequences but reports timing per successful cue, including cues in failed sequences. Inhibitory Control shows each condition separately. Temporal Decision-Making shows center-relative error for all registered clicks, including failed clicks. Withholding and omissions have no fabricated click timings.
+There is no combined score or overall ranking across games. Neither five nor fifteen trials per game establish a stable model ranking or P95. Multi-Step Reaction scores full sequences but reports timing per successful cue, including cues in failed sequences. Inhibitory Control shows each condition separately. Temporal Decision-Making shows center-relative error for all registered clicks, including failed clicks. Withholding and omissions have no fabricated click timings.
 
 Software reaction latency covers the complete agent loop. Screenshot intervals and tool-call durations are separate measurements; internal model-request latency remains unavailable for the published CLI run. See its [timing evidence](evaluations/codex-cli-2026-11-30.md#timing-evidence).

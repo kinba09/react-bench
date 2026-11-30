@@ -20,6 +20,8 @@ Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control, Multi
 - Schema 2 removes required screenshots/capture cadence. Actual per-trial display settings are exported; native-tool dispatch/model timing is not invented.
 - Credential-free Chromium tests cover native-input success/failures, readiness/isolation, participant ownership, cancellation, export retry, and the oracle with capture disabled. Native timing tests add slow observations, late decisions, in-flight mouse calls, stale moving-target clicks, pending input after cancellation, and two viewport/scale profiles.
 
+The default full profile now has 30 trials: six games × five levels × one trial. Inhibitory Control samples one balanced condition per level. The original 90-trial data and explicit `legacy-90` replay remain available; different profiles stay separate in comparisons.
+
 ## Next priorities
 
 1. **Validate a genuine Claude Code run — [#13](https://github.com/kinba09/react-bench/issues/13).** The local browser route, prerequisites, repeat procedure, and credential-free lifecycle fixture are documented in [the Claude Code validation guide](claude-code-validation.md). A live authenticated run remains unverified because this workspace has no Claude Code installation or local login. Do not claim live support from the fixture.

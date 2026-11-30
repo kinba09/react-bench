@@ -8,7 +8,7 @@
     4,
     5
   ],
-  "trialsPerLevel": 3,
+  "trialsPerLevel": 1,
   "clickWindowMs": 10000,
   "initialDelayMs": [
     1000,

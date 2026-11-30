@@ -13,17 +13,17 @@ test('runs the real five-level Visual Reaction profile through browser input and
   const output = await mkdtemp(join(tmpdir(), 'reactbench-test-'));
   try {
     const report = await runBenchmark({ config: defaultConfig, outputDir: output });
-    assert.equal(report.trials.length, 15);
+    assert.equal(report.trials.length, 5);
     assert.equal(report.agent.access, 'privileged-oracle');
     assert.equal(report.comparisonClass, 'control-only');
-    assert.equal(report.summary.correct, 15);
+    assert.equal(report.summary.correct, 5);
     assert.equal(report.summary.p95.status, 'insufficient-samples');
     assert.equal(report.environment.viewport.width, 1280);
     assert.equal(report.environment.viewport.height, 720);
     assert.equal(report.environment.deviceScaleFactor, 1);
     assert.equal('screenshotsPerSecond' in report.config, false);
     assert.equal(report.schemaVersion, 2);
-    assert.deepEqual(report.summary.byLevel.map(x => [x.level, x.total]), [[1, 3], [2, 3], [3, 3], [4, 3], [5, 3]]);
+    assert.deepEqual(report.summary.byLevel.map(x => [x.level, x.total]), [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]);
     for (const trial of report.trials) {
       assert.equal(trial.outcome, 'success');
       assert.ok(trial.scenario.initialDelayMs >= 1000 && trial.scenario.initialDelayMs <= 4000);
@@ -45,11 +45,11 @@ test('runs the real five-level Visual Reaction profile through browser input and
     const saved = JSON.parse(await readFile(join(output, 'results.json'), 'utf8'));
     assert.equal(saved.runId, report.runId);
     const lines = (await readFile(join(output, 'trials.jsonl'), 'utf8')).trim().split('\n');
-    assert.equal(lines.length, 15);
+    assert.equal(lines.length, 5);
     const html = await readFile(join(output, 'report.html'), 'utf8');
     assert.match(html, /Control baseline/);
     assert.match(html, /insufficient samples/i);
-    assert.match(html, /15 \/ 15/);
+    assert.match(html, /5 \/ 5/);
   } finally {
     await rm(output, { recursive: true, force: true });
   }
@@ -84,8 +84,8 @@ for (const outcome of ['premature', 'wrong', 'expired']) {
 }
 
 test('plans a seeded go, no-go and delayed-stop cue per level with the specified response windows', () => {
-  const first = createPlan(defaultInhibitoryControlConfig);
-  const replay = createPlan(defaultInhibitoryControlConfig);
+  const first = createPlan({ ...defaultInhibitoryControlConfig, conditionSampling: 'all' });
+  const replay = createPlan({ ...defaultInhibitoryControlConfig, conditionSampling: 'all' });
   assert.equal(first.length, 15);
   assert.deepEqual(first, replay);
   assert.equal(new Set(first.map(trial => trial.id)).size, first.length);
@@ -116,7 +116,7 @@ class InhibitoryOutcomeAdapter extends OracleAdapter {
 
 test('reports go responses, go omissions, forbidden clicks, and successful withholding through the runner', { timeout: 30_000 }, async () => {
   const output = await mkdtemp(join(tmpdir(), 'reactbench-inhibitory-'));
-  const config = { ...defaultInhibitoryControlConfig, seed: 'inhibitory-outcomes', levels: [5], trialsPerLevel: 4,
+  const config = { ...defaultInhibitoryControlConfig, conditionSampling: 'all', seed: 'inhibitory-outcomes', levels: [5], trialsPerLevel: 4,
     conditions: ['go', 'no-go'], initialDelayMs: [100, 100], responseWindowsMs: [250, 250, 250, 250, 250] };
   const plan = createPlan(config);
   const modes = new Map(plan.map(trial => [trial.id,
@@ -199,7 +199,7 @@ test('does not register actions at or beyond the cue deadline in the runner repo
       await context.input.click(state.target.x, state.target.y);
     }
   }
-  const config = { ...defaultInhibitoryControlConfig, seed: 'inhibitory-deadline', levels: [5], trialsPerLevel: 1,
+  const config = { ...defaultInhibitoryControlConfig, conditionSampling: 'all', seed: 'inhibitory-deadline', levels: [5], trialsPerLevel: 1,
     conditions: ['go', 'no-go'], initialDelayMs: [100, 100], responseWindowsMs: [120, 120, 120, 120, 120] };
   const report = await runBenchmark({ config, adapterFactory: () => new DeadlineAdapter() });
   assert.equal(report.trials.length, 2);
@@ -219,7 +219,7 @@ test('does not register actions at or beyond the cue deadline in the runner repo
 });
 
 test('rejects go clicks registered at the response-window deadline', () => {
-  const scenarios = createPlan({ ...defaultInhibitoryControlConfig, levels: [5], trialsPerLevel: 1 });
+  const scenarios = createPlan({ ...defaultInhibitoryControlConfig, conditionSampling: 'all', levels: [5], trialsPerLevel: 1 });
   const go = scenarios.find(trial => trial.condition === 'go');
   const noGo = scenarios.find(trial => trial.condition === 'no-go');
   const activated = { trialId: go.id, type: 'activated', atMs: 100, clock: 'browser-performance', phase: 'active', deadlineAtMs: 200 };

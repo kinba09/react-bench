@@ -17,13 +17,13 @@ function config(overrides = {}) {
     initialDelayMs: [100, 100], ...overrides };
 }
 
-test('the default seeded plan has three reproducible whole-sequence trials at each length', () => {
+test('the default seeded plan has one reproducible whole-sequence trial at each length', () => {
   const plan = createPlan(defaultMultiStepReactionConfig);
-  assert.equal(plan.length, 15);
+  assert.equal(plan.length, 5);
   assert.deepEqual(createPlan(defaultMultiStepReactionConfig), plan);
   for (const level of [1, 2, 3, 4, 5]) {
     const trials = plan.filter(trial => trial.level === level);
-    assert.equal(trials.length, 3);
+    assert.equal(trials.length, 1);
     assert.ok(trials.every(trial => trial.sequence.length === multiStepReactionLengths[level]));
     assert.ok(trials.every(trial => trial.sequence.every(direction => multiStepDirections.includes(direction))));
     assert.ok(trials.every(trial => trial.stepDurationMs === 5000));
