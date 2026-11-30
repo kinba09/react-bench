@@ -40,7 +40,7 @@ npm run benchmark -- --profile legacy-90 --seed reactbench-v1 \
   --output results/legacy-90-control
 ```
 
-This restores three trials per level in the other games and one repetition of every Inhibitory Control condition per level. The configuration and generated scenarios match the original profile exactly. For an external-agent replay, use each archived category's `config` from its scored export and `--trials 15` in the participant launcher.
+This restores three trials per level in the other games and one repetition of every Inhibitory Control condition per level. The configuration and seeded scenarios match the original profile. Cross-platform plan validation permits at most `1e-12` CSS pixels/second of rounding in generated Dynamic Tracking velocity components; every other scenario field stays exact, and saved exports are never rewritten. For an external-agent replay, use each archived category's `config` from its scored export and `--trials 15` in the participant launcher.
 
 `--profile` applies only to a full `run` without `--config`. Custom category configurations still control their own counts. For Inhibitory Control, omitted `conditionSampling` or `"all"` preserves the original behavior: `trialsPerLevel` repetitions of every selected condition at every level. `"balanced"` instead creates exactly `trialsPerLevel` trials at each level. The six current configuration files all produce five trials.
 
@@ -49,3 +49,11 @@ Different counts and condition sampling policies produce different comparison pr
 ## Why the checks take time
 
 Tests use scripted browser participants rather than a paid model, but timed games still run on real browser clocks. Initial waits, withholding windows, omissions, occlusion, and multi-step sequences consume wall time. The suite runs files sequentially to limit timing contention. The previous 90-trial full-profile check took about five minutes on its own; it now exercises 30 trials. Compatibility with the 90-trial archive is checked from its saved evidence without rerunning that longer profile.
+
+For a quick check of counts, seeded plans, and the preserved archive without waiting through browser deadlines:
+
+```sh
+npm run test:profiles
+```
+
+CI runs this short check before the full browser suite so configuration or archive failures appear early.

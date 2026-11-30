@@ -5,6 +5,7 @@ import { groupComparisonReports } from './comparison.js';
 import type { ComparisonMetrics, ComparisonProfile, LoadedComparisonRun } from './comparison.js';
 import { createPlan, taskRegistry, validateConfig } from './registry.js';
 import { grade } from './grader.js';
+import { matchesSeededPlan } from './plan-validation.js';
 import { summarize, writeReport } from './reporter.js';
 import type { RunReport } from './types.js';
 
@@ -43,7 +44,7 @@ function checkEvidence(input: LoadedComparisonRun): asserts input is LoadedCompa
   const config = validateConfig(report.config);
   const plan = createPlan(config);
   if (report.category !== config.category || report.plannedTrials !== plan.length || report.trials.length !== plan.length
-    || !isDeepStrictEqual(report.trials.map(trial => trial.scenario), plan)) {
+    || !matchesSeededPlan(report.trials.map(trial => trial.scenario), plan)) {
     fail('recorded trials do not match the complete seeded plan.');
   }
   for (const trial of report.trials) {

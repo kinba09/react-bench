@@ -7,6 +7,7 @@ import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createPlan, defaultFullProfileConfigs, taskRegistry } from '../dist/registry.js';
 import { grade } from '../dist/grader.js';
+import { matchesSeededPlan } from '../dist/plan-validation.js';
 
 test('the default profile repeats the same 30 seeded scenarios across all six tasks', async () => {
   const first = defaultFullProfileConfigs('full-profile-repeatability');
@@ -41,7 +42,7 @@ test('legacy 90-trial plans reproduce the archived genuine scenarios without cha
     const report = JSON.parse(await readFile(new URL(entry.path, root), 'utf8'));
     const config = legacy.find(config => config.category === report.category);
     assert.deepEqual(config, report.config);
-    assert.deepEqual(createPlan(config), report.trials.map(trial => trial.scenario));
+    assert.equal(matchesSeededPlan(report.trials.map(trial => trial.scenario), createPlan(config)), true);
   }
 });
 

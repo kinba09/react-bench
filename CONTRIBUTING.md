@@ -16,7 +16,7 @@ npm run browsers
 1. Open an issue or describe the behavior the change should add or fix.
 2. Keep game setup, event collection, grading, and reporting in their existing modules.
 3. Add a scripted Chromium test for observable behavior, report evidence, and timing boundaries. Mark scripted results as fixtures; do not present them as genuine model runs.
-4. Run the relevant test file while iterating, then run the complete checks before opening a pull request:
+4. Use `npm run test:profiles` for quick trial-count, seeded-plan, and archive checks; run the relevant test file while iterating, then run the complete checks before opening a pull request:
 
    ```sh
    npm run typecheck

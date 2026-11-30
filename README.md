@@ -128,7 +128,7 @@ npm run typecheck
 npm test
 ```
 
-The test suite uses Chromium and scripted fixtures. It does not require a commercial model account. The full-profile test runs the new 30 trials through the real runner. Other tests deliberately wait for real browser deadlines, omissions, withholding, and multi-step sequences, so a complete suite takes several minutes. Type-checking or running only the relevant test file is faster while editing. The old 90-trial archive is checked by replaying saved plans and grades, without running 90 new browser trials.
+The test suite uses Chromium and scripted fixtures. It does not require a commercial model account. The full-profile test runs the new 30 trials through the real runner. Other tests deliberately wait for real browser deadlines, omissions, withholding, and multi-step sequences, so a complete suite takes several minutes. Use `npm run test:profiles` for quick count/plan/archive checks, or run the relevant test file while editing. The old 90-trial archive is checked by replaying saved plans and grades, without running 90 new browser trials.
 
 For contribution steps, see [CONTRIBUTING.md](CONTRIBUTING.md). Other guides cover [Codex CLI](docs/codex-cli-smoke.md), [Claude Code](docs/claude-code-validation.md), [timing validation](docs/timing-validation.md), and [benchmark design](docs/design.md).
 

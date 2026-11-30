@@ -62,6 +62,23 @@ test('leaderboard rejects partial, control, fixture, unclassified, incomplete-me
   assert.throws(() => createLeaderboard([clone(), clone()]), /more than once/);
 });
 
+test('portable seeded plans accept only negligible tracking velocity rounding and preserve archived evidence', () => {
+  const input = clone(2);
+  const object = input.report.trials[0].scenario.objects[0];
+  object.velocityX += 5e-13;
+  const before = JSON.stringify(input.report);
+  assert.equal(createLeaderboard([input]).entries.length, 1);
+  assert.equal(JSON.stringify(input.report), before, 'checking must not rewrite the recorded trajectory');
+  object.velocityX += 2e-12;
+  assert.throws(() => createLeaderboard([input]), /seeded plan/);
+  const coordinates = clone(2);
+  coordinates.report.trials[0].scenario.objects[0].u += 1e-13;
+  assert.throws(() => createLeaderboard([coordinates]), /seeded plan/, 'other scenario fields remain exact');
+  const order = clone(2);
+  order.report.trials.reverse();
+  assert.throws(() => createLeaderboard([order]), /seeded plan/);
+});
+
 test('only matching profiles rank together, tied accuracy shares rank and latency never breaks ties', () => {
   const first = clone(); first.report.runId = 'a';
   const tied = clone(); tied.report.runId = 'b'; tied.report.agent.model = 'another model';
