@@ -2,6 +2,23 @@
 
 ReactBench is a local benchmark for computer-use agents. It runs timed games in Chromium and records what happened. Agents use their own browser or computer tools to observe the page and act; ReactBench does not provide screenshots or a custom input bridge.
 
+## Results and leaderboard
+
+The first published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.158.0, and Playwright MCP 0.0.86**. It recorded all 90 standard trials on 2026-11-30:
+
+| Game | Correct / total |
+| --- | ---: |
+| Visual Reaction | 2 / 15 |
+| Target Acquisition | 12 / 15 |
+| Dynamic Tracking | 0 / 15 |
+| Inhibitory Control | 10 / 15 |
+| Multi-Step Reaction | 4 / 15 |
+| Temporal Decision-Making | 0 / 15 |
+
+Read the [category leaderboard](docs/leaderboard/leaderboard.md), [downloadable scored results](docs/leaderboard/README.md), and [evaluation notes](docs/evaluations/codex-cli-2026-11-30.md). For the visual leaderboard, open `docs/leaderboard/leaderboard.html` from your checkout in a browser; it works offline.
+
+There is one evaluated setup so far. Each category has its own table, with the full setup and timing sample counts. Inhibitory Control's ten successes were withholding trials; all five go trials were missed. These initial samples do not establish a competitive model ranking or an overall agent score.
+
 ## Get started
 
 You need Node.js 20.11 or newer. From the repository folder, install the dependencies and Chromium:
@@ -58,6 +75,14 @@ npm run compare -- results/run-a results/run-b --output results/comparison-a-b
 ```
 
 The offline report separates runs with different seeds, configurations, display settings, data origins, or schemas. Tool and context settings stay visible beside each run. See the [comparison guide](docs/run-comparison.md).
+
+To build a leaderboard from one or more complete genuine-agent exports:
+
+```sh
+npm run leaderboard -- results/run-a results/run-b --output results/leaderboard-a-b
+```
+
+Open the new folder's `leaderboard.html`. The command checks saved plans, event grades, and summaries, includes the scored exports and individual reports, and separates incompatible profiles. See the [leaderboard guide](docs/leaderboard.md) for eligibility and ranking rules.
 
 ## The six games
 

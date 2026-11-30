@@ -186,10 +186,11 @@ function displayProfile(report: ComparisonInputReport): Record<string, unknown> 
     actionInterface: environment.actionInterface, perTrialDisplays: perTrial };
 }
 
-function benchmarkProfile(report: ComparisonInputReport): Record<string, unknown> {
+function benchmarkProfile(report: ComparisonInputReport, includeSourceRevision = false): Record<string, unknown> {
   if (report.schemaVersion === 1) return { schemaVersion: 1, measurement: 'historical-sampler', configuredCaptureRateHz: report.config.screenshotsPerSecond };
   return { schemaVersion: 2, name: report.benchmark.name, version: report.benchmark.version,
-    playwrightVersion: report.benchmark.playwrightVersion };
+    playwrightVersion: report.benchmark.playwrightVersion,
+    ...(includeSourceRevision ? { gitCommit: report.benchmark.gitCommit, trackedChanges: report.benchmark.trackedChanges } : {}) };
 }
 
 function metricFor(report: ComparisonInputReport): ComparisonMetrics {
@@ -213,10 +214,10 @@ function metricFor(report: ComparisonInputReport): ComparisonMetrics {
     p95Status: summary.p95?.status === 'insufficient-samples' ? 'insufficient-samples' : 'unavailable' };
 }
 
-function comparisonKey(report: ComparisonInputReport, origin: DataOrigin): string {
+function comparisonKey(report: ComparisonInputReport, origin: DataOrigin, includeSourceRevision: boolean): string {
   return stableStringify({ schemaVersion: report.schemaVersion, category: report.category,
     comparisonClass: report.comparisonClass, dataOrigin: origin, config: report.config,
-    benchmark: benchmarkProfile(report), browserDisplay: displayProfile(report) });
+    benchmark: benchmarkProfile(report, includeSourceRevision), browserDisplay: displayProfile(report) });
 }
 
 function profileLabel(profile: Omit<ComparisonProfile, 'id' | 'runIds'>): string {
@@ -228,6 +229,12 @@ function profileLabel(profile: Omit<ComparisonProfile, 'id' | 'runIds'>): string
 
 export function createComparisonReport(inputs: LoadedComparisonRun[]): ComparisonReport {
   if (inputs.length < 2) throw new Error('A comparison needs at least two run reports.');
+  return groupComparisonReports(inputs);
+}
+
+/** Shared compatibility rules for comparisons and per-category leaderboards. */
+export function groupComparisonReports(inputs: LoadedComparisonRun[], includeSourceRevision = false): ComparisonReport {
+  if (!inputs.length) throw new Error('Provide at least one run report.');
   const seenRunIds = new Set<string>();
   for (const input of inputs) {
     if (seenRunIds.has(input.report.runId)) throw new Error(`Run ${input.report.runId} was supplied more than once.`);
@@ -238,14 +245,14 @@ export function createComparisonReport(inputs: LoadedComparisonRun[]): Compariso
   for (const input of inputs) {
     const { report } = input;
     const dataOrigin = originFor(report);
-    const key = comparisonKey(report, dataOrigin);
+    const key = comparisonKey(report, dataOrigin, includeSourceRevision);
     let profile = profileByKey.get(key);
     if (!profile) {
       const id = `profile-${String(profileByKey.size + 1).padStart(2, '0')}`;
       profile = { id, schemaVersion: report.schemaVersion, category: report.category,
         comparisonClass: report.comparisonClass, dataOrigin,
         config: report.config as unknown as Record<string, unknown>,
-        benchmark: benchmarkProfile(report), browserDisplay: displayProfile(report), runIds: [] };
+        benchmark: benchmarkProfile(report, includeSourceRevision), browserDisplay: displayProfile(report), runIds: [] };
       profileByKey.set(key, profile);
     }
     profile.runIds.push(report.runId);

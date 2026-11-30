@@ -7,6 +7,7 @@ import { startServer } from './server.js';
 import { startBrowserSession } from './session.js';
 import { loadComparisonReports, createComparisonReport, writeComparisonReport } from './comparison.js';
 import { runFullProfile } from './full-profile.js';
+import { createLeaderboard, writeLeaderboard } from './leaderboard.js';
 import { execFile } from 'node:child_process';
 
 async function main(): Promise<void> {
@@ -18,7 +19,16 @@ async function main(): Promise<void> {
   } });
   const command = positionals[0];
   if (values.help || !command) {
-    console.log('ReactBench\n\n  session [--config file.json] [--seed seed] [--output directory] [--port 4173] [--no-open] [--agent name] [--model name] [--tool name] [--client name/version] [--context-policy description] [--data-origin fixture|genuine]\n  run [--config file.json] [--seed seed] [--output directory] [--headed]\n  compare [--output directory] results.json|run-directory results.json|run-directory [...]\n  serve [--port 4173]\n\nRun uses the full 90-trial, six-category privileged offline control when --config is omitted. Pass --config to run one category. Session opens a scored browser task for an agent using its own tools. Neither mode captures screenshots. Compare groups compatible runs and preserves incompatible profiles separately.');
+    console.log('ReactBench\n\n  session [--config file.json] [--seed seed] [--output directory] [--port 4173] [--no-open] [--agent name] [--model name] [--tool name] [--client name/version] [--context-policy description] [--data-origin fixture|genuine]\n  run [--config file.json] [--seed seed] [--output directory] [--headed]\n  compare [--output directory] results.json|run-directory results.json|run-directory [...]\n  leaderboard [--output new-directory] results.json|run-directory [...]\n  serve [--port 4173]\n\nRun uses the full 90-trial, six-category privileged offline control when --config is omitted. Pass --config to run one category. Session opens a scored browser task for an agent using its own tools. Neither mode captures screenshots. Compare groups compatible runs and preserves incompatible profiles separately.');
+    return;
+  }
+  if (command === 'leaderboard') {
+    const inputs = positionals.slice(1);
+    if (!inputs.length) throw new Error('leaderboard requires one or more results.json files or run directories.');
+    const board = createLeaderboard(await loadComparisonReports(inputs));
+    const outputDir = resolve(values.output ?? `results/leaderboard-${new Date().toISOString().replace(/[:.]/g, '-')}`);
+    await writeLeaderboard(board, outputDir);
+    console.log(`Created ${board.profiles.length} category/profile tables from ${board.entries.length} runs.\nLeaderboard: ${outputDir}/leaderboard.html`);
     return;
   }
   if (command === 'compare') {
@@ -31,7 +41,7 @@ async function main(): Promise<void> {
     console.log(`Compared ${comparison.runs.length} runs in ${comparison.profiles.length} separate profiles.\nResults: ${outputDir}`);
     return;
   }
-  if (positionals.length !== 1) throw new Error('Provide one command: session, run, or serve.');
+  if (positionals.length !== 1) throw new Error('Provide one command: session, run, serve, compare, or leaderboard.');
   if (command === 'serve') {
     const port = Number(values.port ?? 4173);
     if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('port must be an integer from 0 to 65535.');

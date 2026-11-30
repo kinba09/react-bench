@@ -2,6 +2,8 @@
 
 The standalone Playwright MCP route completed a genuine one-trial smoke check and the standard 90-trial profile on 2026-11-30. The tested setup was Codex CLI 0.158.0, ChatGPT sign-in, gpt-6-luna with xhigh reasoning, and Playwright MCP 0.0.86. See the [evaluation record](evaluations/codex-cli-2026-11-30.md) for results and limits.
 
+The [published results archive](leaderboard/README.md) includes all six scored exports and readable trial reports. The [category leaderboard](leaderboard/leaderboard.md) shows this first baseline with timing sample counts and complete setup labels.
+
 The participant uses this loop:
 
 ```text

@@ -1,0 +1,59 @@
+{
+  "measurement": "CLI event-receipt timing proxies, including tool/transport overhead; intervals include preparation and inter-trial work; not physical capture timestamps or internal model inference",
+  "categories": [
+    {
+      "category": "visual-reaction",
+      "screenshotCalls": 75,
+      "medianScreenshotToolCallDurationMs": 34.12787499837577,
+      "medianIntervalBetweenScreenshotCallStartsSeconds": 3.944852083484875,
+      "modelRequestLatency": null,
+      "modelRequestLatencyStatus": "not-exposed-by-cli",
+      "source": "Aggregated from local CLI event-receipt logs; raw logs are not published."
+    },
+    {
+      "category": "target-acquisition",
+      "screenshotCalls": 74,
+      "medianScreenshotToolCallDurationMs": 45.29843750060536,
+      "medianIntervalBetweenScreenshotCallStartsSeconds": 6.923482209036592,
+      "modelRequestLatency": null,
+      "modelRequestLatencyStatus": "not-exposed-by-cli",
+      "source": "Aggregated from local CLI event-receipt logs; raw logs are not published."
+    },
+    {
+      "category": "dynamic-tracking",
+      "screenshotCalls": 62,
+      "medianScreenshotToolCallDurationMs": 45.39450001902878,
+      "medianIntervalBetweenScreenshotCallStartsSeconds": 6.152902374975383,
+      "modelRequestLatency": null,
+      "modelRequestLatencyStatus": "not-exposed-by-cli",
+      "source": "Aggregated from local CLI event-receipt logs; raw logs are not published."
+    },
+    {
+      "category": "inhibitory-control",
+      "screenshotCalls": 60,
+      "medianScreenshotToolCallDurationMs": 45.0308125000447,
+      "medianIntervalBetweenScreenshotCallStartsSeconds": 6.069823959027417,
+      "modelRequestLatency": null,
+      "modelRequestLatencyStatus": "not-exposed-by-cli",
+      "source": "Aggregated from local CLI event-receipt logs; raw logs are not published."
+    },
+    {
+      "category": "multi-step-reaction",
+      "screenshotCalls": 92,
+      "medianScreenshotToolCallDurationMs": 41.134437517030165,
+      "medianIntervalBetweenScreenshotCallStartsSeconds": 4.150405624997802,
+      "modelRequestLatency": null,
+      "modelRequestLatencyStatus": "not-exposed-by-cli",
+      "source": "Aggregated from local CLI event-receipt logs; raw logs are not published."
+    },
+    {
+      "category": "temporal-decision-making",
+      "screenshotCalls": 60,
+      "medianScreenshotToolCallDurationMs": 47.6346664945595,
+      "medianIntervalBetweenScreenshotCallStartsSeconds": 7.29672300000675,
+      "modelRequestLatency": null,
+      "modelRequestLatencyStatus": "not-exposed-by-cli",
+      "source": "Aggregated from local CLI event-receipt logs; raw logs are not published."
+    }
+  ]
+}
