@@ -13,6 +13,7 @@
     "test:runner": "npm run build && node --test tests/runner.test.mjs",
     "benchmark": "npm run build && node dist/cli.js run",
     "session": "npm run build && node dist/cli.js session",
+    "compare": "npm run build && node dist/cli.js compare",
     "dev": "npm run build && node dist/cli.js serve",
     "browsers": "playwright install chromium"
   },

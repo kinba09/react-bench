@@ -73,6 +73,16 @@ This builds the project, starts a loopback-only game server, launches Chromium, 
 
 The oracle reads privileged environment state and clicks through Playwright's mouse interface. Its results are labelled **control-only**, excluded from fair visual-agent comparisons, and do not describe visual model performance.
 
+## Compare exported runs
+
+Create an offline comparison from two or more run directories or exported `results.json` files:
+
+```sh
+npm run compare -- results/run-a results/run-b --output results/comparison-a-b
+```
+
+The report keeps incompatible seeds, configurations, browser/display profiles, data origins, and report schemas in separate sections. It shows accuracy alongside the category's timing metric, labels tool and context setups, preserves individual trial evidence, and marks P95 as insufficient. See the [offline comparison guide](docs/run-comparison.md) for compatibility and historical-report details.
+
 ```sh
 npm run benchmark -- --config configs/visual-reaction.json --seed experiment-a --output results/experiment-a
 npm run benchmark -- --config configs/target-acquisition.json --seed experiment-a --output results/target-acquisition-experiment-a

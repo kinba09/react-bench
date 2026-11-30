@@ -153,6 +153,7 @@ export function renderReport(report: RunReport): string {
   const multiStep = report.category === 'multi-step-reaction';
   const temporal = report.category === 'temporal-decision-making';
   const categoryTitle = taskRegistry[report.category].title;
+  const dataOrigin = report.dataOrigin ?? (control ? 'oracle' : 'unclassified-visual');
   const crowdingNote = targetAcquisition
     ? `One matching shape among static objects. Each object is ${report.environment.acquisitionObjectSizePx} CSS pixels in diameter; response limit is 10 seconds.`
     : dynamicTracking ? `Click the moving star among 1, 5, 15, 30, or 60 objects. Levels 4–5 add a 1.5-second Watch phase and a level-specific Hidden phase. Radius: ${report.environment.targetRadiusPx} CSS px; speed: ${report.environment.movementSpeedPxPerSecond} CSS px/s. Timing starts when the target reappears.`
@@ -179,7 +180,7 @@ export function renderReport(report: RunReport): string {
 <title>ReactBench · ${categoryTitle} results</title><style>
 body{font:15px/1.6 system-ui,sans-serif;color:#20252e;background:#f5f6f8;max-width:1080px;margin:48px auto;padding:0 24px}h1{font-size:32px;letter-spacing:-.03em}h2{margin-top:36px;font-size:20px}p{max-width:75ch}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #dce0e5}th{font-size:12px}code{overflow-wrap:anywhere}details{margin-top:24px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.scroll{overflow-x:auto}.note{padding:18px;background:#fff}dt{color:#616a76}dd{margin:0 0 12px}a{color:#245b8b;text-underline-offset:3px}
  </style></head><body><p>ReactBench / ${categoryTitle}</p><h1>${control ? 'Control baseline' : 'Visual agent'} results</h1>
-<p class="note">${control ? 'Privileged oracle. This setup reads hidden environment state and is excluded from fair visual-agent comparisons.' : 'External agent uses its own browser/computer tools. Task scores use browser-registered events.'}</p>
+<p class="note">${control ? 'Privileged oracle. This setup reads hidden environment state and is excluded from fair visual-agent comparisons.' : 'External agent uses its own browser/computer tools. Task scores use browser-registered events.'} Data origin: <strong>${escape(dataOrigin)}</strong>${dataOrigin === 'fixture' ? ' (scripted fixture, not genuine agent performance).' : ''}</p>
 <p>${crowdingNote}</p>
 <p>Run status: ${report.status}. Recorded ${report.trials.length} of ${report.plannedTrials} planned trials. Cancelled runs are incomplete.</p>
 <p><strong>${report.summary.correct} / ${report.summary.total}</strong> correct · ${headlineMetric} · P95: insufficient samples (unavailable in this initial slice).</p>
