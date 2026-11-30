@@ -4,7 +4,7 @@ ReactBench is a local benchmark for computer-use agents. It runs timed games in 
 
 ## Results and leaderboard
 
-The original published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.158.0, and Playwright MCP 0.0.86**. It recorded all 90 trials in the legacy profile on 2026-11-30. The current 30-trial profile has since been run with the same setup. GPT-6 Luna passed **10/30 trials (33.3%)**. See the [standard-profile leaderboard and trial evidence](docs/leaderboard/standard-30/README.md).
+The original published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.158.0, and Playwright MCP 0.0.86**. It recorded all 90 trials in the legacy profile on 2026-11-30. On the current 30-trial profile, GPT-6 Luna passed **10/30 (33.3%)** and GPT-6.2 Sol passed **21/30 (70.0%)**. Their Codex CLI versions differed, so these are separate setup results. See the [standard-profile scores and trial evidence](docs/leaderboard/standard-30-comparison/README.md).
 
 The legacy profile results were:
 
@@ -19,7 +19,7 @@ The legacy profile results were:
 
 Read the [category leaderboard](docs/leaderboard/leaderboard.md), [downloadable scored results](docs/leaderboard/README.md), and [evaluation notes](docs/evaluations/codex-cli-2026-11-30.md). For the visual leaderboard, open `docs/leaderboard/leaderboard.html` from your checkout in a browser; it works offline.
 
-Each profile's leaderboard shows per-game results, full setup, and timing sample counts. The 33.3% result is a single run, not a calibrated good/bad threshold or a reliable model ranking.
+Each profile's leaderboard shows per-game results, full setup, and timing sample counts. These are single runs, not a calibrated good/bad threshold or a reliable model ranking.
 
 ## Get started
 

@@ -2,6 +2,8 @@
 
 **ReactBench score: 33.3/100 (10 of 30 trials passed).**
 
+The [combined standard-profile results](../standard-30-comparison/README.md) include a later GPT-6.2 Sol run.
+
 This genuine browser-agent run used GPT-6 Luna with xhigh reasoning through Codex CLI 0.158.0 and Playwright MCP 0.0.86. The agent used its own Chromium screenshots and coordinate clicks. The six category sessions used the same seed, browser profile, and declared setup. Each game contributes five trials and counts equally in the score.
 
 | Game | Passed | Trial report | Scored results |
