@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "status": "complete",
+  "plannedTrials": 1,
+  "runId": "23b354aa-da62-45d1-bea4-ffe30db7ec1b",
+  "createdAt": "2026-11-30T03:49:18.912Z",
+  "category": "visual-reaction",
+  "benchmark": {
+    "name": "reactbench",
+    "version": "0.1.0",
+    "playwrightVersion": "1.60.0",
+    "gitCommit": null,
+    "trackedChanges": null
+  },
+  "dataOrigin": "oracle",
+  "comparisonClass": "control-only",
+  "agent": {
+    "name": "scripted-playwright-oracle",
+    "model": null,
+    "access": "privileged-oracle",
+    "adapterVersion": "0.1.0",
+    "client": "ReactBench offline runner",
+    "tool": "Playwright Chromium mouse",
+    "contextPolicy": "Fresh browser context per trial; privileged oracle reads hidden scenario state."
+  },
+  "config": {
+    "category": "visual-reaction",
+    "seed": "reactbench-example-oracle-v1",
+    "levels": [
+      1
+    ],
+    "trialsPerLevel": 1,
+    "initialDelayMs": [
+      1000,
+      1200
+    ],
+    "responseWindowsMs": [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  "environment": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "deviceScaleFactor": 1,
+    "browser": "chromium",
+    "browserVersion": "148.0.7778.96",
+    "headless": true,
+    "actionInterface": "playwright-mouse",
+    "nodeVersion": "v20.20.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "cpu": "Apple M4 Pro",
+    "cpuCount": 14,
+    "memoryBytes": 25769803776,
+    "targetRadiusPx": 42,
+    "acquisitionObjectSizePx": 26,
+    "movementSpeedPxPerSecond": null
+  },
+  "trials": [
+    {
+      "id": "visual-reaction-l1-t1",
+      "scenario": {
+        "id": "visual-reaction-l1-t1",
+        "category": "visual-reaction",
+        "seed": "reactbench-example-oracle-v1/visual-reaction/1/1",
+        "level": 1,
+        "repetition": 1,
+        "initialDelayMs": 1071,
+        "responseWindowMs": 5000,
+        "target": {
+          "u": 0.6123417199123651,
+          "v": 0.39220095952041445,
+          "radius": 42
+        }
+      },
+      "outcome": "success",
+      "events": [
+        {
+          "trialId": "visual-reaction-l1-t1",
+          "type": "prepared",
+          "atMs": 61.40000003576279,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "visual-reaction-l1-t1",
+          "type": "started",
+          "atMs": 63.40000003576279,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 1134.4000000357628
+        },
+        {
+          "trialId": "visual-reaction-l1-t1",
+          "type": "activated",
+          "atMs": 1139.300000011921,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 1134.4000000357628,
+          "deadlineAtMs": 6139.300000011921
+        },
+        {
+          "trialId": "visual-reaction-l1-t1",
+          "type": "action-registered",
+          "atMs": 1153.9000000357628,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 765,
+          "y": 371,
+          "hit": true,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [
+        {
+          "id": "visual-reaction-l1-t1/action-1",
+          "type": "click",
+          "x": 765.5980428620242,
+          "y": 371.5822974513285,
+          "submittedAtMs": 1769.660958,
+          "decisionCompletedAtMs": null,
+          "dispatchedAtMs": 1769.663542,
+          "returnedAtMs": 1780.139625,
+          "clock": "runner-performance"
+        }
+      ],
+      "timing": {
+        "preparationMs": 174.00091600000007,
+        "reactionLatencyMs": 14.600000023841858,
+        "modelProcessingMs": null,
+        "preparationClock": "runner-performance",
+        "browserTimeOriginMs": 1796010557730.8,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    }
+  ],
+  "summary": {
+    "category": "visual-reaction",
+    "total": 1,
+    "correct": 1,
+    "completionRate": 1,
+    "medianReactionLatencyMs": 14.600000023841858,
+    "p95": {
+      "value": null,
+      "status": "insufficient-samples"
+    },
+    "failures": {
+      "premature": 0,
+      "wrong": 0,
+      "expired": 0
+    },
+    "byLevel": [
+      {
+        "level": 1,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": 14.600000023841858,
+        "objectsPerTrial": null
+      }
+    ]
+  }
+}

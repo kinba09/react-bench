@@ -6,6 +6,7 @@ import { runBenchmark } from './runner.js';
 import { startServer } from './server.js';
 import { startBrowserSession } from './session.js';
 import { loadComparisonReports, createComparisonReport, writeComparisonReport } from './comparison.js';
+import { runFullProfile } from './full-profile.js';
 import { execFile } from 'node:child_process';
 
 async function main(): Promise<void> {
@@ -17,7 +18,7 @@ async function main(): Promise<void> {
   } });
   const command = positionals[0];
   if (values.help || !command) {
-    console.log('ReactBench\n\n  session [--config file.json] [--seed seed] [--output directory] [--port 4173] [--no-open] [--agent name] [--model name] [--tool name] [--client name/version] [--context-policy description] [--data-origin fixture|genuine]\n  run [--config file.json] [--seed seed] [--output directory] [--headed]\n  compare [--output directory] results.json|run-directory results.json|run-directory [...]\n  serve [--port 4173]\n\nSession opens a scored browser task for an agent using its own tools. Run uses a privileged offline oracle. Neither mode captures screenshots. Compare groups compatible runs and preserves incompatible profiles separately.');
+    console.log('ReactBench\n\n  session [--config file.json] [--seed seed] [--output directory] [--port 4173] [--no-open] [--agent name] [--model name] [--tool name] [--client name/version] [--context-policy description] [--data-origin fixture|genuine]\n  run [--config file.json] [--seed seed] [--output directory] [--headed]\n  compare [--output directory] results.json|run-directory results.json|run-directory [...]\n  serve [--port 4173]\n\nRun uses the full 90-trial, six-category privileged offline control when --config is omitted. Pass --config to run one category. Session opens a scored browser task for an agent using its own tools. Neither mode captures screenshots. Compare groups compatible runs and preserves incompatible profiles separately.');
     return;
   }
   if (command === 'compare') {
@@ -41,6 +42,18 @@ async function main(): Promise<void> {
     return;
   }
   if (command !== 'run' && command !== 'session') throw new Error(`Unknown command: ${command}`);
+  if (command === 'run' && values.config === undefined) {
+    const outputDir = resolve(values.output ?? `results/${new Date().toISOString().replace(/[:.]/g, '-')}`);
+    const profile = await runFullProfile({ outputDir, seed: values.seed ?? defaultConfig.seed, headed: values.headed ?? false,
+      onProgress: event => {
+        if (event.type === 'category-start') console.log(`[${event.index}/${event.total}] ${event.title}: running ${event.plannedTrials} trials.`);
+        if (event.type === 'category-complete') console.log(`[${event.index}/${event.total}] ${event.title}: ${event.correct} / ${event.recordedTrials} correct.`);
+        if (event.type === 'category-failed') console.error(`[${event.index}/${event.total}] ${event.title} failed: ${event.error}`);
+      } });
+    console.log(`Full offline profile ${profile.status}: ${profile.recordedTrials} / ${profile.plannedTrials} trials across six categories.\nReport: ${outputDir}/report.html`);
+    if (profile.status !== 'complete') process.exitCode = 1;
+    return;
+  }
   const raw: unknown = values.config ? JSON.parse(await readFile(values.config, 'utf8'))
     : command === 'session' ? { ...defaultConfig, levels: [1], trialsPerLevel: 3 } : defaultConfig;
   const config = validateConfig(raw);

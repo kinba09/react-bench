@@ -1,0 +1,8 @@
+{
+  "category": "visual-reaction",
+  "seed": "reactbench-example-oracle-v1",
+  "levels": [1],
+  "trialsPerLevel": 1,
+  "initialDelayMs": [1000, 1200],
+  "responseWindowsMs": [5000, 4000, 3000, 2000, 1000]
+}

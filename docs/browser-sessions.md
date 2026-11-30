@@ -2,6 +2,8 @@
 
 ReactBench runs the task and records browser events. The agent uses its existing browser or computer tools to observe the page and click. Scored sessions support Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control (go, no-go, and delayed-stop), Multi-Step Reaction, and Temporal Decision-Making.
 
+To validate the complete offline benchmark without an external agent, run `npm run benchmark` for the [90-trial full profile](full-profile.md). To evaluate a browser agent, use the session flow below.
+
 ## Run an agent with its own tools
 
 From the repository root, start a short Visual Reaction run. Replace the example labels with the actual agent, model, client, tool, and context policy. Choose a new output directory for each run.
