@@ -28,6 +28,7 @@ test('Claude Code handoff fixture validates the visible session lifecycle withou
     const page = await context.newPage();
     page.screenshot = () => { throw new Error('ReactBench must not capture participant screenshots.'); };
     await page.goto(session.url);
+    await page.waitForFunction(() => document.querySelector('#session-message')?.textContent?.startsWith('Read the rules, then start.') === true);
 
     assert.match(session.url, /^http:\/\/127\.0\.0\.1:\d+\/session\//);
     assert.match(await page.locator('#session-message').textContent(), /Read the rules, then start/);

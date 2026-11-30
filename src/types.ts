@@ -181,6 +181,7 @@ export interface AgentMetadata {
   model: string | null;
   adapterVersion?: string | null;
   access: 'privileged-oracle' | 'visual';
+  dataOrigin?: 'fixture' | 'genuine';
   tool?: string;
   client?: string;
   contextPolicy?: string;
@@ -257,6 +258,7 @@ export interface RunSummary {
 }
 export interface RunReport {
   schemaVersion: 2;
+  dataOrigin?: 'fixture' | 'genuine' | 'oracle' | 'unclassified-visual';
   status: 'complete' | 'cancelled';
   plannedTrials: number;
   runId: string;

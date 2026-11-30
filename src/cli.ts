@@ -5,6 +5,7 @@ import { defaultConfig, taskRegistry, validateConfig } from './registry.js';
 import { runBenchmark } from './runner.js';
 import { startServer } from './server.js';
 import { startBrowserSession } from './session.js';
+import { loadComparisonReports, createComparisonReport, writeComparisonReport } from './comparison.js';
 import { execFile } from 'node:child_process';
 
 async function main(): Promise<void> {
@@ -12,11 +13,21 @@ async function main(): Promise<void> {
     config: { type: 'string' }, output: { type: 'string' }, seed: { type: 'string' },
     headed: { type: 'boolean', default: false }, port: { type: 'string' }, help: { type: 'boolean' },
     'no-open': { type: 'boolean', default: false }, agent: { type: 'string' }, model: { type: 'string' }, tool: { type: 'string' },
-    client: { type: 'string' }, 'context-policy': { type: 'string' },
+    client: { type: 'string' }, 'context-policy': { type: 'string' }, 'data-origin': { type: 'string' },
   } });
   const command = positionals[0];
   if (values.help || !command) {
-    console.log('ReactBench\n\n  session [--config file.json] [--seed seed] [--output directory] [--port 4173] [--no-open] [--agent name] [--model name] [--tool name] [--client name/version] [--context-policy description]\n  run [--config file.json] [--seed seed] [--output directory] [--headed]\n  serve [--port 4173]\n\nSession opens a scored browser task for an agent using its own tools. Run uses a privileged offline oracle. Neither mode captures screenshots.');
+    console.log('ReactBench\n\n  session [--config file.json] [--seed seed] [--output directory] [--port 4173] [--no-open] [--agent name] [--model name] [--tool name] [--client name/version] [--context-policy description] [--data-origin fixture|genuine]\n  run [--config file.json] [--seed seed] [--output directory] [--headed]\n  compare [--output directory] results.json|run-directory results.json|run-directory [...]\n  serve [--port 4173]\n\nSession opens a scored browser task for an agent using its own tools. Run uses a privileged offline oracle. Neither mode captures screenshots. Compare groups compatible runs and preserves incompatible profiles separately.');
+    return;
+  }
+  if (command === 'compare') {
+    const inputs = positionals.slice(1);
+    if (inputs.length < 2) throw new Error('compare requires at least two results.json files or run directories.');
+    const reports = await loadComparisonReports(inputs);
+    const comparison = createComparisonReport(reports);
+    const outputDir = resolve(values.output ?? `results/comparison-${new Date().toISOString().replace(/[:.]/g, '-')}`);
+    await writeComparisonReport(comparison, outputDir);
+    console.log(`Compared ${comparison.runs.length} runs in ${comparison.profiles.length} separate profiles.\nResults: ${outputDir}`);
     return;
   }
   if (positionals.length !== 1) throw new Error('Provide one command: session, run, or serve.');
@@ -36,10 +47,15 @@ async function main(): Promise<void> {
   if (values.seed !== undefined) config.seed = values.seed;
   const outputDir = resolve(values.output ?? `results/${new Date().toISOString().replace(/[:.]/g, '-')}`);
   if (command === 'session') {
+    const dataOrigin = values['data-origin'];
+    if (dataOrigin !== undefined && dataOrigin !== 'fixture' && dataOrigin !== 'genuine') {
+      throw new Error('--data-origin must be fixture or genuine.');
+    }
     const port = Number(values.port ?? 4173);
     if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('port must be an integer from 0 to 65535.');
     const session = await startBrowserSession({ config, outputDir, port,
       agent: { name: values.agent ?? 'external-browser-agent', model: values.model ?? null, access: 'visual',
+        ...(dataOrigin === undefined ? {} : { dataOrigin }),
         tool: values.tool ?? 'unspecified', client: values.client ?? 'unspecified',
         contextPolicy: values['context-policy'] ?? 'Managed by the external agent/operator; not reset by ReactBench.' } });
     console.log(`ReactBench scored browser session: ${session.url}\n${config.trialsPerLevel} ${config.category === 'inhibitory-control' ? 'repetitions per condition per level' : 'trials per level'} · agent uses its own tools · no screenshot capture\nResults: ${outputDir}`);

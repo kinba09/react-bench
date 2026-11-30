@@ -48,7 +48,7 @@ The two display-profile runs must reproduce the configured seeded scenarios and 
 
 Current reports use schema 2. Configuration, result types, sessions, and the offline oracle no longer require screenshot observations, capture rate, a newest-frame buffer, or an image/action bridge. Configuration validation rejects the removed `screenshotsPerSecond` option. Browser-session input comes through native tools; the offline runner's input fixture/oracle interfaces are not prerequisites for an external agent.
 
-Reports from the earlier sampler implementation are historical schema-1 evidence. Keep their original schema version, configuration, sampler fields, and measurement labels; do not relabel them as native browser-session results or fabricate missing tool observations during conversion. The current reporter writes schema 2 and provides no schema-1 import/conversion path. Comparisons or import support remain separate report work in #14. Removing the old option is required for a new configuration, not permission to rewrite old result data.
+Reports from the earlier sampler implementation are historical schema-1 evidence. Keep their original schema version, configuration, sampler fields, and measurement labels; do not relabel them as native browser-session results or fabricate missing tool observations during conversion. The current reporter writes schema 2. The offline comparison command accepts schema 1 as a distinct historical profile, retains its configured and measured capture rates, and never pools it with schema-2 browser-event reports. Removing the old option is required for a new configuration, not permission to rewrite old result data.
 
 ## Issue #10 acceptance evidence
 
