@@ -49,6 +49,8 @@ Give the printed session URL to the agent. It reads the visible instructions and
 
 Use a URL printed by the command. Opening `web/index.html` directly does not start a scored session.
 
+For Codex CLI, the [standalone browser guide](docs/codex-cli-browser.md) includes an opt-in launcher with a pinned Playwright MCP tool. A [genuine 90-trial evaluation](docs/evaluations/codex-cli-2026-11-30.md) completed with that setup; its task outcomes and timing limits are recorded separately from the oracle.
+
 ### Compare exported runs
 
 ```sh
