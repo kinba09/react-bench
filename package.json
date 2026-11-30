@@ -10,10 +10,12 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:profiles": "npm run build && node --test --test-name-pattern=\"default profile repeats|legacy 90-trial|standard inhibitory|published genuine|portable seeded\" tests/full-profile.test.mjs tests/leaderboard.test.mjs",
     "test:runner": "npm run build && node --test tests/runner.test.mjs",
     "benchmark": "npm run build && node dist/cli.js run",
     "session": "npm run build && node dist/cli.js session",
     "compare": "npm run build && node dist/cli.js compare",
+    "leaderboard": "npm run build && node dist/cli.js leaderboard",
     "dev": "npm run build && node dist/cli.js serve",
     "browsers": "playwright install chromium"
   },

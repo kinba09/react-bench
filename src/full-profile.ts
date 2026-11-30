@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, open, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createPlan, defaultConfig, defaultFullProfileConfigs, taskRegistry } from './registry.js';
+import type { TrialProfile } from './registry.js';
 import { runBenchmark } from './runner.js';
 import type { BenchmarkConfig, Category, RunReport } from './types.js';
 
@@ -23,6 +24,7 @@ export interface FullProfileCategory {
 export interface FullProfileReport {
   schemaVersion: 1;
   profile: 'reactbench-full-offline';
+  trialProfile: TrialProfile;
   runId: string;
   createdAt: string;
   seed: string;
@@ -36,6 +38,7 @@ export interface FullProfileOptions {
   outputDir: string;
   seed?: string;
   headed?: boolean;
+  trialProfile?: TrialProfile;
   onProgress?: (event: FullProfileProgress) => void;
 }
 
@@ -81,7 +84,8 @@ export async function writeFullProfileReport(profile: FullProfileReport, outputD
 
 export async function runFullProfile(options: FullProfileOptions): Promise<FullProfileReport> {
   const seed = options.seed ?? defaultConfig.seed;
-  const configs = defaultFullProfileConfigs(seed);
+  const trialProfile = options.trialProfile ?? 'standard-30';
+  const configs = defaultFullProfileConfigs(seed, trialProfile);
   const totalPlanned = configs.reduce((total, config) => total + createPlan(config).length, 0);
   const categories: FullProfileCategory[] = [];
   let failed = false;
@@ -117,7 +121,7 @@ export async function runFullProfile(options: FullProfileOptions): Promise<FullP
   }
 
   const profile: FullProfileReport = { schemaVersion: 1, profile: 'reactbench-full-offline', runId: randomUUID(),
-    createdAt: new Date().toISOString(), seed, status: failed ? 'failed' : 'complete', plannedTrials: totalPlanned,
+    trialProfile, createdAt: new Date().toISOString(), seed, status: failed ? 'failed' : 'complete', plannedTrials: totalPlanned,
     recordedTrials: categories.reduce((total, category) => total + category.recordedTrials, 0), categories };
   await writeFullProfileReport(profile, options.outputDir);
   return profile;

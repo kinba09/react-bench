@@ -2,7 +2,7 @@
   "category": "temporal-decision-making",
   "seed": "reactbench-v1",
   "levels": [1, 2, 3, 4, 5],
-  "trialsPerLevel": 3,
+  "trialsPerLevel": 1,
   "initialDelayMs": [1000, 4000],
   "lateResponseMs": 2000
 }

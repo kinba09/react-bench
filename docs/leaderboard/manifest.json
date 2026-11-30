@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "evaluationDate": "2026-11-30",
+  "description": "One genuine Codex CLI gpt-6-luna xhigh evaluation of all six standard categories; a fresh agent/browser context per category, retained across its 15 trials. Scored exports are byte-for-byte copies of the original results.json files. Raw CLI logs and screenshots are not published.",
+  "benchmarkCommit": "e1e52236f1a32feb9dd0fcb8e03226e15c9de9f8",
+  "orchestration": "Task-local Python prototype; the packaged Node launcher was separately smoke-tested, not used for this 90-trial run.",
+  "validation": "validation.json",
+  "observationTiming": "observation-timing.json",
+  "results": [
+    {
+      "category": "visual-reaction",
+      "runId": "9ae64ad7-df8e-4b99-8f40-50c80debb8e9",
+      "path": "runs/run-001/results.json",
+      "sha256": "4f1abdfbb4ef1519732ac97fb3705eb4b459ac787d7e488a5c61d7dc565e4954"
+    },
+    {
+      "category": "target-acquisition",
+      "runId": "0bef0009-4869-4954-9a28-7c7432ce1a35",
+      "path": "runs/run-002/results.json",
+      "sha256": "76ae0a15ff6065276d57c36fb97983b739488b198f247f7b8ed80ede7465c495"
+    },
+    {
+      "category": "dynamic-tracking",
+      "runId": "774db3f9-ea7a-496a-a7e0-c3984455f8ec",
+      "path": "runs/run-003/results.json",
+      "sha256": "cde1d89693c0ef2aa6b012f36b8bc15b7857bbb2d930960153bd8354d77c8867"
+    },
+    {
+      "category": "inhibitory-control",
+      "runId": "8113ff40-cf80-4ce5-a61b-77de8331364c",
+      "path": "runs/run-004/results.json",
+      "sha256": "da23f7ee252af736bca8ddb1e32e0041bd90a2d5d8f321f3bd33eaa08ce0fa10"
+    },
+    {
+      "category": "multi-step-reaction",
+      "runId": "a4c3e17d-4237-4ac8-b588-960467e3377f",
+      "path": "runs/run-005/results.json",
+      "sha256": "aded4f3dfbbfe27d5c6e3c5937e3988e18fbac2ceb15e6154a1965b9697b321c"
+    },
+    {
+      "category": "temporal-decision-making",
+      "runId": "3cda1389-daf3-49ad-8b55-d07ed6ccfeda",
+      "path": "runs/run-006/results.json",
+      "sha256": "81544289f66e3996c9e206d71e6b2189a1e05db0c4a1baa2a23aa415d06aac6b"
+    }
+  ]
+}

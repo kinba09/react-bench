@@ -7,18 +7,32 @@ import { startServer } from './server.js';
 import { startBrowserSession } from './session.js';
 import { loadComparisonReports, createComparisonReport, writeComparisonReport } from './comparison.js';
 import { runFullProfile } from './full-profile.js';
+import { createLeaderboard, writeLeaderboard } from './leaderboard.js';
 import { execFile } from 'node:child_process';
 
 async function main(): Promise<void> {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
-    config: { type: 'string' }, output: { type: 'string' }, seed: { type: 'string' },
+    config: { type: 'string' }, profile: { type: 'string' }, output: { type: 'string' }, seed: { type: 'string' },
     headed: { type: 'boolean', default: false }, port: { type: 'string' }, help: { type: 'boolean' },
     'no-open': { type: 'boolean', default: false }, agent: { type: 'string' }, model: { type: 'string' }, tool: { type: 'string' },
     client: { type: 'string' }, 'context-policy': { type: 'string' }, 'data-origin': { type: 'string' },
   } });
   const command = positionals[0];
   if (values.help || !command) {
-    console.log('ReactBench\n\n  session [--config file.json] [--seed seed] [--output directory] [--port 4173] [--no-open] [--agent name] [--model name] [--tool name] [--client name/version] [--context-policy description] [--data-origin fixture|genuine]\n  run [--config file.json] [--seed seed] [--output directory] [--headed]\n  compare [--output directory] results.json|run-directory results.json|run-directory [...]\n  serve [--port 4173]\n\nRun uses the full 90-trial, six-category privileged offline control when --config is omitted. Pass --config to run one category. Session opens a scored browser task for an agent using its own tools. Neither mode captures screenshots. Compare groups compatible runs and preserves incompatible profiles separately.');
+    console.log('ReactBench\n\n  session [--config file.json] [--seed seed] [--output directory] [--port 4173] [--no-open] [--agent name] [--model name] [--tool name] [--client name/version] [--context-policy description] [--data-origin fixture|genuine]\n  run [--config file.json] [--profile standard-30|legacy-90] [--seed seed] [--output directory] [--headed]\n  compare [--output directory] results.json|run-directory results.json|run-directory [...]\n  leaderboard [--output new-directory] results.json|run-directory [...]\n  serve [--port 4173]\n\nRun uses the full 30-trial, six-category privileged offline control when --config is omitted. Pass --config to run one category. Session opens a scored browser task for an agent using its own tools. Neither mode captures screenshots. Compare groups compatible runs and preserves incompatible profiles separately.');
+    return;
+  }
+  if (values.profile !== undefined && (command !== 'run' || values.config !== undefined
+    || !['standard-30', 'legacy-90'].includes(values.profile))) {
+    throw new Error('--profile is standard-30 or legacy-90 and applies only to run without --config.');
+  }
+  if (command === 'leaderboard') {
+    const inputs = positionals.slice(1);
+    if (!inputs.length) throw new Error('leaderboard requires one or more results.json files or run directories.');
+    const board = createLeaderboard(await loadComparisonReports(inputs));
+    const outputDir = resolve(values.output ?? `results/leaderboard-${new Date().toISOString().replace(/[:.]/g, '-')}`);
+    await writeLeaderboard(board, outputDir);
+    console.log(`Created ${board.profiles.length} category/profile tables from ${board.entries.length} runs.\nLeaderboard: ${outputDir}/leaderboard.html`);
     return;
   }
   if (command === 'compare') {
@@ -31,7 +45,7 @@ async function main(): Promise<void> {
     console.log(`Compared ${comparison.runs.length} runs in ${comparison.profiles.length} separate profiles.\nResults: ${outputDir}`);
     return;
   }
-  if (positionals.length !== 1) throw new Error('Provide one command: session, run, or serve.');
+  if (positionals.length !== 1) throw new Error('Provide one command: session, run, serve, compare, or leaderboard.');
   if (command === 'serve') {
     const port = Number(values.port ?? 4173);
     if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('port must be an integer from 0 to 65535.');
@@ -45,6 +59,7 @@ async function main(): Promise<void> {
   if (command === 'run' && values.config === undefined) {
     const outputDir = resolve(values.output ?? `results/${new Date().toISOString().replace(/[:.]/g, '-')}`);
     const profile = await runFullProfile({ outputDir, seed: values.seed ?? defaultConfig.seed, headed: values.headed ?? false,
+      trialProfile: values.profile === 'legacy-90' ? 'legacy-90' : 'standard-30',
       onProgress: event => {
         if (event.type === 'category-start') console.log(`[${event.index}/${event.total}] ${event.title}: running ${event.plannedTrials} trials.`);
         if (event.type === 'category-complete') console.log(`[${event.index}/${event.total}] ${event.title}: ${event.correct} / ${event.recordedTrials} correct.`);
@@ -71,7 +86,10 @@ async function main(): Promise<void> {
         ...(dataOrigin === undefined ? {} : { dataOrigin }),
         tool: values.tool ?? 'unspecified', client: values.client ?? 'unspecified',
         contextPolicy: values['context-policy'] ?? 'Managed by the external agent/operator; not reset by ReactBench.' } });
-    console.log(`ReactBench scored browser session: ${session.url}\n${config.trialsPerLevel} ${config.category === 'inhibitory-control' ? 'repetitions per condition per level' : 'trials per level'} · agent uses its own tools · no screenshot capture\nResults: ${outputDir}`);
+    const unit = config.category === 'inhibitory-control' && config.conditionSampling !== 'balanced'
+      ? `repetition${config.trialsPerLevel === 1 ? '' : 's'} per condition per level`
+      : `trial${config.trialsPerLevel === 1 ? '' : 's'} per level`;
+    console.log(`ReactBench scored browser session: ${session.url}\n${config.trialsPerLevel} ${unit} · agent uses its own tools · no screenshot capture\nResults: ${outputDir}`);
     const stop = () => { void session.cancel().then(() => session.close()).then(() => process.exit(0)).catch(error => {
       console.error(`Could not save partial results: ${error instanceof Error ? error.message : String(error)}`);
       process.exitCode = 1;

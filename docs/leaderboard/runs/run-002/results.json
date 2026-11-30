@@ -1,0 +1,5926 @@
+{
+  "schemaVersion": 2,
+  "status": "complete",
+  "plannedTrials": 15,
+  "runId": "0bef0009-4869-4954-9a28-7c7432ce1a35",
+  "createdAt": "2026-11-30T16:22:17.935Z",
+  "category": "target-acquisition",
+  "benchmark": {
+    "name": "reactbench",
+    "version": "0.1.0",
+    "playwrightVersion": "1.60.0",
+    "gitCommit": "e1e52236f1a32feb9dd0fcb8e03226e15c9de9f8",
+    "trackedChanges": false
+  },
+  "dataOrigin": "genuine",
+  "comparisonClass": "visual",
+  "agent": {
+    "name": "Codex CLI",
+    "model": "gpt-6-luna",
+    "access": "visual",
+    "dataOrigin": "genuine",
+    "tool": "Playwright MCP 0.0.86 (vision; screenshots, coordinate clicks, wheel scroll)",
+    "client": "Codex CLI 0.158.0",
+    "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all 15 category trials; pending input settled between trials; xhigh reasoning"
+  },
+  "config": {
+    "category": "target-acquisition",
+    "seed": "reactbench-v1",
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trialsPerLevel": 3,
+    "initialDelayMs": [
+      1000,
+      4000
+    ]
+  },
+  "environment": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "deviceScaleFactor": 1,
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "browserVersion": null,
+    "headless": null,
+    "actionInterface": "external-browser-tools",
+    "nodeVersion": "v20.20.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "cpu": "Apple M4 Pro",
+    "cpuCount": 14,
+    "memoryBytes": 25769803776,
+    "targetRadiusPx": 13,
+    "acquisitionObjectSizePx": 26,
+    "movementSpeedPxPerSecond": null
+  },
+  "trials": [
+    {
+      "id": "target-acquisition-l4-t3",
+      "scenario": {
+        "id": "target-acquisition-l4-t3",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/4/3",
+        "level": 4,
+        "repetition": 3,
+        "initialDelayMs": 3890,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "flower"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.5664494996182621,
+            "v": 0.4357914153304882,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.44079604335315525,
+            "v": 0.3096745175118558,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.812474517788738,
+            "v": 0.44164154954906554,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.8141955235954375,
+            "v": 0.30620959163829686,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.3112013003788888,
+            "v": 0.5599712942261249,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.1904403728879988,
+            "v": 0.8168544636918231,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.6887569865789265,
+            "v": 0.43644325685175134,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.8105006848145276,
+            "v": 0.9322754898685962,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.8156469472758472,
+            "v": 0.8111504506622441,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.8157419513147325,
+            "v": 0.19034482414228843,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.4382062517143786,
+            "v": 0.9427871099114418,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.5602815497741103,
+            "v": 0.6909480703123845,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.18485648652166128,
+            "v": 0.1888205930427648,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.9349409671332687,
+            "v": 0.5588365705101751,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.18655641243606805,
+            "v": 0.44359065089980143,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.4356129984576255,
+            "v": 0.43236089643510056,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-17",
+            "u": 0.5597109229508788,
+            "v": 0.0661018609944731,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-18",
+            "u": 0.30894860649853945,
+            "v": 0.8066981173069216,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-19",
+            "u": 0.5594195957537741,
+            "v": 0.18200327465124427,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-20",
+            "u": 0.559176939766854,
+            "v": 0.8183396393540315,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-21",
+            "u": 0.06033992423862219,
+            "v": 0.18080912823742257,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-22",
+            "u": 0.18642839834466576,
+            "v": 0.5675009844228626,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-23",
+            "u": 0.9379036964196712,
+            "v": 0.05973623354453594,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-24",
+            "u": 0.6884936163499952,
+            "v": 0.9426749775782227,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-25",
+            "u": 0.6885748321041465,
+            "v": 0.30846142141427846,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-26",
+            "u": 0.184018209323287,
+            "v": 0.9375871628220193,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-27",
+            "u": 0.6862193165477365,
+            "v": 0.05679330719029531,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-28",
+            "u": 0.5660488626770676,
+            "v": 0.3177757277986966,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-29",
+            "u": 0.06062525884434581,
+            "v": 0.05716060693003237,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-30",
+            "u": 0.6892627542316914,
+            "v": 0.19135461480868982,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-31",
+            "u": 0.30861191830784085,
+            "v": 0.9346443003043532,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-32",
+            "u": 0.9362965781223029,
+            "v": 0.3127285075201653,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-33",
+            "u": 0.5646388275865465,
+            "v": 0.9382542652809062,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-34",
+            "u": 0.3163466648608446,
+            "v": 0.4417972419997677,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-35",
+            "u": 0.4396197144165635,
+            "v": 0.18707463790662587,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-36",
+            "u": 0.8156621986161917,
+            "v": 0.5684302951684221,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-37",
+            "u": 0.4344733110088855,
+            "v": 0.8089659846760333,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-38",
+            "u": 0.9390664139296859,
+            "v": 0.19449129324080422,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-39",
+            "u": 0.810410378344357,
+            "v": 0.683428799809888,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-40",
+            "u": 0.1835579491201788,
+            "v": 0.689520086614415,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-41",
+            "u": 0.5587413592282683,
+            "v": 0.5586615229919553,
+            "symbol": "flower",
+            "matching": true
+          },
+          {
+            "id": "object-42",
+            "u": 0.31506636196561155,
+            "v": 0.31940203853556887,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-43",
+            "u": 0.4391393818762153,
+            "v": 0.6809224835508503,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-44",
+            "u": 0.4348875302169472,
+            "v": 0.5657840501549654,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-45",
+            "u": 0.6910820323023945,
+            "v": 0.814651197466068,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-46",
+            "u": 0.3162612380571663,
+            "v": 0.6872991041974165,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-47",
+            "u": 0.441082913370803,
+            "v": 0.06354336828412488,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-48",
+            "u": 0.6903208951428532,
+            "v": 0.6916447650622577,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-49",
+            "u": 0.6910260725989937,
+            "v": 0.5558498452445492,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-50",
+            "u": 0.06084460445307195,
+            "v": 0.9309265337898396,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-51",
+            "u": 0.3102760371994227,
+            "v": 0.19169308818876743,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-52",
+            "u": 0.9387092082202435,
+            "v": 0.43285282341577114,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-53",
+            "u": 0.8133921146150679,
+            "v": 0.06635973413428292,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-54",
+            "u": 0.059562407117336985,
+            "v": 0.5598996323905885,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-55",
+            "u": 0.9412130082827062,
+            "v": 0.9362924647023901,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-56",
+            "u": 0.05998590524680913,
+            "v": 0.68132544617448,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-57",
+            "u": 0.9368692050538957,
+            "v": 0.8138590822075493,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-58",
+            "u": 0.3122451588045806,
+            "v": 0.06211841871077195,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-59",
+            "u": 0.18540405501052737,
+            "v": 0.06851716815726831,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-60",
+            "u": 0.0618668688442558,
+            "v": 0.4388020909940824,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-61",
+            "u": 0.05960705807618797,
+            "v": 0.3180245119389147,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-62",
+            "u": 0.19130085523054002,
+            "v": 0.31320875519141556,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-63",
+            "u": 0.9391832299679518,
+            "v": 0.6886271927538328,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-64",
+            "u": 0.06630784842371941,
+            "v": 0.8172138191061095,
+            "symbol": "circle",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 8416.5,
+      "events": [
+        {
+          "trialId": "target-acquisition-l4-t3",
+          "type": "prepared",
+          "atMs": 37.60000002384186,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l4-t3",
+          "type": "started",
+          "atMs": 13866.5,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 17756.5
+        },
+        {
+          "trialId": "target-acquisition-l4-t3",
+          "type": "activated",
+          "atMs": 17762.600000023842,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 17756.5,
+          "deadlineAtMs": 27762.600000023842
+        },
+        {
+          "trialId": "target-acquisition-l4-t3",
+          "type": "action-registered",
+          "atMs": 26179.100000023842,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 699,
+          "y": 267,
+          "hit": true,
+          "objectIndex": 40,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 13828.899999976158,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 8416.5,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l2-t3",
+      "scenario": {
+        "id": "target-acquisition-l2-t3",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/2/3",
+        "level": 2,
+        "repetition": 3,
+        "initialDelayMs": 3709,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "flower"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.12882724428921938,
+            "v": 0.37676871471339834,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.6227866233848035,
+            "v": 0.6283002744955011,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.37648601925745606,
+            "v": 0.3776574617032893,
+            "symbol": "flower",
+            "matching": true
+          },
+          {
+            "id": "object-4",
+            "u": 0.12720928371697665,
+            "v": 0.12244896312057972,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.12415241138637066,
+            "v": 0.8791638661199249,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.8752643668334931,
+            "v": 0.12660350705357268,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.6223490431904792,
+            "v": 0.11925316405389458,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.872819557921961,
+            "v": 0.6271855187388137,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.37658836994506417,
+            "v": 0.12246441623941064,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.12383935023844242,
+            "v": 0.6279545383783989,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.37661396142467857,
+            "v": 0.8769046363634989,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.6225568523220718,
+            "v": 0.8764251538608223,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.8726492505595088,
+            "v": 0.8806023945710622,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.6285002030581236,
+            "v": 0.37801766654103997,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.8779659931827336,
+            "v": 0.37076229698210955,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.3751661208383739,
+            "v": 0.6197280594664626,
+            "symbol": "hexagon",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 6066,
+      "events": [
+        {
+          "trialId": "target-acquisition-l2-t3",
+          "type": "prepared",
+          "atMs": 39716.30000001192,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l2-t3",
+          "type": "started",
+          "atMs": 63713.5,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 67422.5
+        },
+        {
+          "trialId": "target-acquisition-l2-t3",
+          "type": "activated",
+          "atMs": 67434.60000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 67422.5,
+          "deadlineAtMs": 77434.60000002384
+        },
+        {
+          "trialId": "target-acquisition-l2-t3",
+          "type": "action-registered",
+          "atMs": 73500.60000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 495,
+          "y": 196,
+          "hit": true,
+          "objectIndex": 2,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 23997.19999998808,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 6066,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l3-t1",
+      "scenario": {
+        "id": "target-acquisition-l3-t1",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/3/1",
+        "level": 3,
+        "repetition": 1,
+        "initialDelayMs": 2501,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "heart"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.5861804275078079,
+            "v": 0.9231479500696683,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.08018369900186856,
+            "v": 0.2476010068533942,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.2524296519719064,
+            "v": 0.07864758637392272,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.24993688976205886,
+            "v": 0.9164926011051672,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.416541362679253,
+            "v": 0.4179647207145269,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.42051245462770265,
+            "v": 0.24782363107567654,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.7511460358686746,
+            "v": 0.4114303575127075,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.252614529998973,
+            "v": 0.74442333871359,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.7511949422303588,
+            "v": 0.920079728908992,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.2525753976982087,
+            "v": 0.5839505692183351,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.5821770720773687,
+            "v": 0.5869255548681444,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.5859139377692094,
+            "v": 0.0837001636767139,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.25015805625543,
+            "v": 0.25266266089957207,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.08302499647748966,
+            "v": 0.9126151257848056,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.9168998406330744,
+            "v": 0.41923769294392943,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.25365128812007603,
+            "v": 0.4118366121334645,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-17",
+            "u": 0.0869111036149164,
+            "v": 0.08156953710022692,
+            "symbol": "heart",
+            "matching": true
+          },
+          {
+            "id": "object-18",
+            "u": 0.9142987869891027,
+            "v": 0.9135915471987488,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-19",
+            "u": 0.9191574765375504,
+            "v": 0.7566857256395743,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-20",
+            "u": 0.916900658213223,
+            "v": 0.08763420355444153,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-21",
+            "u": 0.5870625196335216,
+            "v": 0.24615981613611804,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-22",
+            "u": 0.5810167794109633,
+            "v": 0.4220133000930461,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-23",
+            "u": 0.4187417519322286,
+            "v": 0.9225774696349787,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-24",
+            "u": 0.913577256663392,
+            "v": 0.5830479541400758,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-25",
+            "u": 0.08134702945065994,
+            "v": 0.7431681042769924,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-26",
+            "u": 0.5847639278595647,
+            "v": 0.7468746196962893,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-27",
+            "u": 0.4200341736848156,
+            "v": 0.5763789654339975,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-28",
+            "u": 0.08291819431943198,
+            "v": 0.41248885343844693,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-29",
+            "u": 0.7520729691330343,
+            "v": 0.5766800254996245,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-30",
+            "u": 0.41991209196361406,
+            "v": 0.7460264049479738,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-31",
+            "u": 0.08421835486342509,
+            "v": 0.5847192825701398,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-32",
+            "u": 0.7526101572066546,
+            "v": 0.24875952335447074,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-33",
+            "u": 0.7531521053798497,
+            "v": 0.7529544680388645,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-34",
+            "u": 0.9155315370547275,
+            "v": 0.24711754692858084,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-35",
+            "u": 0.7537359611131251,
+            "v": 0.07864289211373154,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-36",
+            "u": 0.41981354628751677,
+            "v": 0.08586173144712422,
+            "symbol": "triangle",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 3440.899999976158,
+      "events": [
+        {
+          "trialId": "target-acquisition-l3-t1",
+          "type": "prepared",
+          "atMs": 84430,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l3-t1",
+          "type": "started",
+          "atMs": 102873.69999998808,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 105374.69999998808
+        },
+        {
+          "trialId": "target-acquisition-l3-t1",
+          "type": "activated",
+          "atMs": 105381.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 105374.69999998808,
+          "deadlineAtMs": 115381.80000001192
+        },
+        {
+          "trialId": "target-acquisition-l3-t1",
+          "type": "action-registered",
+          "atMs": 108822.69999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 171,
+          "y": 83,
+          "hit": true,
+          "objectIndex": 16,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 18443.69999998808,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 3440.899999976158,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l5-t2",
+      "scenario": {
+        "id": "target-acquisition-l5-t2",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/5/2",
+        "level": 5,
+        "repetition": 2,
+        "initialDelayMs": 2455,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "flower"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.04834078331664205,
+            "v": 0.851745465526823,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.45058094449527564,
+            "v": 0.24642792149586604,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.6460654852930456,
+            "v": 0.456609473799821,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.34808484829217196,
+            "v": 0.9513644249024801,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.6466349436622113,
+            "v": 0.6507196266637184,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.35060828968882557,
+            "v": 0.6532953887842596,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.5520291879978031,
+            "v": 0.7452066434915178,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.2506305860560387,
+            "v": 0.24825930389063433,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.14617956926859915,
+            "v": 0.7439315173253417,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.3521996827945113,
+            "v": 0.8533522140728309,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.5523431870304049,
+            "v": 0.25270239320863036,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.7534157477430999,
+            "v": 0.8538147046086378,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.44826636007986964,
+            "v": 0.15382815684657544,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.8478724928777664,
+            "v": 0.8543599875927903,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.9468218485768884,
+            "v": 0.9464500636602752,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.15193247082084416,
+            "v": 0.1491667052907869,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-17",
+            "u": 0.7523751073665917,
+            "v": 0.9433607637467794,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-18",
+            "u": 0.4529188349898905,
+            "v": 0.3475290305386297,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-19",
+            "u": 0.34898043035715814,
+            "v": 0.24803511214535684,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-20",
+            "u": 0.7479175560269504,
+            "v": 0.34409024112997577,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-21",
+            "u": 0.3492988664023578,
+            "v": 0.7513504463452846,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-22",
+            "u": 0.6516470195613802,
+            "v": 0.15340598559426144,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-23",
+            "u": 0.6516777687408031,
+            "v": 0.0470633909534663,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-24",
+            "u": 0.8522388061638921,
+            "v": 0.9432564883581362,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-25",
+            "u": 0.5475442223679274,
+            "v": 0.15445363784581423,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-26",
+            "u": 0.34961562304385,
+            "v": 0.15226196689298377,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-27",
+            "u": 0.05391558615677059,
+            "v": 0.5500252223345452,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-28",
+            "u": 0.2517642357107252,
+            "v": 0.8468470190614462,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-29",
+            "u": 0.7476040733046829,
+            "v": 0.5556803589025513,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-30",
+            "u": 0.2533665293082595,
+            "v": 0.4496638757563196,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-31",
+            "u": 0.7521751895695925,
+            "v": 0.4439616975262761,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-32",
+            "u": 0.9526858518607914,
+            "v": 0.544275710457936,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-33",
+            "u": 0.8488795547727496,
+            "v": 0.4525144683532417,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-34",
+            "u": 0.5505757329110057,
+            "v": 0.45528296134900303,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-35",
+            "u": 0.15283182694390415,
+            "v": 0.6554036079831421,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-36",
+            "u": 0.2483460699878633,
+            "v": 0.5469811264085583,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-37",
+            "u": 0.3467902128398418,
+            "v": 0.05037528742477298,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-38",
+            "u": 0.9482752524446696,
+            "v": 0.24684359696274624,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-39",
+            "u": 0.9466298981104045,
+            "v": 0.3536148935225792,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-40",
+            "u": 0.14967393160425127,
+            "v": 0.5487859943974763,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-41",
+            "u": 0.050196381719782954,
+            "v": 0.9439967445977963,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-42",
+            "u": 0.35057308203354476,
+            "v": 0.4566854998059571,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-43",
+            "u": 0.4532888145968318,
+            "v": 0.7569440519656054,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-44",
+            "u": 0.9530686459373682,
+            "v": 0.44636757994769144,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-45",
+            "u": 0.6488761780187488,
+            "v": 0.5530231066076086,
+            "symbol": "flower",
+            "matching": true
+          },
+          {
+            "id": "object-46",
+            "u": 0.24775620772130788,
+            "v": 0.9467664672038517,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-47",
+            "u": 0.04772904095053673,
+            "v": 0.6494482239945792,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-48",
+            "u": 0.04912435357272625,
+            "v": 0.15365382462134583,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-49",
+            "u": 0.4463487804271281,
+            "v": 0.44496826049499216,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-50",
+            "u": 0.45240107913129035,
+            "v": 0.5431084421006963,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-51",
+            "u": 0.8515992971174419,
+            "v": 0.045969136877916754,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-52",
+            "u": 0.5463472037371249,
+            "v": 0.34496993028558787,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-53",
+            "u": 0.9512495127506554,
+            "v": 0.04976935927104205,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-54",
+            "u": 0.748033305985853,
+            "v": 0.05214239041460678,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-55",
+            "u": 0.1502296039611101,
+            "v": 0.24852528952015565,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-56",
+            "u": 0.6498151288535446,
+            "v": 0.9530633893636986,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-57",
+            "u": 0.44966533408500253,
+            "v": 0.6518717968985439,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-58",
+            "u": 0.1512725133523345,
+            "v": 0.3451317301271483,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-59",
+            "u": 0.9525264535844326,
+            "v": 0.15299179021734743,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-60",
+            "u": 0.4532659937497229,
+            "v": 0.9493223791453056,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-61",
+            "u": 0.44911903849244117,
+            "v": 0.04943311918666587,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-62",
+            "u": 0.15284769416972993,
+            "v": 0.0526892230687663,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-63",
+            "u": 0.2528226632308215,
+            "v": 0.0506251746788621,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-64",
+            "u": 0.2508788763862103,
+            "v": 0.746166839811951,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-65",
+            "u": 0.9500075286626816,
+            "v": 0.8563992034769616,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-66",
+            "u": 0.25357370419055225,
+            "v": 0.6449125365796499,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-67",
+            "u": 0.8485338862333447,
+            "v": 0.7447314231265336,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-68",
+            "u": 0.14805594687163828,
+            "v": 0.4466971695870161,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-69",
+            "u": 0.2491740287411958,
+            "v": 0.15334444302599876,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-70",
+            "u": 0.5473760312944651,
+            "v": 0.8564692794051952,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-71",
+            "u": 0.5489203288052231,
+            "v": 0.6474579479000532,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-72",
+            "u": 0.6465294747650624,
+            "v": 0.7456928413254209,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-73",
+            "u": 0.24781731199473142,
+            "v": 0.35348864655895157,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-74",
+            "u": 0.9465983575247228,
+            "v": 0.6567560562980361,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-75",
+            "u": 0.3486298170238733,
+            "v": 0.5504505085600541,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-76",
+            "u": 0.4533399989437312,
+            "v": 0.8527051243670285,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-77",
+            "u": 0.3461211396139115,
+            "v": 0.34956849551713093,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-78",
+            "u": 0.7516752177663147,
+            "v": 0.2532340047219768,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-79",
+            "u": 0.8522590593304484,
+            "v": 0.14943654392240568,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-80",
+            "u": 0.8478314689937979,
+            "v": 0.5548194087999874,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-81",
+            "u": 0.04671576623804868,
+            "v": 0.7484378263559193,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-82",
+            "u": 0.05227134568616748,
+            "v": 0.3436540380124934,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-83",
+            "u": 0.15163560352660715,
+            "v": 0.9543116826647892,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-84",
+            "u": 0.552020625397563,
+            "v": 0.9471886681187898,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-85",
+            "u": 0.6519745698422194,
+            "v": 0.353955818909686,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-86",
+            "u": 0.5469859956521541,
+            "v": 0.5438274494186044,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-87",
+            "u": 0.6479926468189806,
+            "v": 0.25091110619017853,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-88",
+            "u": 0.7523137574847788,
+            "v": 0.7556416076342575,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-89",
+            "u": 0.9460705720763654,
+            "v": 0.7515994083210826,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-90",
+            "u": 0.052804273426532745,
+            "v": 0.4449518917496316,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-91",
+            "u": 0.8524862653389573,
+            "v": 0.3513172821984626,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-92",
+            "u": 0.7498486839830876,
+            "v": 0.6441312169777229,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-93",
+            "u": 0.7490222758799792,
+            "v": 0.14598423593584448,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-94",
+            "u": 0.5539390756450594,
+            "v": 0.05229663024749607,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-95",
+            "u": 0.05274782830476761,
+            "v": 0.05403800672944636,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-96",
+            "u": 0.0503050820492208,
+            "v": 0.2530463364450261,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-97",
+            "u": 0.8490245767515152,
+            "v": 0.6480619502519258,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-98",
+            "u": 0.14919562284834684,
+            "v": 0.8468007533899509,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-99",
+            "u": 0.6464595379643142,
+            "v": 0.8551222479841671,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-100",
+            "u": 0.8503928878195584,
+            "v": 0.25065023961570115,
+            "symbol": "circle",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 6799.100000023842,
+      "events": [
+        {
+          "trialId": "target-acquisition-l5-t2",
+          "type": "prepared",
+          "atMs": 120896,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l5-t2",
+          "type": "started",
+          "atMs": 139454.69999998808,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 141909.69999998808
+        },
+        {
+          "trialId": "target-acquisition-l5-t2",
+          "type": "activated",
+          "atMs": 141915.19999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 141909.69999998808,
+          "deadlineAtMs": 151915.19999998808
+        },
+        {
+          "trialId": "target-acquisition-l5-t2",
+          "type": "action-registered",
+          "atMs": 148714.30000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 800,
+          "y": 260,
+          "hit": true,
+          "objectIndex": 44,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 18558.69999998808,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 6799.100000023842,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l2-t1",
+      "scenario": {
+        "id": "target-acquisition-l2-t1",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/2/1",
+        "level": 2,
+        "repetition": 1,
+        "initialDelayMs": 1185,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "circle"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.37220236821845176,
+            "v": 0.8813579615326599,
+            "symbol": "circle",
+            "matching": true
+          },
+          {
+            "id": "object-2",
+            "u": 0.373251428861171,
+            "v": 0.37305600979970766,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.12386809160932899,
+            "v": 0.8809680052199401,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.8748108798712492,
+            "v": 0.8758923808895052,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.8726820739470422,
+            "v": 0.37202254751836883,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.6218594424631446,
+            "v": 0.6199865301842802,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.6286719121430069,
+            "v": 0.12491921468125657,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.12614657391421497,
+            "v": 0.12582887173164636,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.12695474300161005,
+            "v": 0.3774819904821925,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.3761304372884333,
+            "v": 0.6294891571137122,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.876183602746576,
+            "v": 0.1288680732725188,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.12656024032644927,
+            "v": 0.6211601570965722,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.6247254698965699,
+            "v": 0.37691256728535516,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.3726189720649272,
+            "v": 0.12693448542850091,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.8740764036569745,
+            "v": 0.6262105556796305,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.6276299565508962,
+            "v": 0.8704536894704216,
+            "symbol": "heart",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "expired",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "target-acquisition-l2-t1",
+          "type": "prepared",
+          "atMs": 160442.10000002384,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l2-t1",
+          "type": "started",
+          "atMs": 179128.40000003576,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 180313.40000003576
+        },
+        {
+          "trialId": "target-acquisition-l2-t1",
+          "type": "activated",
+          "atMs": 180317,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 180313.40000003576,
+          "deadlineAtMs": 190317
+        },
+        {
+          "trialId": "target-acquisition-l2-t1",
+          "type": "expired",
+          "atMs": 190320.10000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 190317
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 18686.30000001192,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l4-t2",
+      "scenario": {
+        "id": "target-acquisition-l4-t2",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/4/2",
+        "level": 4,
+        "repetition": 2,
+        "initialDelayMs": 3165,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "square"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.44078099087812006,
+            "v": 0.5599034136189148,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.062242646172642704,
+            "v": 0.9318668914735317,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.06533048716373742,
+            "v": 0.055736511858645824,
+            "symbol": "square",
+            "matching": true
+          },
+          {
+            "id": "object-4",
+            "u": 0.18506524928659202,
+            "v": 0.5642514320462942,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.19146121310256423,
+            "v": 0.6915766291739419,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.9373440993651748,
+            "v": 0.5581933682966046,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.6879136744178832,
+            "v": 0.18268718777969478,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.3129471925999969,
+            "v": 0.5631813440942206,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.6887687063664198,
+            "v": 0.8111916583674028,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.4389443573076278,
+            "v": 0.3192170696714893,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.8139664556924253,
+            "v": 0.9440130231408402,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.5630778514407575,
+            "v": 0.5623667401303537,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.8130844471119344,
+            "v": 0.4418451502374373,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.6868865717686713,
+            "v": 0.43346438131062315,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.31405994481034577,
+            "v": 0.8186835450036452,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.8151520140022039,
+            "v": 0.6846936355913058,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-17",
+            "u": 0.31595073645561933,
+            "v": 0.9335913126464002,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-18",
+            "u": 0.06493555171415209,
+            "v": 0.4378389433762059,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-19",
+            "u": 0.81494192638807,
+            "v": 0.19081741727888585,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-20",
+            "u": 0.3138601319342852,
+            "v": 0.4439782510646619,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-21",
+            "u": 0.562157316038385,
+            "v": 0.3060517893666401,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-22",
+            "u": 0.5600148927588016,
+            "v": 0.8087578769735992,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-23",
+            "u": 0.939392918355763,
+            "v": 0.18278640326904133,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-24",
+            "u": 0.061997297804802655,
+            "v": 0.8142283728439361,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-25",
+            "u": 0.19101761082373558,
+            "v": 0.9382052264441736,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-26",
+            "u": 0.4360364808551967,
+            "v": 0.43809404292376714,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-27",
+            "u": 0.9341059488914907,
+            "v": 0.942160240629688,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-28",
+            "u": 0.6911758672986179,
+            "v": 0.06550959881255403,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-29",
+            "u": 0.935217486821115,
+            "v": 0.06637817279295996,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-30",
+            "u": 0.8151930914688855,
+            "v": 0.8092628518221899,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-31",
+            "u": 0.5630827458295972,
+            "v": 0.44238845521677284,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-32",
+            "u": 0.19026179300621152,
+            "v": 0.807942591985222,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-33",
+            "u": 0.9388232677523046,
+            "v": 0.43712500845175234,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-34",
+            "u": 0.43789246172830465,
+            "v": 0.06765205681230872,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-35",
+            "u": 0.6845471804831177,
+            "v": 0.3058186419112608,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-36",
+            "u": 0.31086284369789063,
+            "v": 0.18170329338265584,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-37",
+            "u": 0.44087743388488887,
+            "v": 0.8071929473718629,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-38",
+            "u": 0.06170717953518033,
+            "v": 0.6855779684111476,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-39",
+            "u": 0.5601857055649161,
+            "v": 0.18610875104973093,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-40",
+            "u": 0.9365488600842655,
+            "v": 0.6868342051021755,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-41",
+            "u": 0.9344462844152004,
+            "v": 0.8074728442472405,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-42",
+            "u": 0.18870234538428485,
+            "v": 0.06716674910811707,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-43",
+            "u": 0.6855625276342034,
+            "v": 0.687229686231818,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-44",
+            "u": 0.6914314693845809,
+            "v": 0.5599462664881721,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-45",
+            "u": 0.4385690792165697,
+            "v": 0.6940578825268895,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-46",
+            "u": 0.5644040346797555,
+            "v": 0.06201763642532751,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-47",
+            "u": 0.06019792848266661,
+            "v": 0.311857533135917,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-48",
+            "u": 0.05896815727837384,
+            "v": 0.5592853960292414,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-49",
+            "u": 0.8123947049770505,
+            "v": 0.06306673723645509,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-50",
+            "u": 0.3131199867650867,
+            "v": 0.6887475689952262,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-51",
+            "u": 0.43494290778413414,
+            "v": 0.9408782879984937,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-52",
+            "u": 0.5586390072274953,
+            "v": 0.9444089989908971,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-53",
+            "u": 0.8105947948619723,
+            "v": 0.5556212839502841,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-54",
+            "u": 0.562634348411113,
+            "v": 0.682777964761015,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-55",
+            "u": 0.9351090783588588,
+            "v": 0.31427157080033796,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-56",
+            "u": 0.0645387537330389,
+            "v": 0.18700811881385743,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-57",
+            "u": 0.31190040603280067,
+            "v": 0.06164096358325332,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-58",
+            "u": 0.686858413219452,
+            "v": 0.9410731932222843,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-59",
+            "u": 0.18721948971785604,
+            "v": 0.4423807378364727,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-60",
+            "u": 0.4349197811000049,
+            "v": 0.19083554067602382,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-61",
+            "u": 0.3101129371970892,
+            "v": 0.3058354337597266,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-62",
+            "u": 0.1897072727791965,
+            "v": 0.1876085303258151,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-63",
+            "u": 0.1902067978736013,
+            "v": 0.3116390166557394,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-64",
+            "u": 0.8108401084318757,
+            "v": 0.3076108153988607,
+            "symbol": "hexagon",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "expired",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "target-acquisition-l4-t2",
+          "type": "prepared",
+          "atMs": 214459.80000001192,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l4-t2",
+          "type": "started",
+          "atMs": 233409.5,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 236574.5
+        },
+        {
+          "trialId": "target-acquisition-l4-t2",
+          "type": "activated",
+          "atMs": 236577.19999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 236574.5,
+          "deadlineAtMs": 246577.19999998808
+        },
+        {
+          "trialId": "target-acquisition-l4-t2",
+          "type": "expired",
+          "atMs": 246580.90000003576,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 246577.19999998808
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 18949.69999998808,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l5-t3",
+      "scenario": {
+        "id": "target-acquisition-l5-t3",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/5/3",
+        "level": 5,
+        "repetition": 3,
+        "initialDelayMs": 1572,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "circle"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.6480053331814707,
+            "v": 0.5562150226803497,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.14857484197802842,
+            "v": 0.8564007735652849,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.05254731708951295,
+            "v": 0.8540034277765081,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.6526873121950776,
+            "v": 0.6446154531473294,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.4509731675181538,
+            "v": 0.6474626044104808,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.447923345066607,
+            "v": 0.750741302753333,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.4536632254812867,
+            "v": 0.948403151243925,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.548956337954849,
+            "v": 0.5430774773526937,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.8500120856165886,
+            "v": 0.25144947740482165,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.7464839531760663,
+            "v": 0.5484690642086789,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.04997021212801338,
+            "v": 0.14521071406733244,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.34665447695553303,
+            "v": 0.3568621652051806,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.648753496028483,
+            "v": 0.7479154455186799,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.14819605282135306,
+            "v": 0.6491273405244574,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.1482488285433501,
+            "v": 0.44701309999218214,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.5487467587962747,
+            "v": 0.148482062399853,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-17",
+            "u": 0.8499276014082133,
+            "v": 0.7520321200010367,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-18",
+            "u": 0.4520257652103901,
+            "v": 0.15001797151472418,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-19",
+            "u": 0.25004818081855773,
+            "v": 0.8519167839805596,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-20",
+            "u": 0.15347944193147123,
+            "v": 0.7555382463205605,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-21",
+            "u": 0.9510953193828463,
+            "v": 0.05047430733963847,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-22",
+            "u": 0.5484754648618401,
+            "v": 0.4510755380745977,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-23",
+            "u": 0.0539651231803,
+            "v": 0.5533289456837811,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-24",
+            "u": 0.9513338564261794,
+            "v": 0.8483951515797525,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-25",
+            "u": 0.5522989336196333,
+            "v": 0.9539340393887832,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-26",
+            "u": 0.5501948916688562,
+            "v": 0.047806048640049996,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-27",
+            "u": 0.6476825921609998,
+            "v": 0.9494685732750222,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-28",
+            "u": 0.24603181024082005,
+            "v": 0.4535257236002945,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-29",
+            "u": 0.5497684524226935,
+            "v": 0.7506594035117887,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-30",
+            "u": 0.5486368617136032,
+            "v": 0.3554810618502088,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-31",
+            "u": 0.4469382107090205,
+            "v": 0.5464887337377295,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-32",
+            "u": 0.8521795233581215,
+            "v": 0.956173670254182,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-33",
+            "u": 0.8466746616978198,
+            "v": 0.6498208926627412,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-34",
+            "u": 0.24808860890381038,
+            "v": 0.24369116084510462,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-35",
+            "u": 0.35231228754669425,
+            "v": 0.7563961238251068,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-36",
+            "u": 0.947642241757363,
+            "v": 0.744747716538608,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-37",
+            "u": 0.05006550177559257,
+            "v": 0.3467428582194261,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-38",
+            "u": 0.15356603809073566,
+            "v": 0.9565689998208544,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-39",
+            "u": 0.4519021907057613,
+            "v": 0.04958837228175253,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-40",
+            "u": 0.6519629386924207,
+            "v": 0.04338620590092614,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-41",
+            "u": 0.15354998217895627,
+            "v": 0.1543039693101309,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-42",
+            "u": 0.24768350276909767,
+            "v": 0.15190131359873338,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-43",
+            "u": 0.05193149268627167,
+            "v": 0.05583850850071758,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-44",
+            "u": 0.052670631639659404,
+            "v": 0.4437241877387278,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-45",
+            "u": 0.14789532247558235,
+            "v": 0.05523673886107281,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-46",
+            "u": 0.752118487836793,
+            "v": 0.04858435592753813,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-47",
+            "u": 0.25111467704549434,
+            "v": 0.05577965288050473,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-48",
+            "u": 0.45087295267917216,
+            "v": 0.4488597087627277,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-49",
+            "u": 0.8485135304629803,
+            "v": 0.4432107510659844,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-50",
+            "u": 0.35223320991359647,
+            "v": 0.15201926864963025,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-51",
+            "u": 0.04828445122204721,
+            "v": 0.6466225106138737,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-52",
+            "u": 0.8505649932809174,
+            "v": 0.5434597537252122,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-53",
+            "u": 0.7462404651213437,
+            "v": 0.9437670766366645,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-54",
+            "u": 0.3462515124902129,
+            "v": 0.9544892405928113,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-55",
+            "u": 0.24665876243263482,
+            "v": 0.7491521827960387,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-56",
+            "u": 0.14798837941139936,
+            "v": 0.34434225252782924,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-57",
+            "u": 0.6462694884426892,
+            "v": 0.8443974057277664,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-58",
+            "u": 0.3524533722028136,
+            "v": 0.8498794792168773,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-59",
+            "u": 0.953909569516778,
+            "v": 0.9457607222488149,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-60",
+            "u": 0.3482446640077978,
+            "v": 0.6523626720816829,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-61",
+            "u": 0.34611252700723705,
+            "v": 0.4549808774990961,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-62",
+            "u": 0.25297909635677934,
+            "v": 0.6511056971009821,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-63",
+            "u": 0.8525516303665935,
+            "v": 0.049185761143919086,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-64",
+            "u": 0.9473772573173046,
+            "v": 0.4434473386523314,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-65",
+            "u": 0.6501705226562917,
+            "v": 0.4430338170994073,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-66",
+            "u": 0.4536480363700539,
+            "v": 0.35050746755860746,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-67",
+            "u": 0.3514557775724679,
+            "v": 0.5553756420612336,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-68",
+            "u": 0.7480192543137819,
+            "v": 0.15649800704047084,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-69",
+            "u": 0.9505427170060574,
+            "v": 0.34710530646424737,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-70",
+            "u": 0.6496141016669572,
+            "v": 0.256993063731119,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-71",
+            "u": 0.9475698640681802,
+            "v": 0.14438100816728547,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-72",
+            "u": 0.2539454098511487,
+            "v": 0.9481407999671064,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-73",
+            "u": 0.5504010216426105,
+            "v": 0.6439291652063839,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-74",
+            "u": 0.0535579343624413,
+            "v": 0.9487174272602423,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-75",
+            "u": 0.2514991582129151,
+            "v": 0.5468051209244877,
+            "symbol": "circle",
+            "matching": true
+          },
+          {
+            "id": "object-76",
+            "u": 0.8468767864983529,
+            "v": 0.8444872931172139,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-77",
+            "u": 0.75268976903148,
+            "v": 0.34526559267938134,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-78",
+            "u": 0.7474423969406635,
+            "v": 0.6433813725425862,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-79",
+            "u": 0.5538921533171088,
+            "v": 0.8491461802055128,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-80",
+            "u": 0.3473157943729311,
+            "v": 0.0498317785426043,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-81",
+            "u": 0.04986789249628783,
+            "v": 0.25160318779898805,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-82",
+            "u": 0.6483596032503992,
+            "v": 0.3497364776590839,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-83",
+            "u": 0.5538719533346593,
+            "v": 0.2477793322186917,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-84",
+            "u": 0.7477997897006571,
+            "v": 0.8430347892935388,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-85",
+            "u": 0.4512783728186041,
+            "v": 0.2498759649163112,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-86",
+            "u": 0.8509594084452837,
+            "v": 0.1532162167862989,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-87",
+            "u": 0.4489814805313945,
+            "v": 0.8509120684587397,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-88",
+            "u": 0.34948995847441255,
+            "v": 0.24891653779661282,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-89",
+            "u": 0.7499135534055531,
+            "v": 0.25326447150297465,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-90",
+            "u": 0.9504911207221448,
+            "v": 0.5477752221068368,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-91",
+            "u": 0.049215586725622415,
+            "v": 0.7558753507346846,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-92",
+            "u": 0.1466356059666723,
+            "v": 0.25222692923201245,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-93",
+            "u": 0.15306636966392398,
+            "v": 0.5475005693584681,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-94",
+            "u": 0.7461504390910267,
+            "v": 0.752074826376047,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-95",
+            "u": 0.7464502613767982,
+            "v": 0.44871347506763415,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-96",
+            "u": 0.9473731408473104,
+            "v": 0.6519369327547029,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-97",
+            "u": 0.8526370990872383,
+            "v": 0.34314712710073214,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-98",
+            "u": 0.94728622341156,
+            "v": 0.2527416331800632,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-99",
+            "u": 0.25299089536070823,
+            "v": 0.35147355850087475,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-100",
+            "u": 0.6503798890653998,
+            "v": 0.1560817540846765,
+            "symbol": "flower",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 5488,
+      "events": [
+        {
+          "trialId": "target-acquisition-l5-t3",
+          "type": "prepared",
+          "atMs": 280442.5,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l5-t3",
+          "type": "started",
+          "atMs": 291089.1999999881,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 292661.1999999881
+        },
+        {
+          "trialId": "target-acquisition-l5-t3",
+          "type": "activated",
+          "atMs": 292664.90000003576,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 292661.1999999881,
+          "deadlineAtMs": 302664.90000003576
+        },
+        {
+          "trialId": "target-acquisition-l5-t3",
+          "type": "action-registered",
+          "atMs": 298152.90000003576,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 354,
+          "y": 259,
+          "hit": true,
+          "objectIndex": 74,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 10646.699999988079,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 5488,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l1-t3",
+      "scenario": {
+        "id": "target-acquisition-l1-t3",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/1/3",
+        "level": 1,
+        "repetition": 3,
+        "initialDelayMs": 1615,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "hexagon"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.4981522091887891,
+            "v": 0.7528977750716731,
+            "symbol": "hexagon",
+            "matching": true
+          },
+          {
+            "id": "object-2",
+            "u": 0.8325901277766874,
+            "v": 0.7438253701077774,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.16797419987867274,
+            "v": 0.7458478910457342,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.502481240876019,
+            "v": 0.25127557504316794,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.8340320376673093,
+            "v": 0.2503644597325474,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.166288441159452,
+            "v": 0.2503243702496402,
+            "symbol": "crescent",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "wrong",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "target-acquisition-l1-t3",
+          "type": "prepared",
+          "atMs": 310699.90000003576,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l1-t3",
+          "type": "started",
+          "atMs": 316629.1999999881,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 318244.1999999881
+        },
+        {
+          "trialId": "target-acquisition-l1-t3",
+          "type": "activated",
+          "atMs": 318247.40000003576,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 318244.1999999881,
+          "deadlineAtMs": 328247.40000003576
+        },
+        {
+          "trialId": "target-acquisition-l1-t3",
+          "type": "action-registered",
+          "atMs": 323163.5,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 631,
+          "y": 146,
+          "hit": false,
+          "objectIndex": 3,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 5929.299999952316,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l2-t2",
+      "scenario": {
+        "id": "target-acquisition-l2-t2",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/2/2",
+        "level": 2,
+        "repetition": 2,
+        "initialDelayMs": 3480,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "crescent"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.37719109139032664,
+            "v": 0.630221114223823,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.37201814077422024,
+            "v": 0.8772886698814109,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.12187765618041158,
+            "v": 0.619535811632406,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.12891170415095984,
+            "v": 0.3803500965735875,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.12597783261351286,
+            "v": 0.8789912334685214,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.37565127010457217,
+            "v": 0.11911166440928354,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.8757347216494381,
+            "v": 0.6312731198761612,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.37266754926741125,
+            "v": 0.3744323380654678,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.6245101804863662,
+            "v": 0.37043770695850253,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.8727361775655299,
+            "v": 0.8706223385585472,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.8756555634066463,
+            "v": 0.3780874939062633,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.8711780866552145,
+            "v": 0.12978181382641196,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.6214006235394627,
+            "v": 0.12115611888235435,
+            "symbol": "crescent",
+            "matching": true
+          },
+          {
+            "id": "object-14",
+            "u": 0.6213481471035629,
+            "v": 0.6190594134004787,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.12301509428396822,
+            "v": 0.1269905287679285,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.6270924265924841,
+            "v": 0.872037553533446,
+            "symbol": "cross",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 8734,
+      "events": [
+        {
+          "trialId": "target-acquisition-l2-t2",
+          "type": "prepared",
+          "atMs": 359847.8000000119,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l2-t2",
+          "type": "started",
+          "atMs": 368201,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 371681
+        },
+        {
+          "trialId": "target-acquisition-l2-t2",
+          "type": "activated",
+          "atMs": 371693.8000000119,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 371681,
+          "deadlineAtMs": 381693.8000000119
+        },
+        {
+          "trialId": "target-acquisition-l2-t2",
+          "type": "action-registered",
+          "atMs": 380427.8000000119,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 768,
+          "y": 100,
+          "hit": true,
+          "objectIndex": 12,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 8353.199999988079,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 8734,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l1-t1",
+      "scenario": {
+        "id": "target-acquisition-l1-t1",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/1/1",
+        "level": 1,
+        "repetition": 1,
+        "initialDelayMs": 2380,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "diamond"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.830876905615752,
+            "v": 0.7543410923220217,
+            "symbol": "diamond",
+            "matching": true
+          },
+          {
+            "id": "object-2",
+            "u": 0.1633879800165693,
+            "v": 0.7518704021228477,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.4993364271502942,
+            "v": 0.7442524480340071,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.16613016586999096,
+            "v": 0.2515990910059772,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.503842545159161,
+            "v": 0.25602424518344924,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.8365198743448904,
+            "v": 0.24770966804027558,
+            "symbol": "crescent",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 5142.699999988079,
+      "events": [
+        {
+          "trialId": "target-acquisition-l1-t1",
+          "type": "prepared",
+          "atMs": 392316.6999999881,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l1-t1",
+          "type": "started",
+          "atMs": 399189.40000003576,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 401569.40000003576
+        },
+        {
+          "trialId": "target-acquisition-l1-t1",
+          "type": "activated",
+          "atMs": 401571.60000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 401569.40000003576,
+          "deadlineAtMs": 411571.60000002384
+        },
+        {
+          "trialId": "target-acquisition-l1-t1",
+          "type": "action-registered",
+          "atMs": 406714.3000000119,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1007,
+          "y": 339,
+          "hit": true,
+          "objectIndex": 0,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 6872.700000047684,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 5142.699999988079,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l4-t1",
+      "scenario": {
+        "id": "target-acquisition-l4-t1",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/4/1",
+        "level": 4,
+        "repetition": 1,
+        "initialDelayMs": 1790,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "star"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.6847918900679797,
+            "v": 0.4438029305068776,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.5651906221862882,
+            "v": 0.8082336912634782,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.9407863213289529,
+            "v": 0.3176639224682003,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.935100154582411,
+            "v": 0.1833803450758569,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.4338114848807454,
+            "v": 0.8113844545069151,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.5637884517610073,
+            "v": 0.43555766095826404,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.43410378485545514,
+            "v": 0.6871663001771084,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.8141621639765799,
+            "v": 0.05753431479400024,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.6837259730584919,
+            "v": 0.5616971589941532,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.4351766220200807,
+            "v": 0.4366408834126778,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.3115015899892896,
+            "v": 0.562234428591095,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.9354244908411056,
+            "v": 0.5650603183372878,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.18752815326489508,
+            "v": 0.8192934376420453,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.06579558424279094,
+            "v": 0.4425176333365962,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.4371357713919133,
+            "v": 0.5628725257725455,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.6859016569238157,
+            "v": 0.8138753023757599,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-17",
+            "u": 0.8132585690617561,
+            "v": 0.8183684230255894,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-18",
+            "u": 0.8101417400669306,
+            "v": 0.6832019760576077,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-19",
+            "u": 0.06574995566345751,
+            "v": 0.8147556681782008,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-20",
+            "u": 0.31207908640429377,
+            "v": 0.4357751809861511,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-21",
+            "u": 0.5636726425494999,
+            "v": 0.30944995861826463,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-22",
+            "u": 0.6861095001325012,
+            "v": 0.3114628436723724,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-23",
+            "u": 0.9403703658748418,
+            "v": 0.43271625036466865,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-24",
+            "u": 0.3094029039628804,
+            "v": 0.9345408251155167,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-25",
+            "u": 0.440930701835081,
+            "v": 0.18286571879172697,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-26",
+            "u": 0.18909945980273188,
+            "v": 0.9365537543212995,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-27",
+            "u": 0.43603727632574735,
+            "v": 0.06028611560445279,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-28",
+            "u": 0.565811201132834,
+            "v": 0.9309637556793168,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-29",
+            "u": 0.562716066479683,
+            "v": 0.5684859323939309,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-30",
+            "u": 0.8097106815222651,
+            "v": 0.9381771247847938,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-31",
+            "u": 0.3091422479301691,
+            "v": 0.8100071618147194,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-32",
+            "u": 0.5663160654585808,
+            "v": 0.056274500858969984,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-33",
+            "u": 0.30980183341912926,
+            "v": 0.19155178218567745,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-34",
+            "u": 0.060149868071079256,
+            "v": 0.9442248506536707,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-35",
+            "u": 0.31047577429004014,
+            "v": 0.3062268101624213,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-36",
+            "u": 0.9382404283415526,
+            "v": 0.6918084106263704,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-37",
+            "u": 0.5625614670757204,
+            "v": 0.6831066611218266,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-38",
+            "u": 0.061034421768039464,
+            "v": 0.6890909825940617,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-39",
+            "u": 0.18823502296581865,
+            "v": 0.44116357810935003,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-40",
+            "u": 0.3086431413143873,
+            "v": 0.06364104119967669,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-41",
+            "u": 0.9340341296438128,
+            "v": 0.05954849588312209,
+            "symbol": "star",
+            "matching": true
+          },
+          {
+            "id": "object-42",
+            "u": 0.43572439736127855,
+            "v": 0.3176514264848083,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-43",
+            "u": 0.18806840183399617,
+            "v": 0.05938249297812581,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-44",
+            "u": 0.3154867319762707,
+            "v": 0.6910540654780343,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-45",
+            "u": 0.9388497189879418,
+            "v": 0.9376857293876819,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-46",
+            "u": 0.8128145439159125,
+            "v": 0.5606327857682482,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-47",
+            "u": 0.6868843936771154,
+            "v": 0.9443990840371698,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-48",
+            "u": 0.6884648405984044,
+            "v": 0.06522486608522013,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-49",
+            "u": 0.06044422916695476,
+            "v": 0.06565157624706626,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-50",
+            "u": 0.8100823914036155,
+            "v": 0.3106945430939086,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-51",
+            "u": 0.4350450851004571,
+            "v": 0.9350935486950912,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-52",
+            "u": 0.809706530701369,
+            "v": 0.18064345401711762,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-53",
+            "u": 0.18416325960867108,
+            "v": 0.3068859754800797,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-54",
+            "u": 0.18607643444649874,
+            "v": 0.18778896349109708,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-55",
+            "u": 0.061979168118909,
+            "v": 0.19166514216689393,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-56",
+            "u": 0.06471412531845272,
+            "v": 0.5589063610709273,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-57",
+            "u": 0.5638304791990667,
+            "v": 0.18494991028076038,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-58",
+            "u": 0.6899718424100428,
+            "v": 0.18582718332763762,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-59",
+            "u": 0.1847536661401391,
+            "v": 0.6850332039589994,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-60",
+            "u": 0.9396815716996789,
+            "v": 0.8099359905305319,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-61",
+            "u": 0.0633975763823837,
+            "v": 0.3115916431471705,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-62",
+            "u": 0.68590441448614,
+            "v": 0.6896975260190665,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-63",
+            "u": 0.8141605392042548,
+            "v": 0.44012296011764557,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-64",
+            "u": 0.1858712770510465,
+            "v": 0.5656210872353986,
+            "symbol": "square",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 8480.5,
+      "events": [
+        {
+          "trialId": "target-acquisition-l4-t1",
+          "type": "prepared",
+          "atMs": 420007.6999999881,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l4-t1",
+          "type": "started",
+          "atMs": 427816.90000003576,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 429606.90000003576
+        },
+        {
+          "trialId": "target-acquisition-l4-t1",
+          "type": "activated",
+          "atMs": 429609.60000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 429606.90000003576,
+          "deadlineAtMs": 439609.60000002384
+        },
+        {
+          "trialId": "target-acquisition-l4-t1",
+          "type": "action-registered",
+          "atMs": 438090.10000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1125,
+          "y": 77,
+          "hit": true,
+          "objectIndex": 40,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 7809.200000047684,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 8480.5,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l3-t2",
+      "scenario": {
+        "id": "target-acquisition-l3-t2",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/3/2",
+        "level": 3,
+        "repetition": 2,
+        "initialDelayMs": 2647,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "heart"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.41309446821237605,
+            "v": 0.7472180277700536,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.914718655951942,
+            "v": 0.41285671955176323,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.9188838690544168,
+            "v": 0.07665840121203413,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.5863940611754855,
+            "v": 0.9142765175585325,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.08329026126613219,
+            "v": 0.41848538195403917,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.5851241123167178,
+            "v": 0.4110927020745973,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.7518617474306375,
+            "v": 0.2542557039964013,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.9183546564995,
+            "v": 0.9136892683209541,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.7493502545468509,
+            "v": 0.5863330549256256,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.2528634923361242,
+            "v": 0.74721264573792,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.08670690326703091,
+            "v": 0.9128003946227642,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.24644300449825823,
+            "v": 0.08588822943748285,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.41711562423656384,
+            "v": 0.07858976566310351,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.9136160668122272,
+            "v": 0.2559446112862788,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.9151936319048206,
+            "v": 0.7546949215601199,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.08155577170973022,
+            "v": 0.2433444411251694,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-17",
+            "u": 0.9206458940474938,
+            "v": 0.5849436091564907,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-18",
+            "u": 0.5850287943997731,
+            "v": 0.24908670795802026,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-19",
+            "u": 0.748103111198172,
+            "v": 0.9155163108619551,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-20",
+            "u": 0.4205268511759738,
+            "v": 0.4154666707540552,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-21",
+            "u": 0.4160641093819092,
+            "v": 0.25250838437955825,
+            "symbol": "heart",
+            "matching": true
+          },
+          {
+            "id": "object-22",
+            "u": 0.5872438628928115,
+            "v": 0.08533815991956119,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-23",
+            "u": 0.5869070845519503,
+            "v": 0.7457303042677231,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-24",
+            "u": 0.2519227229245007,
+            "v": 0.5878169481943673,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-25",
+            "u": 0.7500165166929365,
+            "v": 0.08376542181785529,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-26",
+            "u": 0.08128710064043601,
+            "v": 0.07982153175196921,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-27",
+            "u": 0.5828356034525981,
+            "v": 0.5857954941362453,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-28",
+            "u": 0.4150703714961807,
+            "v": 0.920313217119469,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-29",
+            "u": 0.24942098554410042,
+            "v": 0.42364179995764667,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-30",
+            "u": 0.08084320048180718,
+            "v": 0.5856453491405895,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-31",
+            "u": 0.08234497782712182,
+            "v": 0.749845138004981,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-32",
+            "u": 0.24653527782484888,
+            "v": 0.922274321346699,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-33",
+            "u": 0.7476295804828406,
+            "v": 0.41993809087357176,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-34",
+            "u": 0.4144809538262586,
+            "v": 0.5805390033184862,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-35",
+            "u": 0.7493217953126877,
+            "v": 0.7516161189656705,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-36",
+            "u": 0.24764362002909185,
+            "v": 0.25334237960260364,
+            "symbol": "flower",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 4773.699999988079,
+      "events": [
+        {
+          "trialId": "target-acquisition-l3-t2",
+          "type": "prepared",
+          "atMs": 451714.60000002384,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l3-t2",
+          "type": "started",
+          "atMs": 458465,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 461112
+        },
+        {
+          "trialId": "target-acquisition-l3-t2",
+          "type": "activated",
+          "atMs": 461114,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 461112,
+          "deadlineAtMs": 471114
+        },
+        {
+          "trialId": "target-acquisition-l3-t2",
+          "type": "action-registered",
+          "atMs": 465887.6999999881,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 540,
+          "y": 148,
+          "hit": true,
+          "objectIndex": 20,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 6750.399999976158,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 4773.699999988079,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l3-t3",
+      "scenario": {
+        "id": "target-acquisition-l3-t3",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/3/3",
+        "level": 3,
+        "repetition": 3,
+        "initialDelayMs": 1261,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "crescent"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.25149935820885,
+            "v": 0.4137763910397577,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.753654195310548,
+            "v": 0.7529235228225589,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.9154092260176936,
+            "v": 0.08750208845346545,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.5814018378400555,
+            "v": 0.7517100397809409,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.08400362698857983,
+            "v": 0.41270069599772496,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.24859845945052803,
+            "v": 0.25431556639214975,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.07944767414716382,
+            "v": 0.9223044121718654,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.583113509911423,
+            "v": 0.4148111403660538,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.416857986871774,
+            "v": 0.08087572925708567,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.9151850546418379,
+            "v": 0.9168977968321802,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.4174482254056881,
+            "v": 0.9226937021772997,
+            "symbol": "crescent",
+            "matching": true
+          },
+          {
+            "id": "object-12",
+            "u": 0.0827283537959059,
+            "v": 0.24587727333512158,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.9150165783452491,
+            "v": 0.40977057712028425,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.7524873334448785,
+            "v": 0.24586384240863846,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.585981414269035,
+            "v": 0.08893732343086351,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.25199972731433806,
+            "v": 0.5825586754808513,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-17",
+            "u": 0.08520881093790134,
+            "v": 0.08902968097043534,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-18",
+            "u": 0.4166947196430216,
+            "v": 0.42173855237212654,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-19",
+            "u": 0.2475282048266381,
+            "v": 0.754876597207971,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-20",
+            "u": 0.5803503719096382,
+            "v": 0.9114824986133414,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-21",
+            "u": 0.5839171943900486,
+            "v": 0.5847091607310189,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-22",
+            "u": 0.08189832382028302,
+            "v": 0.5871697786243943,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-23",
+            "u": 0.24737804718129336,
+            "v": 0.07793561743277436,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-24",
+            "u": 0.7518767183180899,
+            "v": 0.07786857335067664,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-25",
+            "u": 0.7532679844535888,
+            "v": 0.5814627899870587,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-26",
+            "u": 0.2520884767994285,
+            "v": 0.9148428142202707,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-27",
+            "u": 0.9138000677476327,
+            "v": 0.5885653043480901,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-28",
+            "u": 0.08611482215424378,
+            "v": 0.7530512030646205,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-29",
+            "u": 0.9150096516186992,
+            "v": 0.24923655198235065,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-30",
+            "u": 0.42011010643529395,
+            "v": 0.25263677883893254,
+            "symbol": "square",
+            "matching": false
+          },
+          {
+            "id": "object-31",
+            "u": 0.419736337379242,
+            "v": 0.5896604831934286,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-32",
+            "u": 0.750837266664952,
+            "v": 0.41654346460072944,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-33",
+            "u": 0.7465300079919398,
+            "v": 0.9217577636150333,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-34",
+            "u": 0.9128291422581921,
+            "v": 0.7499593283473514,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-35",
+            "u": 0.41352773283111555,
+            "v": 0.7546245128889568,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-36",
+            "u": 0.5855326432803025,
+            "v": 0.2439983961735852,
+            "symbol": "square",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 8702.199999988079,
+      "events": [
+        {
+          "trialId": "target-acquisition-l3-t3",
+          "type": "prepared",
+          "atMs": 484448.1999999881,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l3-t3",
+          "type": "started",
+          "atMs": 493750.90000003576,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 495011.90000003576
+        },
+        {
+          "trialId": "target-acquisition-l3-t3",
+          "type": "activated",
+          "atMs": 495020,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 495011.90000003576,
+          "deadlineAtMs": 505020
+        },
+        {
+          "trialId": "target-acquisition-l3-t3",
+          "type": "action-registered",
+          "atMs": 503722.1999999881,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 540,
+          "y": 402,
+          "hit": true,
+          "objectIndex": 10,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 9302.700000047684,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 8702.199999988079,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l1-t2",
+      "scenario": {
+        "id": "target-acquisition-l1-t2",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/1/2",
+        "level": 1,
+        "repetition": 2,
+        "initialDelayMs": 1384,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "triangle"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.16369847576754787,
+            "v": 0.24667391211120412,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.16842291421132782,
+            "v": 0.7517028793864884,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.4976571211572737,
+            "v": 0.24359332489594818,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.8297567657337834,
+            "v": 0.7478554531289264,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.8335053547987094,
+            "v": 0.25070541322417556,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.5028917929381133,
+            "v": 0.7431362178688868,
+            "symbol": "triangle",
+            "matching": true
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 6242.300000011921,
+      "events": [
+        {
+          "trialId": "target-acquisition-l1-t2",
+          "type": "prepared",
+          "atMs": 519755.5,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l1-t2",
+          "type": "started",
+          "atMs": 526471.5,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 527855.5
+        },
+        {
+          "trialId": "target-acquisition-l1-t2",
+          "type": "activated",
+          "atMs": 527858.6000000238,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 527855.5,
+          "deadlineAtMs": 537858.6000000238
+        },
+        {
+          "trialId": "target-acquisition-l1-t2",
+          "type": "action-registered",
+          "atMs": 534100.9000000358,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 636,
+          "y": 335,
+          "hit": true,
+          "objectIndex": 5,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 6716,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 6242.300000011921,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "target-acquisition-l5-t1",
+      "scenario": {
+        "id": "target-acquisition-l5-t1",
+        "category": "target-acquisition",
+        "seed": "reactbench-v1/target-acquisition/5/1",
+        "level": 5,
+        "repetition": 1,
+        "initialDelayMs": 2729,
+        "responseWindowMs": 10000,
+        "objectSizePx": 26,
+        "reference": {
+          "symbol": "square"
+        },
+        "objects": [
+          {
+            "id": "object-1",
+            "u": 0.3532705278303474,
+            "v": 0.7566089809276163,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-2",
+            "u": 0.4507021615300328,
+            "v": 0.9511849632207304,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-3",
+            "u": 0.4505081663131714,
+            "v": 0.4560374597455375,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-4",
+            "u": 0.14727497628703712,
+            "v": 0.9502380513846874,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-5",
+            "u": 0.44683137934841216,
+            "v": 0.3443817925513722,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-6",
+            "u": 0.8490219805464149,
+            "v": 0.2481096457107924,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-7",
+            "u": 0.3460873410459608,
+            "v": 0.35543975459272037,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-8",
+            "u": 0.24716278771683572,
+            "v": 0.4554794545825571,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-9",
+            "u": 0.14619178434833885,
+            "v": 0.24925874165585266,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-10",
+            "u": 0.5494216004945338,
+            "v": 0.8442284089415334,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-11",
+            "u": 0.15295300194621086,
+            "v": 0.6522927927644924,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-12",
+            "u": 0.2529378276914358,
+            "v": 0.2531303644753061,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-13",
+            "u": 0.15035185061767697,
+            "v": 0.05435565514490009,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-14",
+            "u": 0.2529007712099701,
+            "v": 0.6537580955084413,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-15",
+            "u": 0.2516736033502966,
+            "v": 0.5563650807449595,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-16",
+            "u": 0.051184078056365254,
+            "v": 0.849152331660036,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-17",
+            "u": 0.1467977026514709,
+            "v": 0.4549624772029929,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-18",
+            "u": 0.4494364377707243,
+            "v": 0.7509958227192983,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-19",
+            "u": 0.35150952157378196,
+            "v": 0.9485657872552983,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-20",
+            "u": 0.9508768283333628,
+            "v": 0.6483628109130077,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-21",
+            "u": 0.8465515380930155,
+            "v": 0.6501680591702461,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-22",
+            "u": 0.7496392562855035,
+            "v": 0.34332225398765875,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-23",
+            "u": 0.6471602394524962,
+            "v": 0.4488412838662043,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-24",
+            "u": 0.953798728769645,
+            "v": 0.5480770597374067,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-25",
+            "u": 0.5538100265730173,
+            "v": 0.04711895505897701,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-26",
+            "u": 0.05306895532645285,
+            "v": 0.2444564312235452,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-27",
+            "u": 0.34967714995890853,
+            "v": 0.6566082624369302,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-28",
+            "u": 0.9522228880412876,
+            "v": 0.14435501806950196,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-29",
+            "u": 0.35091570476628836,
+            "v": 0.1457393891797401,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-30",
+            "u": 0.6470597467552871,
+            "v": 0.5435210978831165,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-31",
+            "u": 0.051263158692047006,
+            "v": 0.6547043133727275,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-32",
+            "u": 0.7489128188602626,
+            "v": 0.1481304228468798,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-33",
+            "u": 0.8499235427808016,
+            "v": 0.350866216388531,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-34",
+            "u": 0.15060562304407357,
+            "v": 0.7457771013011224,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-35",
+            "u": 0.1481719893235713,
+            "v": 0.14301659724861382,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-36",
+            "u": 0.3495755357071757,
+            "v": 0.44589809198910374,
+            "symbol": "square",
+            "matching": true
+          },
+          {
+            "id": "object-37",
+            "u": 0.647050384843722,
+            "v": 0.8492160833114758,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-38",
+            "u": 0.9529760327953845,
+            "v": 0.853749997136183,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-39",
+            "u": 0.6494884547069669,
+            "v": 0.25268058469006793,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-40",
+            "u": 0.9474697810821234,
+            "v": 0.45044232488330455,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-41",
+            "u": 0.15306527033820747,
+            "v": 0.8435901939701289,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-42",
+            "u": 0.9536966886632144,
+            "v": 0.9513255201415158,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-43",
+            "u": 0.5527474402002991,
+            "v": 0.5488319843760692,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-44",
+            "u": 0.8489682707600296,
+            "v": 0.4516895572762005,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-45",
+            "u": 0.8538816428743302,
+            "v": 0.046834952566772704,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-46",
+            "u": 0.6533378925472498,
+            "v": 0.3493824690207839,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-47",
+            "u": 0.7491891969684511,
+            "v": 0.45410763662308457,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-48",
+            "u": 0.8485878451149911,
+            "v": 0.8459553578589112,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-49",
+            "u": 0.4487258291356266,
+            "v": 0.5555326926591807,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-50",
+            "u": 0.05169554274901748,
+            "v": 0.14525975340604783,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-51",
+            "u": 0.35065135582908985,
+            "v": 0.05177852996811271,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-52",
+            "u": 0.747083329282701,
+            "v": 0.8430225067930296,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-53",
+            "u": 0.4480694242864847,
+            "v": 0.8567609166102483,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-54",
+            "u": 0.052124612784013154,
+            "v": 0.048015229738317435,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-55",
+            "u": 0.5476885958518833,
+            "v": 0.4530745541830547,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-56",
+            "u": 0.5502980950642378,
+            "v": 0.9454800065057352,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-57",
+            "u": 0.5496584912408143,
+            "v": 0.6530768892867491,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-58",
+            "u": 0.25052682522684333,
+            "v": 0.047775856290478265,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-59",
+            "u": 0.8480365782845765,
+            "v": 0.5513104542829097,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-60",
+            "u": 0.5537992485314608,
+            "v": 0.14761971185635775,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-61",
+            "u": 0.6538770115487278,
+            "v": 0.7560508841886185,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-62",
+            "u": 0.6531409984324128,
+            "v": 0.9549794205231592,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-63",
+            "u": 0.4535231126025319,
+            "v": 0.0553064304497093,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-64",
+            "u": 0.45100970825366676,
+            "v": 0.24423066685395314,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-65",
+            "u": 0.052420386351645,
+            "v": 0.3528594743981957,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-66",
+            "u": 0.6460663414560258,
+            "v": 0.15633492074394598,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-67",
+            "u": 0.7529149913322181,
+            "v": 0.744696990609169,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-68",
+            "u": 0.15230501220561563,
+            "v": 0.3468937842026353,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-69",
+            "u": 0.55173431654647,
+            "v": 0.34882509730476885,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-70",
+            "u": 0.05303685685992241,
+            "v": 0.7471869606077671,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-71",
+            "u": 0.7532799906618893,
+            "v": 0.9529612632538191,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-72",
+            "u": 0.053320398278534416,
+            "v": 0.4527849065642804,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-73",
+            "u": 0.14855732897296547,
+            "v": 0.5534380667391233,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-74",
+            "u": 0.4483643627073616,
+            "v": 0.6491992421969771,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-75",
+            "u": 0.7493244708720594,
+            "v": 0.05188261998165399,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-76",
+            "u": 0.6527146644555033,
+            "v": 0.6438657563570888,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-77",
+            "u": 0.45320284317992626,
+            "v": 0.15007465231698006,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-78",
+            "u": 0.7497440373469144,
+            "v": 0.6500339697250165,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-79",
+            "u": 0.24853584149107338,
+            "v": 0.8464888700977898,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-80",
+            "u": 0.9516189676318317,
+            "v": 0.35533108713431283,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-81",
+            "u": 0.851641369504854,
+            "v": 0.7543412454593926,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-82",
+            "u": 0.7525692666899413,
+            "v": 0.24910694863088428,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-83",
+            "u": 0.9472867426443845,
+            "v": 0.7432498226677999,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-84",
+            "u": 0.049790150994434956,
+            "v": 0.9500928326305002,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-85",
+            "u": 0.2527143308222294,
+            "v": 0.1566288430239074,
+            "symbol": "crescent",
+            "matching": false
+          },
+          {
+            "id": "object-86",
+            "u": 0.9512829091344028,
+            "v": 0.2562045319653116,
+            "symbol": "hexagon",
+            "matching": false
+          },
+          {
+            "id": "object-87",
+            "u": 0.6513021186590195,
+            "v": 0.05374420696264133,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-88",
+            "u": 0.25397539625316856,
+            "v": 0.9505863887835293,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-89",
+            "u": 0.8537757915891707,
+            "v": 0.9524734857548027,
+            "symbol": "circle",
+            "matching": false
+          },
+          {
+            "id": "object-90",
+            "u": 0.3501435065977275,
+            "v": 0.8526295446888543,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-91",
+            "u": 0.3466831122785806,
+            "v": 0.5472361610080116,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-92",
+            "u": 0.8522056136354804,
+            "v": 0.14690601885179058,
+            "symbol": "triangle",
+            "matching": false
+          },
+          {
+            "id": "object-93",
+            "u": 0.5461139314156026,
+            "v": 0.7558970637656748,
+            "symbol": "cross",
+            "matching": false
+          },
+          {
+            "id": "object-94",
+            "u": 0.7523085272870957,
+            "v": 0.5516385744195432,
+            "symbol": "diamond",
+            "matching": false
+          },
+          {
+            "id": "object-95",
+            "u": 0.3487614780832082,
+            "v": 0.2449083246565424,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-96",
+            "u": 0.2510478776805103,
+            "v": 0.7444062557118013,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-97",
+            "u": 0.5486611503697932,
+            "v": 0.24714734236290678,
+            "symbol": "flower",
+            "matching": false
+          },
+          {
+            "id": "object-98",
+            "u": 0.9521466277260333,
+            "v": 0.0484451697524637,
+            "symbol": "heart",
+            "matching": false
+          },
+          {
+            "id": "object-99",
+            "u": 0.24982845588214694,
+            "v": 0.3550290914704092,
+            "symbol": "star",
+            "matching": false
+          },
+          {
+            "id": "object-100",
+            "u": 0.05180350023135543,
+            "v": 0.5538787345900201,
+            "symbol": "hexagon",
+            "matching": false
+          }
+        ]
+      },
+      "outcome": "success",
+      "reactionLatencyMs": 6395.399999976158,
+      "events": [
+        {
+          "trialId": "target-acquisition-l5-t1",
+          "type": "prepared",
+          "atMs": 550512.6000000238,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "target-acquisition-l5-t1",
+          "type": "started",
+          "atMs": 557333.6000000238,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 560062.6000000238
+        },
+        {
+          "trialId": "target-acquisition-l5-t1",
+          "type": "activated",
+          "atMs": 560071.6000000238,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 560062.6000000238,
+          "deadlineAtMs": 570071.6000000238
+        },
+        {
+          "trialId": "target-acquisition-l5-t1",
+          "type": "action-registered",
+          "atMs": 566467,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 465,
+          "y": 225,
+          "hit": true,
+          "objectIndex": 35,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 6821,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": 6395.399999976158,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796055171464.3,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    }
+  ],
+  "summary": {
+    "category": "target-acquisition",
+    "total": 15,
+    "correct": 12,
+    "completionRate": 0.8,
+    "medianReactionLatencyMs": 6318.8499999940395,
+    "p95": {
+      "value": null,
+      "status": "insufficient-samples"
+    },
+    "failures": {
+      "premature": 0,
+      "wrong": 1,
+      "expired": 2
+    },
+    "byLevel": [
+      {
+        "level": 1,
+        "total": 3,
+        "correct": 2,
+        "medianReactionLatencyMs": 5692.5,
+        "objectsPerTrial": 6
+      },
+      {
+        "level": 2,
+        "total": 3,
+        "correct": 2,
+        "medianReactionLatencyMs": 7400,
+        "objectsPerTrial": 16
+      },
+      {
+        "level": 3,
+        "total": 3,
+        "correct": 3,
+        "medianReactionLatencyMs": 4773.699999988079,
+        "objectsPerTrial": 36
+      },
+      {
+        "level": 4,
+        "total": 3,
+        "correct": 2,
+        "medianReactionLatencyMs": 8448.5,
+        "objectsPerTrial": 64
+      },
+      {
+        "level": 5,
+        "total": 3,
+        "correct": 3,
+        "medianReactionLatencyMs": 6395.399999976158,
+        "objectsPerTrial": 100
+      }
+    ]
+  }
+}

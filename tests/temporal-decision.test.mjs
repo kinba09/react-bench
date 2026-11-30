@@ -29,13 +29,13 @@ function activation(scenario, atMs = 1010) {
     clock: 'browser-performance', phase: 'active' };
 }
 
-test('uses the required widths for three seeded trials at each level', () => {
+test('uses the required widths for one seeded trial at each level', () => {
   const config = validateConfig(defaultTemporalDecisionMakingConfig);
   const plan = createPlan(config);
-  assert.equal(plan.length, 15);
+  assert.equal(plan.length, 5);
   for (const level of config.levels) {
     const atLevel = plan.filter(scenario => scenario.level === level);
-    assert.equal(atLevel.length, 3);
+    assert.equal(atLevel.length, 1);
     assert.ok(atLevel.every(scenario => scenario.activationWindowMs === temporalDecisionWindowWidthsMs[level]));
   }
   assert.deepEqual(plan, createPlan(config));

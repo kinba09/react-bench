@@ -77,15 +77,15 @@ test('replays a seeded trajectory through real Chromium at matched elapsed motio
   assert.ok(Math.abs(normalized[0].y - normalized[1].y) < 1e-6);
 });
 
-test('plans three seeded trials at every Dynamic Tracking level with constant motion settings', async () => {
+test('plans one seeded trial at every Dynamic Tracking level with constant motion settings', async () => {
   const config = JSON.parse(await readFile(new URL('../configs/dynamic-tracking.json', import.meta.url), 'utf8'));
   const first = createPlan(config);
   const replay = createPlan(config);
-  assert.equal(first.length, 15);
+  assert.equal(first.length, 5);
   assert.deepEqual(first, replay);
   for (const level of [1, 2, 3, 4, 5]) {
     const trials = first.filter(trial => trial.level === level);
-    assert.equal(trials.length, 3);
+    assert.equal(trials.length, 1);
     for (const trial of trials) {
       assert.equal(trial.category, 'dynamic-tracking');
       assert.equal(trial.clickWindowMs, 10_000);

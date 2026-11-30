@@ -2,6 +2,23 @@
 
 ReactBench is a local benchmark for computer-use agents. It runs timed games in Chromium and records what happened. Agents use their own browser or computer tools to observe the page and act; ReactBench does not provide screenshots or a custom input bridge.
 
+## Results and leaderboard
+
+The first published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.158.0, and Playwright MCP 0.0.86**. It recorded all 90 trials in the original profile on 2026-11-30:
+
+| Game | Correct / total |
+| --- | ---: |
+| Visual Reaction | 2 / 15 |
+| Target Acquisition | 12 / 15 |
+| Dynamic Tracking | 0 / 15 |
+| Inhibitory Control | 10 / 15 |
+| Multi-Step Reaction | 4 / 15 |
+| Temporal Decision-Making | 0 / 15 |
+
+Read the [category leaderboard](docs/leaderboard/leaderboard.md), [downloadable scored results](docs/leaderboard/README.md), and [evaluation notes](docs/evaluations/codex-cli-2026-11-30.md). For the visual leaderboard, open `docs/leaderboard/leaderboard.html` from your checkout in a browser; it works offline.
+
+There is one evaluated setup so far. Each category has its own table, with the full setup and timing sample counts. Inhibitory Control's ten successes were withholding trials; all five go trials were missed. These initial samples do not establish a competitive model ranking or an overall agent score.
+
 ## Get started
 
 You need Node.js 20.11 or newer. From the repository folder, install the dependencies and Chromium:
@@ -17,7 +34,9 @@ Then run the full offline control:
 npm run benchmark -- --seed study-a --output results/study-a
 ```
 
-Without `--config`, this runs the complete **90-trial profile**: six games, five levels per game, and three trials per level. Inhibitory Control has one go, one no-go, and one delayed-stop trial at each level. Multi-Step Reaction counts a whole cue sequence as one trial.
+Without `--config`, this runs the **30-trial profile**: six games × five levels × one trial per level. Inhibitory Control selects one condition per level, with go, no-go, and delayed-stop balanced across its five trials (2, 2, and 1, assigned by the seed). Multi-Step Reaction counts a whole cue sequence as one trial.
+
+The old 90-trial results remain available above. To reproduce that longer control profile, add `--profile legacy-90`. The 30- and 90-trial profiles are kept separate in comparisons and leaderboards.
 
 When it finishes, open `results/study-a/report.html`. That page links to a report for each game. The reports come from a privileged Playwright oracle that reads hidden scenario state. They are control data, not visual-agent performance.
 
@@ -49,6 +68,8 @@ Give the printed session URL to the agent. It reads the visible instructions and
 
 Use a URL printed by the command. Opening `web/index.html` directly does not start a scored session.
 
+For Codex CLI, the [standalone browser guide](docs/codex-cli-browser.md) includes an opt-in launcher with a pinned Playwright MCP tool. A [genuine 90-trial evaluation](docs/evaluations/codex-cli-2026-11-30.md) completed with that setup; its task outcomes and timing limits are recorded separately from the oracle.
+
 ### Compare exported runs
 
 ```sh
@@ -56,6 +77,14 @@ npm run compare -- results/run-a results/run-b --output results/comparison-a-b
 ```
 
 The offline report separates runs with different seeds, configurations, display settings, data origins, or schemas. Tool and context settings stay visible beside each run. See the [comparison guide](docs/run-comparison.md).
+
+To build a leaderboard from one or more complete genuine-agent exports:
+
+```sh
+npm run leaderboard -- results/run-a results/run-b --output results/leaderboard-a-b
+```
+
+Open the new folder's `leaderboard.html`. The command checks saved plans, event grades, and summaries, includes the scored exports and individual reports, and separates incompatible profiles. See the [leaderboard guide](docs/leaderboard.md) for eligibility and ranking rules.
 
 ## The six games
 
@@ -99,7 +128,7 @@ npm run typecheck
 npm test
 ```
 
-The test suite uses Chromium and scripted fixtures. It does not require a commercial model account. The full-profile test runs all 90 trials through the real runner.
+The test suite uses Chromium and scripted fixtures. It does not require a commercial model account. The full-profile test runs the new 30 trials through the real runner. Other tests deliberately wait for real browser deadlines, omissions, withholding, and multi-step sequences, so a complete suite takes several minutes. Use `npm run test:profiles` for quick count/plan/archive checks, or run the relevant test file while editing. The old 90-trial archive is checked by replaying saved plans and grades, without running 90 new browser trials.
 
 For contribution steps, see [CONTRIBUTING.md](CONTRIBUTING.md). Other guides cover [Codex CLI](docs/codex-cli-smoke.md), [Claude Code](docs/claude-code-validation.md), [timing validation](docs/timing-validation.md), and [benchmark design](docs/design.md).
 

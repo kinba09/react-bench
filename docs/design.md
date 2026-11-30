@@ -4,7 +4,7 @@ Updated decision: ReactBench runs the benchmark in a browser; agents operate it 
 
 ## Agreed scope
 
-- Six categories, five levels each, and three trials per category per level: 90 trials per agent setup in the full initial profile.
+- Six categories, five levels each, and one trial per category per level: 30 trials per agent setup by default. The original 90-trial profile and its recorded results remain available separately.
 - Local browser games continue advancing while an agent observes, reasons, and acts.
 - ReactBench presents instructions, controls trial lifecycle, records game events and input registration, grades deterministically, and exports results.
 - Agents own browser/computer observation and input. ReactBench does not capture continuously, supply screenshots, or prescribe screenshot cadence for evaluated sessions.
@@ -52,7 +52,7 @@ Dynamic Tracking is graded as a correct or incorrect hit, with no pointer-to-cen
 
 Go/no-go and delayed-stop variants are reported separately. A delayed-stop trial shows the same initial green cue as a go trial, then switches to a red stop cue. Delayed-stop succeeds when the response window ends without a registered click. A click before or after the observed stop cue immediately fails the trial. If a click ends the trial before the stop cue was shown, the trace retains its planned timing and the report leaves observed timing unavailable.
 
-The three initial trials at each level consist of one go, one no-go, and one delayed-stop trial. This composition is included within the 90-trial run, not added on top of it.
+The default profile selects one condition per level, balancing all three conditions across five trials (2, 2, and 1 according to a seeded order). The legacy 90-trial profile retains one go, one no-go, and one delayed-stop at every level.
 
 ### Temporal Decision-Making
 
@@ -74,7 +74,7 @@ Measure reaction latency from task-defined stimulus activation to browser input-
 
 Agent-tool logs may supply additional observation/dispatch timings, but they are optional evidence. Missing screenshot timestamps, decision completion, internal model timing, or hardware details remain unavailable. Never derive cross-clock intervals without validated synchronization or claim exact physical display timing.
 
-Report correct/total counts, failure reasons, valid-response medians with sample counts, and individual evidence. Keep categories separate, produce no composite score, and mark P95 insufficient samples for the three-trial profile.
+Report correct/total counts, failure reasons, valid-response medians with sample counts, and individual evidence. Keep categories separate, produce no composite score, and mark P95 insufficient samples for these small profiles.
 
 ## Browser evaluation protocol
 
@@ -98,7 +98,7 @@ Use each client's supported local authentication. Client/model access and tool a
 
 Visual Reaction, Target Acquisition, and all five Dynamic Tracking levels are implemented; PR #19 completed occlusion. Inhibitory Control includes go, no-go, and delayed-stop. Multi-Step Reaction's five levels and per-step timing are implemented in the current #8 PR across practice, the privileged offline runner, scored browser sessions, and reports. Temporal Decision-Making remains planned.
 
-Scored sessions run at `npm run session`, defaulting to three seeded level-1 Visual Reaction trials. The Target Acquisition and Dynamic Tracking configs each run all five levels with three trials per level. Inhibitory Control defaults to one go, one no-go, and one delayed-stop trial per level. The page connects to a loopback session controller, claims the session on Start, and submits browser event traces for deterministic server grading. Explicit preparation and Start separate trials. Cancellation exports finished trials as an incomplete run, and lost completion responses can be retried without rescoring. The session remains available for report downloads. See the [browser session guide](browser-sessions.md) for operating instructions and the #11 review checklist.
+Scored sessions run at `npm run session`, defaulting to three seeded level-1 Visual Reaction trials. The Target Acquisition and Dynamic Tracking configs each run all five levels with one trial per level. Inhibitory Control defaults to one seeded condition per level with balanced coverage across the five trials. The page connects to a loopback session controller, claims the session on Start, and submits browser event traces for deterministic server grading. Explicit preparation and Start separate trials. Cancellation exports finished trials as an incomplete run, and lost completion responses can be retried without rescoring. The session remains available for report downloads. See the [browser session guide](browser-sessions.md) for operating instructions and the #11 review checklist.
 
 The sampler and screenshot-rate configuration have been removed from session and offline oracle execution. Schema 2 uses browser-clock preparation for sessions and records actual per-trial display settings. External dispatch and model timing remain unavailable. Scoring assumes trusted local browser traces. Issues #10 and #11 are closed. Native slow-participant, pending-input, clock, and display-profile validation for #10 is documented in the [timing guide](timing-validation.md). Multi-Step Reaction (#8) is implemented in PR #26, and Temporal Decision-Making (#9) is implemented in PR #25. Active-trial reload recovery and genuine client validation remain follow-up work.
 

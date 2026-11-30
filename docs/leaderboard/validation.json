@@ -1,0 +1,231 @@
+{
+  "verifiedAt": "2026-11-30T16:51:49.468Z",
+  "status": "passed",
+  "recordedTrials": 90,
+  "checks": [
+    "All six category exports complete with 15 trials each",
+    "All scenarios match the standard seeded plans",
+    "Every saved trace re-grades to its recorded outcome and category evidence",
+    "All reports declare genuine gpt-6-luna external-agent data and 1280x720 scale 1",
+    "All six CLI processes exited normally",
+    "No tool or shell violations recorded"
+  ],
+  "categories": [
+    {
+      "category": "visual-reaction",
+      "total": 15,
+      "correct": 2,
+      "failures": {
+        "premature": 0,
+        "wrong": 0,
+        "expired": 13
+      },
+      "medianReactionLatencyMs": 4532.700000017881
+    },
+    {
+      "category": "target-acquisition",
+      "total": 15,
+      "correct": 12,
+      "failures": {
+        "premature": 0,
+        "wrong": 1,
+        "expired": 2
+      },
+      "medianReactionLatencyMs": 6318.8499999940395
+    },
+    {
+      "category": "dynamic-tracking",
+      "total": 15,
+      "correct": 0,
+      "failures": {
+        "premature": 0,
+        "wrong": 15,
+        "expired": 0
+      },
+      "medianReactionLatencyMs": null
+    },
+    {
+      "category": "inhibitory-control",
+      "total": 15,
+      "correct": 10,
+      "failures": {
+        "premature": 0,
+        "wrong": 0,
+        "expired": 5
+      },
+      "medianReactionLatencyMs": null,
+      "inhibitoryControl": {
+        "byCondition": [
+          {
+            "condition": "go",
+            "total": 5,
+            "correct": 0,
+            "medianReactionLatencyMs": null
+          },
+          {
+            "condition": "no-go",
+            "total": 5,
+            "correct": 5,
+            "medianReactionLatencyMs": null
+          },
+          {
+            "condition": "delayed-stop",
+            "total": 5,
+            "correct": 5,
+            "medianReactionLatencyMs": null
+          }
+        ],
+        "byLevel": [
+          {
+            "level": 1,
+            "byCondition": [
+              {
+                "condition": "go",
+                "total": 1,
+                "correct": 0,
+                "medianReactionLatencyMs": null
+              },
+              {
+                "condition": "no-go",
+                "total": 1,
+                "correct": 1,
+                "medianReactionLatencyMs": null
+              },
+              {
+                "condition": "delayed-stop",
+                "total": 1,
+                "correct": 1,
+                "medianReactionLatencyMs": null
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "byCondition": [
+              {
+                "condition": "go",
+                "total": 1,
+                "correct": 0,
+                "medianReactionLatencyMs": null
+              },
+              {
+                "condition": "no-go",
+                "total": 1,
+                "correct": 1,
+                "medianReactionLatencyMs": null
+              },
+              {
+                "condition": "delayed-stop",
+                "total": 1,
+                "correct": 1,
+                "medianReactionLatencyMs": null
+              }
+            ]
+          },
+          {
+            "level": 3,
+            "byCondition": [
+              {
+                "condition": "go",
+                "total": 1,
+                "correct": 0,
+                "medianReactionLatencyMs": null
+              },
+              {
+                "condition": "no-go",
+                "total": 1,
+                "correct": 1,
+                "medianReactionLatencyMs": null
+              },
+              {
+                "condition": "delayed-stop",
+                "total": 1,
+                "correct": 1,
+                "medianReactionLatencyMs": null
+              }
+            ]
+          },
+          {
+            "level": 4,
+            "byCondition": [
+              {
+                "condition": "go",
+                "total": 1,
+                "correct": 0,
+                "medianReactionLatencyMs": null
+              },
+              {
+                "condition": "no-go",
+                "total": 1,
+                "correct": 1,
+                "medianReactionLatencyMs": null
+              },
+              {
+                "condition": "delayed-stop",
+                "total": 1,
+                "correct": 1,
+                "medianReactionLatencyMs": null
+              }
+            ]
+          },
+          {
+            "level": 5,
+            "byCondition": [
+              {
+                "condition": "go",
+                "total": 1,
+                "correct": 0,
+                "medianReactionLatencyMs": null
+              },
+              {
+                "condition": "no-go",
+                "total": 1,
+                "correct": 1,
+                "medianReactionLatencyMs": null
+              },
+              {
+                "condition": "delayed-stop",
+                "total": 1,
+                "correct": 1,
+                "medianReactionLatencyMs": null
+              }
+            ]
+          }
+        ],
+        "outcomes": {
+          "go-response": 0,
+          "go-omission": 5,
+          "go-wrong-click": 0,
+          "go-premature-click": 0,
+          "forbidden-click": 0,
+          "withheld": 5,
+          "pre-stop-click": 0,
+          "post-stop-click": 0,
+          "stop-withheld": 5
+        }
+      }
+    },
+    {
+      "category": "multi-step-reaction",
+      "total": 15,
+      "correct": 4,
+      "failures": {
+        "premature": 0,
+        "wrong": 0,
+        "expired": 11
+      },
+      "medianReactionLatencyMs": 3435.2999999523163
+    },
+    {
+      "category": "temporal-decision-making",
+      "total": 15,
+      "correct": 0,
+      "failures": {
+        "premature": 0,
+        "wrong": 3,
+        "expired": 12
+      },
+      "medianReactionLatencyMs": null
+    }
+  ]
+}

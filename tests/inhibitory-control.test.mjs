@@ -10,7 +10,7 @@ import { createPlan, defaultInhibitoryControlConfig, validateConfig } from '../d
 import { runBenchmark } from '../dist/runner.js';
 
 test('samples reproducible stop delays within 20% of the nominal delay at each level', () => {
-  const config = { ...defaultInhibitoryControlConfig, trialsPerLevel: 32 };
+  const config = { ...defaultInhibitoryControlConfig, conditionSampling: 'all', trialsPerLevel: 32 };
   const plan = createPlan(config);
   assert.deepEqual(createPlan(config), plan);
   for (const level of config.levels) {
@@ -62,7 +62,7 @@ test('records pre-stop and post-stop failures and withholding through Chromium i
       await context.input.click(state.target.x, state.target.y);
     }
   }
-  const config = { ...defaultInhibitoryControlConfig, seed: 'model-stop-outcomes', levels: [4],
+  const config = { ...defaultInhibitoryControlConfig, conditionSampling: 'all', seed: 'model-stop-outcomes', levels: [4],
     conditions: ['delayed-stop'], trialsPerLevel: 3, initialDelayMs: [100, 100], responseWindowsMs: [300, 400, 600, 1000, 1000] };
   const modes = new Map(createPlan(config).map(trial =>
     [trial.id, ['pre-stop-click', 'post-stop-click', 'stop-withheld'][trial.repetition - 1]]));

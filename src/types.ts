@@ -32,6 +32,7 @@ export interface DynamicTrackingConfig extends SharedConfig {
 export interface InhibitoryControlConfig extends SharedConfig {
   category: 'inhibitory-control';
   conditions?: InhibitoryControlCondition[];
+  conditionSampling?: 'all' | 'balanced';
   initialDelayMs: [number, number];
   responseWindowsMs: [number, number, number, number, number];
 }

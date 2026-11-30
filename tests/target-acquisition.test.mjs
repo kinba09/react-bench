@@ -46,11 +46,11 @@ test('runs Target Acquisition through Chromium and exports crowding and successf
     const report = await runBenchmark({ config: targetAcquisitionConfig, outputDir: output });
     assert.equal(report.category, 'target-acquisition');
     assert.equal(report.config.category, 'target-acquisition');
-    assert.equal(report.trials.length, 15);
+    assert.equal(report.trials.length, 5);
     assert.deepEqual(report.summary.byLevel.map(x => [x.level, x.total, x.objectsPerTrial]), [
-      [1, 3, 6], [2, 3, 16], [3, 3, 36], [4, 3, 64], [5, 3, 100],
+      [1, 1, 6], [2, 1, 16], [3, 1, 36], [4, 1, 64], [5, 1, 100],
     ]);
-    assert.equal(report.summary.correct, 15);
+    assert.equal(report.summary.correct, 5);
     assert.equal(report.comparisonClass, 'control-only');
     assert.equal(report.environment.acquisitionObjectSizePx, 26);
     assert.equal(report.environment.targetRadiusPx, 13);
@@ -140,13 +140,13 @@ test('an unclicked Target Acquisition board expires at its ten-second deadline',
   assert.equal(report.summary.failures.expired, 1);
 });
 
-test('the default Target Acquisition plan contains three trials at every agreed crowding level', () => {
+test('the default Target Acquisition plan contains one trial at every agreed crowding level', () => {
   const plan = createPlan(targetAcquisitionConfig);
-  assert.equal(targetAcquisitionConfig.trialsPerLevel, 3);
-  assert.equal(plan.length, 15);
+  assert.equal(targetAcquisitionConfig.trialsPerLevel, 1);
+  assert.equal(plan.length, 5);
   for (const level of [1, 2, 3, 4, 5]) {
     const trials = plan.filter(scenario => scenario.level === level);
-    assert.equal(trials.length, 3);
+    assert.equal(trials.length, 1);
     assert.ok(trials.every(scenario => scenario.objects.length === [6, 16, 36, 64, 100][level - 1]));
   }
 });

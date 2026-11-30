@@ -20,18 +20,21 @@ Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control, Multi
 - Schema 2 removes required screenshots/capture cadence. Actual per-trial display settings are exported; native-tool dispatch/model timing is not invented.
 - Credential-free Chromium tests cover native-input success/failures, readiness/isolation, participant ownership, cancellation, export retry, and the oracle with capture disabled. Native timing tests add slow observations, late decisions, in-flight mouse calls, stale moving-target clicks, pending input after cancellation, and two viewport/scale profiles.
 
+The default full profile now has 30 trials: six games × five levels × one trial. Inhibitory Control samples one balanced condition per level. The original 90-trial data and explicit `legacy-90` replay remain available; different profiles stay separate in comparisons.
+
 ## Next priorities
 
-1. **Validate Codex CLI — [#12](https://github.com/kinba09/react-bench/issues/12).** The Claude Code local browser route, prerequisites, repeat procedure, and credential-free lifecycle fixture are documented in [the Claude Code validation guide](claude-code-validation.md). A live authenticated Claude Code run remains unverified because this workspace has no Claude Code installation or local login. Do not claim live support from the fixture.
+1. **Validate a genuine Claude Code run — [#13](https://github.com/kinba09/react-bench/issues/13).** The local browser route, prerequisites, repeat procedure, and credential-free lifecycle fixture are documented in [the Claude Code validation guide](claude-code-validation.md). A live authenticated run remains unverified because this workspace has no Claude Code installation or local login. Do not claim live support from the fixture.
 
-   A fresh local Codex CLI attempt on 2026-11-29 authenticated but its configured `cua_repl` browser call failed with `native pipe closed before response` before Start. See [the recorded evidence and repeat procedure](codex-cli-smoke.md).
+   Codex CLI completed a genuine smoke check and all 90 standard trials on 2026-11-30 through standalone Playwright MCP. The [repeat procedure](codex-cli-browser.md) and [evaluation record](evaluations/codex-cli-2026-11-30.md) identify the exact model, tool, context, outcomes, and timing limits. The separate desktop browser bridge remains unvalidated from CLI.
+
 ## Parallel work and dependencies
 
 Agree on the session/trial lifecycle and event/result schema before concurrent implementations. Share session/trial IDs, readiness/start/complete/cancel states, browser event clocks, export shape, and metadata for the external tool setup. No observation buffer or screenshot rate belongs in the required session contract.
 
 - **Native timing validation (#10)** builds on the merged session contract in #11. Its acceptance evidence is in [the timing guide](timing-validation.md).
 - **Game coverage (#8/#9)** is implemented against the shared session and timing contract: Multi-Step Reaction exports per-cue evidence, and Temporal Decision-Making records actual activation-window boundaries and center-relative error.
-- **Claude Code (#13)** uses its official local CLI and Claude in Chrome extension; the fixture is CI-safe and the real run is opt-in. **Codex (#12)** still needs a genuine run through its own browser tools. Genuine client runs require working access to the local browser and session URL.
+- **Claude Code (#13)** uses its official local CLI and Claude in Chrome extension; the fixture is CI-safe and the real run is opt-in. **Codex (#12)** now has a genuine full-profile run through its standalone Playwright MCP browser tool. Client results apply to the declared complete setup; new tools or installations need their own connection check.
 - **Reports and complete profile (#14/#15)** use the shared event/result schema. The full profile runs all six categories in real Chromium, re-grades saved traces, and is covered by credential-free CI; genuine paid-client access is not a prerequisite for offline validation.
 
 ## Required acceptance evidence
@@ -46,4 +49,4 @@ Agree on the session/trial lifecycle and event/result schema before concurrent i
 
 ## Scope of this update
 
-Issues #10 and #11 are closed. Multi-Step Reaction #8 is implemented in PR #26, and Temporal Decision-Making #9 is implemented in PR #25. Issue #13 now has a documented Claude Code route and controlled fixture; live Claude authentication is unavailable in this workspace. Active-trial page reload cannot recover its unfinished trace, so cancel and start a new run. A genuine Codex run remains follow-up work; Issue #15's full 90-trial offline profile is implemented in this change.
+Issues #10 and #11 are closed. Multi-Step Reaction #8 is implemented in PR #26, Temporal Decision-Making #9 in PR #25, and the full offline profile #15 in PR #30. Codex CLI has a genuine 90-trial result with a repeatable standalone browser route. Issue #13 has a documented Claude Code route and controlled fixture; live Claude authentication is unavailable in this workspace. Active-trial page reload cannot recover its unfinished trace, so cancel and start a new run. Further genuine client runs and repeated measurements remain follow-up work.

@@ -459,7 +459,7 @@ test('direct HTML opens explain local setup, and served practice enables Start o
   });
 });
 
-const inhibitorySessionConfig = { ...defaultInhibitoryControlConfig, seed: 'inhibitory-session-all-levels',
+const inhibitorySessionConfig = { ...defaultInhibitoryControlConfig, conditionSampling: 'all', seed: 'inhibitory-session-all-levels',
   trialsPerLevel: 1, initialDelayMs: [100, 100], responseWindowsMs: [450, 500, 650, 800, 1000] };
 
 async function clickSeededTarget(page, scenario) {
@@ -664,13 +664,13 @@ test('session CLI records seed override and complete external-agent setup withou
       child.once('error', error => { clearTimeout(timer); reject(error); });
       child.once('exit', code => { clearTimeout(timer); reject(new Error(`CLI exited ${code}: ${stderr}`)); });
     });
-    assert.match(text, /1 repetitions per condition per level/);
+    assert.match(text, /1 trial per level/);
     child.kill('SIGINT');
     assert.deepEqual(await closed, { code: 0, signal: null });
     const report = JSON.parse(await readFile(join(output, 'results.json'), 'utf8'));
     assert.equal(report.config.seed, 'cli-seed-override');
     assert.equal(report.status, 'cancelled');
-    assert.equal(report.plannedTrials, 15);
+    assert.equal(report.plannedTrials, 5);
     assert.deepEqual(report.agent, { name: 'existing-agent', model: 'declared-model', access: 'visual',
       client: 'existing-client 2.0', tool: 'native-browser 3.0',
       contextPolicy: 'Fresh session; same context across trials; await all tool calls.' });
