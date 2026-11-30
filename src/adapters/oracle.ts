@@ -4,7 +4,9 @@ import { benchmarkVersion } from '../provenance.js';
 
 /** Privileged control: this deliberately uses environment state, never a fair visual competitor. */
 export class OracleAdapter implements PrivilegedAdapter {
-  metadata = { name: 'scripted-playwright-oracle', model: null, access: 'privileged-oracle' as const, adapterVersion: benchmarkVersion };
+  metadata = { name: 'scripted-playwright-oracle', model: null, access: 'privileged-oracle' as const, adapterVersion: benchmarkVersion,
+    client: 'ReactBench offline runner', tool: 'Playwright Chromium mouse',
+    contextPolicy: 'Fresh browser context per trial; privileged oracle reads hidden scenario state.' };
   async prepare(_context: OracleContext): Promise<void> {}
   async waitForActive(context: OracleContext): Promise<boolean> {
     while (!context.signal.aborted) {

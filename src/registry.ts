@@ -31,6 +31,13 @@ export const defaultTemporalDecisionMakingConfig: TemporalDecisionMakingConfig =
   category: 'temporal-decision-making', seed: 'reactbench-v1', levels: [1, 2, 3, 4, 5],
   trialsPerLevel: 3, initialDelayMs: [1000, 4000], lateResponseMs: 2000,
 };
+
+export function defaultFullProfileConfigs(seed = defaultConfig.seed): BenchmarkConfig[] {
+  return [defaultConfig, targetAcquisitionConfig, defaultDynamicTrackingConfig, defaultInhibitoryControlConfig,
+    defaultMultiStepReactionConfig, defaultTemporalDecisionMakingConfig]
+    .map(config => validateConfig({ ...structuredClone(config), seed }));
+}
+
 export const temporalDecisionWindowWidthsMs: Record<Level, number> = { 1: 4000, 2: 3000, 3: 2000, 4: 1000, 5: 500 };
 export const temporalDecisionTimelineDurationMs = 10_000;
 export const inhibitoryControlConditions = ['go', 'no-go', 'delayed-stop'] as const satisfies readonly InhibitoryControlCondition[];

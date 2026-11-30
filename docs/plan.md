@@ -25,8 +25,6 @@ Visual Reaction, Target Acquisition, Dynamic Tracking, Inhibitory Control, Multi
 1. **Validate Codex CLI — [#12](https://github.com/kinba09/react-bench/issues/12).** The Claude Code local browser route, prerequisites, repeat procedure, and credential-free lifecycle fixture are documented in [the Claude Code validation guide](claude-code-validation.md). A live authenticated Claude Code run remains unverified because this workspace has no Claude Code installation or local login. Do not claim live support from the fixture.
 
    A fresh local Codex CLI attempt on 2026-11-29 authenticated but its configured `cua_repl` browser call failed with `native pipe closed before response` before Start. See [the recorded evidence and repeat procedure](codex-cli-smoke.md).
-2. **Reports and complete profile — [#14](https://github.com/kinba09/react-bench/issues/14), [#15](https://github.com/kinba09/react-bench/issues/15).** Compare labelled complete agent setups, keep unknown tool timings unavailable, and validate six categories × five levels × three trials. Preserve the credential-free oracle profile and add browser-session export coverage.
-
 ## Parallel work and dependencies
 
 Agree on the session/trial lifecycle and event/result schema before concurrent implementations. Share session/trial IDs, readiness/start/complete/cancel states, browser event clocks, export shape, and metadata for the external tool setup. No observation buffer or screenshot rate belongs in the required session contract.
@@ -34,7 +32,7 @@ Agree on the session/trial lifecycle and event/result schema before concurrent i
 - **Native timing validation (#10)** builds on the merged session contract in #11. Its acceptance evidence is in [the timing guide](timing-validation.md).
 - **Game coverage (#8/#9)** is implemented against the shared session and timing contract: Multi-Step Reaction exports per-cue evidence, and Temporal Decision-Making records actual activation-window boundaries and center-relative error.
 - **Claude Code (#13)** uses its official local CLI and Claude in Chrome extension; the fixture is CI-safe and the real run is opt-in. **Codex (#12)** still needs a genuine run through its own browser tools. Genuine client runs require working access to the local browser and session URL.
-- **Reports (#14)** can use agreed event/result fixtures while sessions and categories are implemented. The complete integration check (#15) follows all six games and the session/export work; genuine paid-client access is not a prerequisite for offline validation.
+- **Reports and complete profile (#14/#15)** use the shared event/result schema. The full profile runs all six categories in real Chromium, re-grades saved traces, and is covered by credential-free CI; genuine paid-client access is not a prerequisite for offline validation.
 
 ## Required acceptance evidence
 
@@ -48,4 +46,4 @@ Agree on the session/trial lifecycle and event/result schema before concurrent i
 
 ## Scope of this update
 
-Issues #10 and #11 are closed. Multi-Step Reaction #8 is implemented in PR #26, and Temporal Decision-Making #9 is implemented in PR #25. Issue #13 now has a documented Claude Code route and controlled fixture; live Claude authentication is unavailable in this workspace. Active-trial page reload cannot recover its unfinished trace, so cancel and start a new run. A genuine Codex run and the full 90-trial profile remain follow-up work.
+Issues #10 and #11 are closed. Multi-Step Reaction #8 is implemented in PR #26, and Temporal Decision-Making #9 is implemented in PR #25. Issue #13 now has a documented Claude Code route and controlled fixture; live Claude authentication is unavailable in this workspace. Active-trial page reload cannot recover its unfinished trace, so cancel and start a new run. A genuine Codex run remains follow-up work; Issue #15's full 90-trial offline profile is implemented in this change.
