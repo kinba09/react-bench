@@ -3,7 +3,8 @@ import { mkdir, open, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { groupComparisonReports } from './comparison.js';
 import type { ComparisonMetrics, ComparisonProfile, LoadedComparisonRun } from './comparison.js';
-import { createPlan, taskRegistry, validateConfig } from './registry.js';
+import { createPlan, defaultFullProfileConfigs, taskRegistry, validateConfig } from './registry.js';
+import type { TrialProfile } from './registry.js';
 import { grade } from './grader.js';
 import { matchesSeededPlan } from './plan-validation.js';
 import { summarize, writeReport } from './reporter.js';
@@ -88,6 +89,34 @@ export function createLeaderboard(inputs: LoadedComparisonRun[]): Leaderboard {
     'Scores describe the complete model, client, browser tool, context policy, and runner setup. A single entry is a baseline, not a competitive ranking. Initial samples do not establish reliable model rankings or P95.',
     'No combined score or overall ranking is calculated. Software reaction timing includes the whole agent loop; internal model-request latency remains unknown unless separately measured.',
   ] };
+}
+
+/** Joint success rate for the six category exports explicitly selected by the operator. */
+export function scoreAgentSuite(inputs: LoadedComparisonRun[], profile: TrialProfile = 'standard-30') {
+  if (inputs.length !== Object.keys(taskRegistry).length) {
+    throw new Error('Provide one completed genuine agent report for each of the six games.');
+  }
+  const board = createLeaderboard(inputs);
+  const reference = board.entries[0]!.report;
+  const configs = defaultFullProfileConfigs(reference.config.seed, profile);
+  const games = configs.map(config => {
+    const entry = board.entries.find(candidate => candidate.report.category === config.category);
+    if (!entry) throw new Error(`Missing report for ${taskRegistry[config.category].title}.`);
+    const report = entry.report;
+    if (!matchesSeededPlan(report.trials.map(trial => trial.scenario), createPlan(config))) {
+      throw new Error(`The ${config.category} report must match the ${profile} profile and shared seed.`);
+    }
+    if (!isDeepStrictEqual(report.agent, reference.agent) || !isDeepStrictEqual(report.benchmark, reference.benchmark)) {
+      throw new Error('All six reports must share the same declared agent setup and benchmark revision.');
+    }
+    return { title: taskRegistry[config.category].title, correct: entry.metrics.correct, total: entry.metrics.total };
+  });
+  if (!board.profiles.every(item => isDeepStrictEqual(item.browserDisplay, board.profiles[0]!.browserDisplay))) {
+    throw new Error('All six reports must use matching browser and display settings.');
+  }
+  const correct = games.reduce((sum, game) => sum + game.correct, 0);
+  const total = games.reduce((sum, game) => sum + game.total, 0);
+  return { profile, score: 100 * correct / total, correct, total, games };
 }
 
 const escape = (value: unknown): string => String(value).replace(/[&<>"']/g, character => ({

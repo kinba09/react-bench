@@ -17,7 +17,7 @@ The first published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.15
 
 Read the [category leaderboard](docs/leaderboard/leaderboard.md), [downloadable scored results](docs/leaderboard/README.md), and [evaluation notes](docs/evaluations/codex-cli-2026-11-30.md). For the visual leaderboard, open `docs/leaderboard/leaderboard.html` from your checkout in a browser; it works offline.
 
-There is one evaluated setup so far. Each category has its own table, with the full setup and timing sample counts. Inhibitory Control's ten successes were withholding trials; all five go trials were missed. These initial samples do not establish a competitive model ranking or an overall agent score.
+There is one evaluated setup so far. Each category has its own table, with the full setup and timing sample counts. Inhibitory Control's ten successes were withholding trials; all five go trials were missed. These initial samples do not establish a competitive model ranking across setups.
 
 ## Get started
 
@@ -70,6 +70,18 @@ Use a URL printed by the command. Opening `web/index.html` directly does not sta
 
 For Codex CLI, the [standalone browser guide](docs/codex-cli-browser.md) includes an opt-in launcher with a pinned Playwright MCP tool. A [genuine 90-trial evaluation](docs/evaluations/codex-cli-2026-11-30.md) completed with that setup; its task outcomes and timing limits are recorded separately from the oracle.
 
+### Score one agent across all six games
+
+The **ReactBench score** is the percentage of the 30 standard trials passed. Each game contributes five trials, and every trial counts once. A correct withhold or a completed cue sequence earns one pass. Missing a deadline costs the trial. Timing and failure details remain available in the per-game reports.
+
+Supply the six category exports for the same agent setup, seed, browser/display profile, and benchmark revision. The command validates the genuine reports using the leaderboard's plan, grade, and summary checks. For example, if each game has a directory under `results/agent-a/`:
+
+```sh
+npm run score -- results/agent-a/*/results.json
+```
+
+An optional target lets you apply your own acceptance criterion. With `--target 80`, 24 of 30 passes meets the target. ReactBench has no calibrated good/bad threshold. To inspect the published historical run separately, use `npm run score -- --profile legacy-90 docs/leaderboard/runs/run-*`. Its 28 passes out of 90 score 31.1/100 on that profile.
+
 ### Compare exported runs
 
 ```sh
@@ -117,7 +129,7 @@ results/study-a/
 
 Each category report includes its configuration, hardware and browser details, scores, failure breakdown, and trial evidence. The seed reproduces generated scenarios and their order; measured durations can still vary between runs and machines.
 
-Reaction latency measures browser software activation to click registration on the same browser clock. It does not measure physical display onset or internal model reasoning time. Withholding has no click latency, and Temporal Decision-Making reports error from the activation-window center instead of reaction latency. P95 is marked insufficient for the initial sample size. Reports do not calculate an overall agent score.
+Reaction latency measures browser software activation to click registration on the same browser clock. It does not measure physical display onset or internal model reasoning time. Withholding has no click latency, and Temporal Decision-Making reports error from the activation-window center instead of reaction latency. P95 is marked insufficient for the initial sample size. Use the six-game score command above for the overall success percentage.
 
 For a runnable one-trial example, use [configs/example-oracle.json](configs/example-oracle.json). Its generated [oracle result sample](examples/oracle-one-trial.json) is labelled control data and should not be read as visual-agent performance.
 

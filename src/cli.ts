@@ -7,19 +7,33 @@ import { startServer } from './server.js';
 import { startBrowserSession } from './session.js';
 import { loadComparisonReports, createComparisonReport, writeComparisonReport } from './comparison.js';
 import { runFullProfile } from './full-profile.js';
-import { createLeaderboard, writeLeaderboard } from './leaderboard.js';
+import { createLeaderboard, scoreAgentSuite, writeLeaderboard } from './leaderboard.js';
 import { execFile } from 'node:child_process';
 
 async function main(): Promise<void> {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
-    config: { type: 'string' }, profile: { type: 'string' }, output: { type: 'string' }, seed: { type: 'string' },
+    target: { type: 'string' }, config: { type: 'string' }, profile: { type: 'string' }, output: { type: 'string' }, seed: { type: 'string' },
     headed: { type: 'boolean', default: false }, port: { type: 'string' }, help: { type: 'boolean' },
     'no-open': { type: 'boolean', default: false }, agent: { type: 'string' }, model: { type: 'string' }, tool: { type: 'string' },
     client: { type: 'string' }, 'context-policy': { type: 'string' }, 'data-origin': { type: 'string' },
   } });
   const command = positionals[0];
   if (values.help || !command) {
-    console.log('ReactBench\n\n  session [--config file.json] [--seed seed] [--output directory] [--port 4173] [--no-open] [--agent name] [--model name] [--tool name] [--client name/version] [--context-policy description] [--data-origin fixture|genuine]\n  run [--config file.json] [--profile standard-30|legacy-90] [--seed seed] [--output directory] [--headed]\n  compare [--output directory] results.json|run-directory results.json|run-directory [...]\n  leaderboard [--output new-directory] results.json|run-directory [...]\n  serve [--port 4173]\n\nRun uses the full 30-trial, six-category privileged offline control when --config is omitted. Pass --config to run one category. Session opens a scored browser task for an agent using its own tools. Neither mode captures screenshots. Compare groups compatible runs and preserves incompatible profiles separately.');
+    console.log('ReactBench\n\n  session [--config file.json] [--seed seed] [--output directory] [--port 4173] [--no-open] [--agent name] [--model name] [--tool name] [--client name/version] [--context-policy description] [--data-origin fixture|genuine]\n  run [--config file.json] [--profile standard-30|legacy-90] [--seed seed] [--output directory] [--headed]\n  compare [--output directory] results.json|run-directory results.json|run-directory [...]\n  score [--profile standard-30|legacy-90] [--target percent] <six run directories or results.json files>\n  leaderboard [--output new-directory] results.json|run-directory [...]\n  serve [--port 4173]\n\nRun uses the full 30-trial, six-category privileged offline control when --config is omitted. Pass --config to run one category. Session opens a scored browser task for an agent using its own tools. Neither mode captures screenshots. Compare groups compatible runs and preserves incompatible profiles separately.');
+    return;
+  }
+  if (values.target !== undefined && command !== 'score') throw new Error('--target applies only to score.');
+  if (command === 'score') {
+    const profile = values.profile ?? 'standard-30';
+    if (profile !== 'standard-30' && profile !== 'legacy-90') throw new Error('Choose standard-30 or legacy-90.');
+    const target = values.target === undefined ? undefined : Number(values.target);
+    if (target !== undefined && (!values.target?.trim() || !Number.isFinite(target) || target < 0 || target > 100)) {
+      throw new Error('--target must be a percentage from 0 to 100.');
+    }
+    const result = scoreAgentSuite(await loadComparisonReports(positionals.slice(1)), profile);
+    console.log(`ReactBench score (${profile}): ${result.score.toFixed(1)}/100 (${result.correct}/${result.total} trials passed)`);
+    if (target !== undefined) console.log(`Target ${target}%: ${result.score >= target ? 'met' : 'below target'}`);
+    for (const game of result.games) console.log(`${game.title}: ${game.correct}/${game.total}`);
     return;
   }
   if (values.profile !== undefined && (command !== 'run' || values.config !== undefined
