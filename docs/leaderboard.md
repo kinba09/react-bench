@@ -2,7 +2,7 @@
 
 ReactBench creates an offline leaderboard from saved genuine-agent runs. It does not run a model or require an account to read existing results.
 
-The [published leaderboard](leaderboard/leaderboard.md) starts with one Codex CLI / gpt-6-luna setup across all six categories. Open `docs/leaderboard/leaderboard.html` in your browser for the visual version, or inspect the [scored exports and provenance](leaderboard/README.md).
+The [current standard-profile results](leaderboard/standard-30-five-models/README.md) show one combined score per model and link to each game report. Its [generated leaderboard](leaderboard/standard-30-five-models/leaderboard.html) ranks per-game results and keeps different source revisions in separate profiles. The [original 90-trial archive](leaderboard/README.md) remains available separately.
 
 New standard runs contain five trials per category (30 total); the published baseline retains its original 15 per category (90 total). Different trial counts and Inhibitory Control sampling policies stay in separate tables. The existing scores are not converted into 30-trial results.
 

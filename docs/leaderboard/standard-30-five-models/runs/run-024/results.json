@@ -1,0 +1,2323 @@
+{
+  "schemaVersion": 2,
+  "status": "complete",
+  "plannedTrials": 5,
+  "runId": "b7aa4b3f-6cf6-4d3a-92c6-957bd1506d20",
+  "createdAt": "2026-12-01T20:54:27.255Z",
+  "category": "dynamic-tracking",
+  "benchmark": {
+    "name": "reactbench",
+    "version": "0.1.0",
+    "playwrightVersion": "1.60.0",
+    "gitCommit": "5fd85196c21951818dc5da2561fbd1d3c8adeeae",
+    "trackedChanges": false
+  },
+  "dataOrigin": "genuine",
+  "comparisonClass": "visual",
+  "agent": {
+    "name": "Codex CLI",
+    "model": "gpt-6.1-sol",
+    "access": "visual",
+    "dataOrigin": "genuine",
+    "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+    "client": "Codex CLI 0.172.0",
+    "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+  },
+  "config": {
+    "category": "dynamic-tracking",
+    "seed": "reactbench-v1",
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trialsPerLevel": 1,
+    "clickWindowMs": 10000,
+    "initialDelayMs": [
+      1000,
+      4000
+    ]
+  },
+  "environment": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "deviceScaleFactor": 1,
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "browserVersion": null,
+    "headless": null,
+    "actionInterface": "external-browser-tools",
+    "nodeVersion": "v20.20.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "cpu": "Apple M4 Pro",
+    "cpuCount": 14,
+    "memoryBytes": 25769803776,
+    "targetRadiusPx": 24,
+    "acquisitionObjectSizePx": 26,
+    "movementSpeedPxPerSecond": 150
+  },
+  "trials": [
+    {
+      "id": "dynamic-tracking-l4-t1",
+      "scenario": {
+        "id": "dynamic-tracking-l4-t1",
+        "category": "dynamic-tracking",
+        "seed": "reactbench-v1/dynamic-tracking/4/1",
+        "level": 4,
+        "repetition": 1,
+        "clickWindowMs": 10000,
+        "initialDelayMs": 0,
+        "watchDurationMs": 1500,
+        "hiddenDurationMs": 1000,
+        "requiredTargetId": "required-star",
+        "objects": [
+          {
+            "id": "required-star",
+            "role": "required",
+            "u": 0.9206197216617873,
+            "v": 0.5035452380155524,
+            "velocityX": -6.594378536573158,
+            "velocityY": 149.85497713361536,
+            "radius": 24
+          },
+          {
+            "id": "distractor-1",
+            "role": "distractor",
+            "u": 0.46149667044843995,
+            "v": 0.5025024930713698,
+            "velocityX": -41.17601910140846,
+            "velocityY": -144.23777400861553,
+            "radius": 24
+          },
+          {
+            "id": "distractor-2",
+            "role": "distractor",
+            "u": 0.30837592498508676,
+            "v": 0.4973485579248518,
+            "velocityX": -11.883177186234192,
+            "velocityY": 149.52855947932008,
+            "radius": 24
+          },
+          {
+            "id": "distractor-3",
+            "role": "distractor",
+            "u": 0.15659422993864583,
+            "v": 0.5028930256802899,
+            "velocityX": -85.59236429641786,
+            "velocityY": 123.18257658512137,
+            "radius": 24
+          },
+          {
+            "id": "distractor-4",
+            "role": "distractor",
+            "u": 0.08040933454448047,
+            "v": 0.1168158946353166,
+            "velocityX": -117.73813782573465,
+            "velocityY": 92.93939370002535,
+            "radius": 24
+          },
+          {
+            "id": "distractor-5",
+            "role": "distractor",
+            "u": 0.6903765890150415,
+            "v": 0.11747834677885596,
+            "velocityX": -110.85558211913042,
+            "velocityY": 101.04969031634255,
+            "radius": 24
+          },
+          {
+            "id": "distractor-6",
+            "role": "distractor",
+            "u": 0.3855005641964927,
+            "v": 0.5010500796992953,
+            "velocityX": 133.14617549666463,
+            "velocityY": 69.0803586456482,
+            "radius": 24
+          },
+          {
+            "id": "distractor-7",
+            "role": "distractor",
+            "u": 0.4625198571067162,
+            "v": 0.11957620263254891,
+            "velocityX": -147.8093426842336,
+            "velocityY": -25.542087135839175,
+            "radius": 24
+          },
+          {
+            "id": "distractor-8",
+            "role": "distractor",
+            "u": 0.07957176042410234,
+            "v": 0.8837995781264423,
+            "velocityX": 34.978726341377445,
+            "velocityY": 145.86462457887117,
+            "radius": 24
+          },
+          {
+            "id": "distractor-9",
+            "role": "distractor",
+            "u": 0.6151267399820921,
+            "v": 0.12238949670650374,
+            "velocityX": -6.946913019301051,
+            "velocityY": 149.83904831352297,
+            "radius": 24
+          },
+          {
+            "id": "distractor-10",
+            "role": "distractor",
+            "u": 0.08046331767497274,
+            "v": 0.49683295188006016,
+            "velocityX": 149.99068180667842,
+            "velocityY": 1.6719363527806232,
+            "radius": 24
+          },
+          {
+            "id": "distractor-11",
+            "role": "distractor",
+            "u": 0.5382791232758652,
+            "v": 0.12202954520549004,
+            "velocityX": -51.4475737546646,
+            "velocityY": -140.90119642770372,
+            "radius": 24
+          },
+          {
+            "id": "distractor-12",
+            "role": "distractor",
+            "u": 0.3862556039026204,
+            "v": 0.1231625468225684,
+            "velocityX": -35.26174443469541,
+            "velocityY": -145.79646559303907,
+            "radius": 24
+          },
+          {
+            "id": "distractor-13",
+            "role": "distractor",
+            "u": 0.8443681515818179,
+            "v": 0.12331732711056247,
+            "velocityX": -31.37003422166086,
+            "velocityY": -146.6830629381996,
+            "radius": 24
+          },
+          {
+            "id": "distractor-14",
+            "role": "distractor",
+            "u": 0.38595248847504876,
+            "v": 0.8808400361383489,
+            "velocityX": -76.97727130859282,
+            "velocityY": 128.7419888842925,
+            "radius": 24
+          },
+          {
+            "id": "distractor-15",
+            "role": "distractor",
+            "u": 0.46237013512227515,
+            "v": 0.8795185765437782,
+            "velocityX": -147.07462484745795,
+            "velocityY": -29.47973415720538,
+            "radius": 24
+          },
+          {
+            "id": "distractor-16",
+            "role": "distractor",
+            "u": 0.7674388239868196,
+            "v": 0.12033526519934336,
+            "velocityX": 149.41405033585312,
+            "velocityY": -13.245435524555102,
+            "radius": 24
+          },
+          {
+            "id": "distractor-17",
+            "role": "distractor",
+            "u": 0.7679473333504883,
+            "v": 0.5022310381328376,
+            "velocityX": -112.94837298029805,
+            "velocityY": -98.70493929436093,
+            "radius": 24
+          },
+          {
+            "id": "distractor-18",
+            "role": "distractor",
+            "u": 0.9207103710384883,
+            "v": 0.11938917645874123,
+            "velocityX": -137.8713018491365,
+            "velocityY": 59.08895096737026,
+            "radius": 24
+          },
+          {
+            "id": "distractor-19",
+            "role": "distractor",
+            "u": 0.30840054025012775,
+            "v": 0.12393626084939266,
+            "velocityX": 19.22583432516635,
+            "velocityY": 148.76278867546566,
+            "radius": 24
+          },
+          {
+            "id": "distractor-20",
+            "role": "distractor",
+            "u": 0.23317839984415156,
+            "v": 0.1211019518734732,
+            "velocityX": 59.38750798491491,
+            "velocityY": -137.74296314273795,
+            "radius": 24
+          },
+          {
+            "id": "distractor-21",
+            "role": "distractor",
+            "u": 0.6147565958268276,
+            "v": 0.4997892167263975,
+            "velocityX": 141.39976104736743,
+            "velocityY": 50.06103850048852,
+            "radius": 24
+          },
+          {
+            "id": "distractor-22",
+            "role": "distractor",
+            "u": 0.5384932402931294,
+            "v": 0.5015630930856181,
+            "velocityX": 118.35381457689418,
+            "velocityY": -92.15408062098038,
+            "radius": 24
+          },
+          {
+            "id": "distractor-23",
+            "role": "distractor",
+            "u": 0.23295125339783473,
+            "v": 0.4991223206918221,
+            "velocityX": 133.98006801161847,
+            "velocityY": 67.4488055906262,
+            "radius": 24
+          },
+          {
+            "id": "distractor-24",
+            "role": "distractor",
+            "u": 0.15631824855198803,
+            "v": 0.8829687349665134,
+            "velocityX": 87.09856309656465,
+            "velocityY": 122.12223510284173,
+            "radius": 24
+          },
+          {
+            "id": "distractor-25",
+            "role": "distractor",
+            "u": 0.6911969590769854,
+            "v": 0.4998296401521657,
+            "velocityX": -113.8209629938172,
+            "velocityY": 97.69743283812575,
+            "radius": 24
+          },
+          {
+            "id": "distractor-26",
+            "role": "distractor",
+            "u": 0.3092688327324647,
+            "v": 0.8782638037453095,
+            "velocityX": -112.09877337619712,
+            "velocityY": -99.66877649270107,
+            "radius": 24
+          },
+          {
+            "id": "distractor-27",
+            "role": "distractor",
+            "u": 0.15715265926799146,
+            "v": 0.11894219479368379,
+            "velocityX": -144.63031427083254,
+            "velocityY": -39.77527113572213,
+            "radius": 24
+          },
+          {
+            "id": "distractor-28",
+            "role": "distractor",
+            "u": 0.23348273832993016,
+            "v": 0.8840305339517848,
+            "velocityX": 149.75184070277282,
+            "velocityY": 8.624743829897342,
+            "radius": 24
+          },
+          {
+            "id": "distractor-29",
+            "role": "distractor",
+            "u": 0.8428671687557079,
+            "v": 0.50353450262337,
+            "velocityX": -4.55367445955894,
+            "velocityY": 149.93086423053913,
+            "radius": 24
+          }
+        ]
+      },
+      "outcome": "wrong",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "dynamic-tracking-l4-t1",
+          "type": "prepared",
+          "atMs": 47.90000003576279,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "dynamic-tracking-l4-t1",
+          "type": "started",
+          "atMs": 11554.600000023842,
+          "clock": "browser-performance",
+          "phase": "watching",
+          "plannedActivationAtMs": 14054.600000023842,
+          "phaseDeadlineAtMs": 13054.600000023842
+        },
+        {
+          "trialId": "dynamic-tracking-l4-t1",
+          "type": "phase-transition",
+          "atMs": 13065.800000011921,
+          "clock": "browser-performance",
+          "phase": "hidden",
+          "phaseDeadlineAtMs": 14065.800000011921
+        },
+        {
+          "trialId": "dynamic-tracking-l4-t1",
+          "type": "phase-transition",
+          "atMs": 14066.900000035763,
+          "clock": "browser-performance",
+          "phase": "active",
+          "phaseDeadlineAtMs": 24066.900000035763
+        },
+        {
+          "trialId": "dynamic-tracking-l4-t1",
+          "type": "activated",
+          "atMs": 14066.900000035763,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 14054.600000023842,
+          "deadlineAtMs": 24066.900000035763
+        },
+        {
+          "trialId": "dynamic-tracking-l4-t1",
+          "type": "action-registered",
+          "atMs": 17785.5,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1081,
+          "y": 371,
+          "hit": false,
+          "inputTrusted": true,
+          "objects": [
+            {
+              "id": "required-star",
+              "role": "required",
+              "x": 1061.6639355945017,
+              "y": 347.4106753819651,
+              "radius": 24
+            },
+            {
+              "id": "distractor-1",
+              "role": "distractor",
+              "x": 332.88962014337176,
+              "y": 240.12554274357217,
+              "radius": 24
+            },
+            {
+              "id": "distractor-2",
+              "role": "distractor",
+              "x": 344.22139540390344,
+              "y": 350.94414772605546,
+              "radius": 24
+            },
+            {
+              "id": "distractor-3",
+              "role": "distractor",
+              "x": 479.7451136211032,
+              "y": 304.238428655926,
+              "radius": 24
+            },
+            {
+              "id": "distractor-4",
+              "role": "distractor",
+              "x": 765.2169269548338,
+              "y": 407.63448529498123,
+              "radius": 24
+            },
+            {
+              "id": "distractor-5",
+              "role": "distractor",
+              "x": 154.61097989536984,
+              "y": 356.93972468982724,
+              "radius": 24
+            },
+            {
+              "id": "distractor-6",
+              "role": "distractor",
+              "x": 1000.8898643293278,
+              "y": 354.6869259707519,
+              "radius": 24
+            },
+            {
+              "id": "distractor-7",
+              "role": "distractor",
+              "x": 525.3880330823583,
+              "y": 369.2127496970145,
+              "radius": 24
+            },
+            {
+              "id": "distractor-8",
+              "role": "distractor",
+              "x": 380.4101741138011,
+              "y": 280.2526128083905,
+              "radius": 24
+            },
+            {
+              "id": "distractor-9",
+              "role": "distractor",
+              "x": 717.9261749681818,
+              "y": 378.2503843361317,
+              "radius": 24
+            },
+            {
+              "id": "distractor-10",
+              "role": "distractor",
+              "x": 1098.034928426276,
+              "y": 321.6512425754755,
+              "radius": 24
+            },
+            {
+              "id": "distractor-11",
+              "role": "distractor",
+              "x": 354.73137251570415,
+              "y": 311.4101148782911,
+              "radius": 24
+            },
+            {
+              "id": "distractor-12",
+              "role": "distractor",
+              "x": 285.6213617658268,
+              "y": 341.63786112912953,
+              "radius": 24
+            },
+            {
+              "id": "distractor-13",
+              "role": "distractor",
+              "x": 822.0400472374736,
+              "y": 347.12470369737457,
+              "radius": 24
+            },
+            {
+              "id": "distractor-14",
+              "role": "distractor",
+              "x": 169.64279767977132,
+              "y": 387.65825271845097,
+              "radius": 24
+            },
+            {
+              "id": "distractor-15",
+              "role": "distractor",
+              "x": 520.9774688918155,
+              "y": 220.15821996416616,
+              "radius": 24
+            },
+            {
+              "id": "distractor-16",
+              "role": "distractor",
+              "x": 472.51938854863056,
+              "y": 292.4098500313935,
+              "radius": 24
+            },
+            {
+              "id": "distractor-17",
+              "role": "distractor",
+              "x": 228.29510148559984,
+              "y": 344.4806950187334,
+              "radius": 24
+            },
+            {
+              "id": "distractor-18",
+              "role": "distractor",
+              "x": 243.79190013253265,
+              "y": 229.9304747158061,
+              "radius": 24
+            },
+            {
+              "id": "distractor-19",
+              "role": "distractor",
+              "x": 538.0860550958632,
+              "y": 371.91863507996527,
+              "radius": 24
+            },
+            {
+              "id": "distractor-20",
+              "role": "distractor",
+              "x": 704.2310745275518,
+              "y": 291.9559566894213,
+              "radius": 24
+            },
+            {
+              "id": "distractor-21",
+              "role": "distractor",
+              "x": 693.1543547589363,
+              "y": 235.87431523928853,
+              "radius": 24
+            },
+            {
+              "id": "distractor-22",
+              "role": "distractor",
+              "x": 922.0137741079334,
+              "y": 303.82459241234994,
+              "radius": 24
+            },
+            {
+              "id": "distractor-23",
+              "role": "distractor",
+              "x": 1166.2440929308214,
+              "y": 344.05436436044556,
+              "radius": 24
+            },
+            {
+              "id": "distractor-24",
+              "role": "distractor",
+              "x": 790.9662386774307,
+              "y": 389.609868561281,
+              "radius": 24
+            },
+            {
+              "id": "distractor-25",
+              "role": "distractor",
+              "x": 137.051161932608,
+              "y": 285.29829281442744,
+              "radius": 24
+            },
+            {
+              "id": "distractor-26",
+              "role": "distractor",
+              "x": 474.2136920321784,
+              "y": 259.4863389396299,
+              "radius": 24
+            },
+            {
+              "id": "distractor-27",
+              "role": "distractor",
+              "x": 846.9803521250678,
+              "y": 359.9482742214488,
+              "radius": 24
+            },
+            {
+              "id": "distractor-28",
+              "role": "distractor",
+              "x": 1067.3775543158013,
+              "y": 359.3246944541663,
+              "radius": 24
+            },
+            {
+              "id": "distractor-29",
+              "role": "distractor",
+              "x": 987.4520044789242,
+              "y": 346.94042843465286,
+              "radius": 24
+            }
+          ],
+          "requiredTargetId": "required-star",
+          "clickedObjectId": "distractor-28"
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 11506.699999988079,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158351999.1,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "dynamic-tracking-l2-t1",
+      "scenario": {
+        "id": "dynamic-tracking-l2-t1",
+        "category": "dynamic-tracking",
+        "seed": "reactbench-v1/dynamic-tracking/2/1",
+        "level": 2,
+        "repetition": 1,
+        "clickWindowMs": 10000,
+        "initialDelayMs": 1270,
+        "watchDurationMs": 0,
+        "hiddenDurationMs": 0,
+        "requiredTargetId": "required-star",
+        "objects": [
+          {
+            "id": "required-star",
+            "role": "required",
+            "u": 0.7217015557864216,
+            "v": 0.8224834043905139,
+            "velocityX": 71.45455117381861,
+            "velocityY": 131.8872515315568,
+            "radius": 24
+          },
+          {
+            "id": "distractor-1",
+            "role": "distractor",
+            "u": 0.7034128308936488,
+            "v": 0.13624743754975496,
+            "velocityX": -139.37145633106323,
+            "velocityY": -55.458066682481295,
+            "radius": 24
+          },
+          {
+            "id": "distractor-2",
+            "role": "distractor",
+            "u": 0.3149815534357913,
+            "v": 0.12616480998694896,
+            "velocityX": -102.84804603188006,
+            "velocityY": -109.1891909825523,
+            "radius": 24
+          },
+          {
+            "id": "distractor-3",
+            "role": "distractor",
+            "u": 0.9191920714569278,
+            "v": 0.1366631767526269,
+            "velocityX": -44.202904382980755,
+            "velocityY": -143.3391197269924,
+            "radius": 24
+          },
+          {
+            "id": "distractor-4",
+            "role": "distractor",
+            "u": 0.5019390316039789,
+            "v": 0.48021693450398745,
+            "velocityX": -143.60478251587313,
+            "velocityY": -43.33204863110879,
+            "radius": 24
+          }
+        ]
+      },
+      "outcome": "wrong",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "dynamic-tracking-l2-t1",
+          "type": "prepared",
+          "atMs": 31394.5,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "dynamic-tracking-l2-t1",
+          "type": "started",
+          "atMs": 39373.30000001192,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 40643.30000001192
+        },
+        {
+          "trialId": "dynamic-tracking-l2-t1",
+          "type": "activated",
+          "atMs": 40650.10000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 40643.30000001192,
+          "deadlineAtMs": 50650.10000002384
+        },
+        {
+          "trialId": "dynamic-tracking-l2-t1",
+          "type": "action-registered",
+          "atMs": 46314.60000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1032,
+          "y": 279,
+          "hit": false,
+          "inputTrusted": true,
+          "objects": [
+            {
+              "id": "required-star",
+              "role": "required",
+              "x": 1049.883355506685,
+              "y": 361.116320163008,
+              "radius": 24
+            },
+            {
+              "id": "distractor-1",
+              "role": "distractor",
+              "x": 124.55406944820834,
+              "y": 297.8296611641254,
+              "radius": 24
+            },
+            {
+              "id": "distractor-2",
+              "role": "distractor",
+              "x": 351.93338000637004,
+              "y": 379.0297116961741,
+              "radius": 24
+            },
+            {
+              "id": "distractor-3",
+              "role": "distractor",
+              "x": 850.7693840114507,
+              "y": 241.87195491941293,
+              "radius": 24
+            },
+            {
+              "id": "distractor-4",
+              "role": "distractor",
+              "x": 373.7814532279149,
+              "y": 368.2418913209508,
+              "radius": 24
+            }
+          ],
+          "requiredTargetId": "required-star",
+          "clickedObjectId": null
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 7978.800000011921,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158351999.1,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "dynamic-tracking-l3-t1",
+      "scenario": {
+        "id": "dynamic-tracking-l3-t1",
+        "category": "dynamic-tracking",
+        "seed": "reactbench-v1/dynamic-tracking/3/1",
+        "level": 3,
+        "repetition": 1,
+        "clickWindowMs": 10000,
+        "initialDelayMs": 1736,
+        "watchDurationMs": 0,
+        "hiddenDurationMs": 0,
+        "requiredTargetId": "required-star",
+        "objects": [
+          {
+            "id": "required-star",
+            "role": "required",
+            "u": 0.5100140713446308,
+            "v": 0.4828233985975385,
+            "velocityX": -149.60768680958319,
+            "velocityY": -10.84158878973325,
+            "radius": 24
+          },
+          {
+            "id": "distractor-1",
+            "role": "distractor",
+            "u": 0.5182018831488676,
+            "v": 0.15895476301200687,
+            "velocityX": -84.4868952115378,
+            "velocityY": 123.94339247218721,
+            "radius": 24
+          },
+          {
+            "id": "distractor-2",
+            "role": "distractor",
+            "u": 0.10327611463726499,
+            "v": 0.8304433705378325,
+            "velocityX": 61.09696786980414,
+            "velocityY": -136.99328639431977,
+            "radius": 24
+          },
+          {
+            "id": "distractor-3",
+            "role": "distractor",
+            "u": 0.7011486258241348,
+            "v": 0.4612697258591652,
+            "velocityX": 149.6903351054927,
+            "velocityY": 9.633461268168562,
+            "radius": 24
+          },
+          {
+            "id": "distractor-4",
+            "role": "distractor",
+            "u": 0.12278046508436091,
+            "v": 0.14696534468792377,
+            "velocityX": -52.55612820629512,
+            "velocityY": 140.49147087266,
+            "radius": 24
+          },
+          {
+            "id": "distractor-5",
+            "role": "distractor",
+            "u": 0.7092758356127888,
+            "v": 0.14204475357197224,
+            "velocityX": -23.476317856105567,
+            "velocityY": -148.1514849737224,
+            "radius": 24
+          },
+          {
+            "id": "distractor-6",
+            "role": "distractor",
+            "u": 0.915628897404531,
+            "v": 0.47200533702038233,
+            "velocityX": -98.1101988812108,
+            "velocityY": 113.46536421079898,
+            "radius": 24
+          },
+          {
+            "id": "distractor-7",
+            "role": "distractor",
+            "u": 0.31595814614556733,
+            "v": 0.13089935512281953,
+            "velocityX": 125.89338175342473,
+            "velocityY": 81.55278309589725,
+            "radius": 24
+          },
+          {
+            "id": "distractor-8",
+            "role": "distractor",
+            "u": 0.9143081790884026,
+            "v": 0.12900353534147144,
+            "velocityX": 135.85201740643492,
+            "velocityY": 63.59425576733877,
+            "radius": 24
+          },
+          {
+            "id": "distractor-9",
+            "role": "distractor",
+            "u": 0.12361405644915067,
+            "v": 0.4977060853596777,
+            "velocityX": -146.83945391617118,
+            "velocityY": 30.62963880950342,
+            "radius": 24
+          },
+          {
+            "id": "distractor-10",
+            "role": "distractor",
+            "u": 0.5034638431097846,
+            "v": 0.8250070061627776,
+            "velocityX": -146.03934785296457,
+            "velocityY": -34.24191698314813,
+            "radius": 24
+          },
+          {
+            "id": "distractor-11",
+            "role": "distractor",
+            "u": 0.30191494521568535,
+            "v": 0.4840328508522362,
+            "velocityX": 149.56721201536888,
+            "velocityY": 11.386355428744352,
+            "radius": 24
+          },
+          {
+            "id": "distractor-12",
+            "role": "distractor",
+            "u": 0.7164047015248799,
+            "v": 0.812581937648356,
+            "velocityX": -61.20176578594744,
+            "velocityY": 136.9465000088795,
+            "radius": 24
+          },
+          {
+            "id": "distractor-13",
+            "role": "distractor",
+            "u": 0.9033121593820397,
+            "v": 0.8015071320347489,
+            "velocityX": 81.59418343035188,
+            "velocityY": 125.86655326310516,
+            "radius": 24
+          },
+          {
+            "id": "distractor-14",
+            "role": "distractor",
+            "u": 0.30469501857296566,
+            "v": 0.8379190540779382,
+            "velocityX": 52.90600519945602,
+            "velocityY": 140.3600891059675,
+            "radius": 24
+          }
+        ]
+      },
+      "outcome": "wrong",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "dynamic-tracking-l3-t1",
+          "type": "prepared",
+          "atMs": 56286.19999998808,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "dynamic-tracking-l3-t1",
+          "type": "started",
+          "atMs": 60792.80000001192,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 62528.80000001192
+        },
+        {
+          "trialId": "dynamic-tracking-l3-t1",
+          "type": "activated",
+          "atMs": 62538.19999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 62528.80000001192,
+          "deadlineAtMs": 72538.19999998808
+        },
+        {
+          "trialId": "dynamic-tracking-l3-t1",
+          "type": "action-registered",
+          "atMs": 71315.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 224,
+          "y": 233,
+          "hit": false,
+          "inputTrusted": true,
+          "objects": [
+            {
+              "id": "required-star",
+              "role": "required",
+              "x": 864.5006999800669,
+              "y": 217.31986730041672,
+              "radius": 24
+            },
+            {
+              "id": "distractor-1",
+              "role": "distractor",
+              "x": 283.74246605037456,
+              "y": 276.60742558426887,
+              "radius": 24
+            },
+            {
+              "id": "distractor-2",
+              "role": "distractor",
+              "x": 725.2474413399118,
+              "y": 353.49502501210804,
+              "radius": 24
+            },
+            {
+              "id": "distractor-3",
+              "role": "distractor",
+              "x": 163.69395090307535,
+              "y": 387.18594328562403,
+              "radius": 24
+            },
+            {
+              "id": "distractor-4",
+              "role": "distractor",
+              "x": 445.5481109805137,
+              "y": 295.7435481496875,
+              "radius": 24
+            },
+            {
+              "id": "distractor-5",
+              "role": "distractor",
+              "x": 660.404656600786,
+              "y": 341.0396441444607,
+              "radius": 24
+            },
+            {
+              "id": "distractor-6",
+              "role": "distractor",
+              "x": 236.00102559621064,
+              "y": 292.82112754165314,
+              "radius": 24
+            },
+            {
+              "id": "distractor-7",
+              "role": "distractor",
+              "x": 803.2170449273935,
+              "y": 267.4846471557855,
+              "radius": 24
+            },
+            {
+              "id": "distractor-8",
+              "role": "distractor",
+              "x": 148.15121221079607,
+              "y": 392.4237949775452,
+              "radius": 24
+            },
+            {
+              "id": "distractor-9",
+              "role": "distractor",
+              "x": 1062.8025244120654,
+              "y": 237.7004097279305,
+              "radius": 24
+            },
+            {
+              "id": "distractor-10",
+              "role": "distractor",
+              "x": 840.5024031209243,
+              "y": 339.91015502070525,
+              "radius": 24
+            },
+            {
+              "id": "distractor-11",
+              "role": "distractor",
+              "x": 611.117931059196,
+              "y": 408.0808233178591,
+              "radius": 24
+            },
+            {
+              "id": "distractor-12",
+              "role": "distractor",
+              "x": 337.23583694062427,
+              "y": 392.2935726078922,
+              "radius": 24
+            },
+            {
+              "id": "distractor-13",
+              "role": "distractor",
+              "x": 535.3959013306776,
+              "y": 325.77098387764204,
+              "radius": 24
+            },
+            {
+              "id": "distractor-14",
+              "role": "distractor",
+              "x": 878.5367820045822,
+              "y": 356.1988707732521,
+              "radius": 24
+            }
+          ],
+          "requiredTargetId": "required-star",
+          "clickedObjectId": null
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 4506.600000023842,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158351999.1,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "dynamic-tracking-l1-t1",
+      "scenario": {
+        "id": "dynamic-tracking-l1-t1",
+        "category": "dynamic-tracking",
+        "seed": "reactbench-v1/dynamic-tracking/1/1",
+        "level": 1,
+        "repetition": 1,
+        "clickWindowMs": 10000,
+        "initialDelayMs": 1822,
+        "watchDurationMs": 0,
+        "hiddenDurationMs": 0,
+        "requiredTargetId": "required-star",
+        "objects": [
+          {
+            "id": "required-star",
+            "role": "required",
+            "u": 0.5029533701599576,
+            "v": 0.49582196078263224,
+            "velocityX": 124.82909850233698,
+            "velocityY": 83.1726888292897,
+            "radius": 24
+          }
+        ]
+      },
+      "outcome": "wrong",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "dynamic-tracking-l1-t1",
+          "type": "prepared",
+          "atMs": 81305.80000001192,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "dynamic-tracking-l1-t1",
+          "type": "started",
+          "atMs": 85745.30000001192,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 87567.30000001192
+        },
+        {
+          "trialId": "dynamic-tracking-l1-t1",
+          "type": "activated",
+          "atMs": 87574.19999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 87567.30000001192,
+          "deadlineAtMs": 97574.19999998808
+        },
+        {
+          "trialId": "dynamic-tracking-l1-t1",
+          "type": "action-registered",
+          "atMs": 93420.40000003576,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 899,
+          "y": 332,
+          "hit": false,
+          "inputTrusted": true,
+          "objects": [
+            {
+              "id": "required-star",
+              "role": "required",
+              "x": 969.4222564908528,
+              "y": 408.7669120528435,
+              "radius": 24
+            }
+          ],
+          "requiredTargetId": "required-star",
+          "clickedObjectId": null
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 4439.5,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158351999.1,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "dynamic-tracking-l5-t1",
+      "scenario": {
+        "id": "dynamic-tracking-l5-t1",
+        "category": "dynamic-tracking",
+        "seed": "reactbench-v1/dynamic-tracking/5/1",
+        "level": 5,
+        "repetition": 1,
+        "clickWindowMs": 10000,
+        "initialDelayMs": 0,
+        "watchDurationMs": 1500,
+        "hiddenDurationMs": 2000,
+        "requiredTargetId": "required-star",
+        "objects": [
+          {
+            "id": "required-star",
+            "role": "required",
+            "u": 0.39442539487225825,
+            "v": 0.627255728423576,
+            "velocityX": 28.706985840817914,
+            "velocityY": -147.22740561435933,
+            "radius": 24
+          },
+          {
+            "id": "distractor-1",
+            "role": "distractor",
+            "u": 0.3425970455124865,
+            "v": 0.6265661699075524,
+            "velocityX": -117.68363080756596,
+            "velocityY": 93.00840306095205,
+            "radius": 24
+          },
+          {
+            "id": "distractor-2",
+            "role": "distractor",
+            "u": 0.7628339880354263,
+            "v": 0.12283286142075667,
+            "velocityX": -19.1319935457164,
+            "velocityY": 148.77488639876915,
+            "radius": 24
+          },
+          {
+            "id": "distractor-3",
+            "role": "distractor",
+            "u": 0.8670025722142857,
+            "v": 0.6281481028145451,
+            "velocityX": 120.04079501567591,
+            "velocityY": 89.94558094761787,
+            "radius": 24
+          },
+          {
+            "id": "distractor-4",
+            "role": "distractor",
+            "u": 0.7620043569386882,
+            "v": 0.6294518403945646,
+            "velocityX": 134.6760058228457,
+            "velocityY": -66.04826610596855,
+            "radius": 24
+          },
+          {
+            "id": "distractor-5",
+            "role": "distractor",
+            "u": 0.6575351747728008,
+            "v": 0.6272869618162319,
+            "velocityX": 146.5225094023769,
+            "velocityY": -32.11159040643072,
+            "radius": 24
+          },
+          {
+            "id": "distractor-6",
+            "role": "distractor",
+            "u": 0.710080031461685,
+            "v": 0.1172629840936861,
+            "velocityX": -2.322234304339863,
+            "velocityY": -149.9820230155459,
+            "radius": 24
+          },
+          {
+            "id": "distractor-7",
+            "role": "distractor",
+            "u": 0.3953667374207255,
+            "v": 0.8784451246011303,
+            "velocityX": 71.13301615979101,
+            "velocityY": 132.06094809598676,
+            "radius": 24
+          },
+          {
+            "id": "distractor-8",
+            "role": "distractor",
+            "u": 0.5004144670715666,
+            "v": 0.8830886032152921,
+            "velocityX": 133.02235453839523,
+            "velocityY": -69.31849098950063,
+            "radius": 24
+          },
+          {
+            "id": "distractor-9",
+            "role": "distractor",
+            "u": 0.23781135552590163,
+            "v": 0.880405586353736,
+            "velocityX": -43.61830516041357,
+            "velocityY": 143.5180945209803,
+            "radius": 24
+          },
+          {
+            "id": "distractor-10",
+            "role": "distractor",
+            "u": 0.18524638228775825,
+            "v": 0.12011807576520368,
+            "velocityX": -147.46149164307226,
+            "velocityY": -27.479237296550455,
+            "radius": 24
+          },
+          {
+            "id": "distractor-11",
+            "role": "distractor",
+            "u": 0.92056868206107,
+            "v": 0.6263252297653041,
+            "velocityX": -147.36005438456954,
+            "velocityY": 28.01810792642335,
+            "radius": 24
+          },
+          {
+            "id": "distractor-12",
+            "role": "distractor",
+            "u": 0.8673240898711168,
+            "v": 0.37354393507518885,
+            "velocityX": 147.63441722406196,
+            "velocityY": 26.534484184012314,
+            "radius": 24
+          },
+          {
+            "id": "distractor-13",
+            "role": "distractor",
+            "u": 0.2904880873108392,
+            "v": 0.3753237034248499,
+            "velocityX": 45.57692480401988,
+            "velocityY": -142.90816605571817,
+            "radius": 24
+          },
+          {
+            "id": "distractor-14",
+            "role": "distractor",
+            "u": 0.13213855717221604,
+            "v": 0.11805378654709783,
+            "velocityX": 125.34488870261187,
+            "velocityY": -82.39331815220118,
+            "radius": 24
+          },
+          {
+            "id": "distractor-15",
+            "role": "distractor",
+            "u": 0.08058073209626053,
+            "v": 0.1182166100438917,
+            "velocityX": -149.91013190138136,
+            "velocityY": -5.19156559338742,
+            "radius": 24
+          },
+          {
+            "id": "distractor-16",
+            "role": "distractor",
+            "u": 0.7104892362429596,
+            "v": 0.3757381285216737,
+            "velocityX": -29.88473917524204,
+            "velocityY": -146.99286501197176,
+            "radius": 24
+          },
+          {
+            "id": "distractor-17",
+            "role": "distractor",
+            "u": 0.13224635978941532,
+            "v": 0.37112660047675794,
+            "velocityX": -80.44588676542097,
+            "velocityY": -126.60355169790881,
+            "radius": 24
+          },
+          {
+            "id": "distractor-18",
+            "role": "distractor",
+            "u": 0.28998763630851443,
+            "v": 0.8826625430764398,
+            "velocityX": -65.70352450670966,
+            "velocityY": 134.84452850374095,
+            "radius": 24
+          },
+          {
+            "id": "distractor-19",
+            "role": "distractor",
+            "u": 0.08007757449933492,
+            "v": 0.3733543178353769,
+            "velocityX": -104.95308644437195,
+            "velocityY": -107.16739077629998,
+            "radius": 24
+          },
+          {
+            "id": "distractor-20",
+            "role": "distractor",
+            "u": 0.6580866957948927,
+            "v": 0.11868187004176434,
+            "velocityX": -145.95698491850342,
+            "velocityY": -34.59130748468122,
+            "radius": 24
+          },
+          {
+            "id": "distractor-21",
+            "role": "distractor",
+            "u": 0.8146819170235711,
+            "v": 0.3731204489300338,
+            "velocityX": -67.15244181121415,
+            "velocityY": 134.1288543110374,
+            "radius": 24
+          },
+          {
+            "id": "distractor-22",
+            "role": "distractor",
+            "u": 0.44801600677235165,
+            "v": 0.37071549743520643,
+            "velocityX": 115.88593225894036,
+            "velocityY": 95.23891381403027,
+            "radius": 24
+          },
+          {
+            "id": "distractor-23",
+            "role": "distractor",
+            "u": 0.6047228243333451,
+            "v": 0.6239672779342316,
+            "velocityX": 120.12383293369297,
+            "velocityY": 89.83465234150026,
+            "radius": 24
+          },
+          {
+            "id": "distractor-24",
+            "role": "distractor",
+            "u": 0.3954936984000618,
+            "v": 0.12168929073115578,
+            "velocityX": -128.5472871061111,
+            "velocityY": 77.30197266343882,
+            "radius": 24
+          },
+          {
+            "id": "distractor-25",
+            "role": "distractor",
+            "u": 0.2894234708252856,
+            "v": 0.6295150938083922,
+            "velocityX": -77.09967132140804,
+            "velocityY": 128.66872456868006,
+            "radius": 24
+          },
+          {
+            "id": "distractor-26",
+            "role": "distractor",
+            "u": 0.5004071768428034,
+            "v": 0.1230664539663121,
+            "velocityX": -149.79713523019672,
+            "velocityY": 7.79860736453334,
+            "radius": 24
+          },
+          {
+            "id": "distractor-27",
+            "role": "distractor",
+            "u": 0.8677530227875446,
+            "v": 0.11949761280004167,
+            "velocityX": -149.3286349914442,
+            "velocityY": -14.175992790348975,
+            "radius": 24
+          },
+          {
+            "id": "distractor-28",
+            "role": "distractor",
+            "u": 0.6049389448208624,
+            "v": 0.11824496095970971,
+            "velocityX": 60.70046428300567,
+            "velocityY": -137.16943404354905,
+            "radius": 24
+          },
+          {
+            "id": "distractor-29",
+            "role": "distractor",
+            "u": 0.6571429689253188,
+            "v": 0.3762782017652838,
+            "velocityX": -2.3781522373136745,
+            "velocityY": 149.98114678830856,
+            "radius": 24
+          },
+          {
+            "id": "distractor-30",
+            "role": "distractor",
+            "u": 0.6051002798834816,
+            "v": 0.3719930292627153,
+            "velocityX": -116.74485167226966,
+            "velocityY": -94.18407300610733,
+            "radius": 24
+          },
+          {
+            "id": "distractor-31",
+            "role": "distractor",
+            "u": 0.3425594256259501,
+            "v": 0.8796906585729448,
+            "velocityX": -68.50957729310386,
+            "velocityY": -133.4407652073392,
+            "radius": 24
+          },
+          {
+            "id": "distractor-32",
+            "role": "distractor",
+            "u": 0.13242234318133664,
+            "v": 0.6255553234416099,
+            "velocityX": -59.063818255995706,
+            "velocityY": 137.88207052776193,
+            "radius": 24
+          },
+          {
+            "id": "distractor-33",
+            "role": "distractor",
+            "u": 0.18498322004014078,
+            "v": 0.37127713587940286,
+            "velocityX": 149.58980039497249,
+            "velocityY": 11.085649182266613,
+            "radius": 24
+          },
+          {
+            "id": "distractor-34",
+            "role": "distractor",
+            "u": 0.5524164143796353,
+            "v": 0.11731258217070717,
+            "velocityX": -66.80247970318679,
+            "velocityY": 134.3034947628144,
+            "radius": 24
+          },
+          {
+            "id": "distractor-35",
+            "role": "distractor",
+            "u": 0.18549467818975887,
+            "v": 0.6297754101866546,
+            "velocityX": -149.65111672567815,
+            "velocityY": -10.224639981801499,
+            "radius": 24
+          },
+          {
+            "id": "distractor-36",
+            "role": "distractor",
+            "u": 0.49941303267691506,
+            "v": 0.37485477429688524,
+            "velocityX": 43.043470226207596,
+            "velocityY": 143.6915434912075,
+            "radius": 24
+          },
+          {
+            "id": "distractor-37",
+            "role": "distractor",
+            "u": 0.5529378428482724,
+            "v": 0.6252880456482914,
+            "velocityX": -37.00217817893526,
+            "velocityY": -145.3645032668372,
+            "radius": 24
+          },
+          {
+            "id": "distractor-38",
+            "role": "distractor",
+            "u": 0.9194747063849011,
+            "v": 0.3758169321746876,
+            "velocityX": -148.4841268703483,
+            "velocityY": 21.27120277629615,
+            "radius": 24
+          },
+          {
+            "id": "distractor-39",
+            "role": "distractor",
+            "u": 0.8145554235246142,
+            "v": 0.6274532828076432,
+            "velocityX": 69.51380488817136,
+            "velocityY": 132.92039320574267,
+            "radius": 24
+          },
+          {
+            "id": "distractor-40",
+            "role": "distractor",
+            "u": 0.5522667867487625,
+            "v": 0.3740880755208976,
+            "velocityX": -149.3491693833443,
+            "velocityY": -13.957994286613488,
+            "radius": 24
+          },
+          {
+            "id": "distractor-41",
+            "role": "distractor",
+            "u": 0.23739853672957156,
+            "v": 0.11843129989312728,
+            "velocityX": 67.90467301988558,
+            "velocityY": -133.74959955851241,
+            "radius": 24
+          },
+          {
+            "id": "distractor-42",
+            "role": "distractor",
+            "u": 0.4469737449376022,
+            "v": 0.11806815593619831,
+            "velocityX": -70.19762344411997,
+            "velocityY": 132.5605282985759,
+            "radius": 24
+          },
+          {
+            "id": "distractor-43",
+            "role": "distractor",
+            "u": 0.7105025064906872,
+            "v": 0.624732300619168,
+            "velocityX": -101.31338460780549,
+            "velocityY": -110.61463781666005,
+            "radius": 24
+          },
+          {
+            "id": "distractor-44",
+            "role": "distractor",
+            "u": 0.39547560266301257,
+            "v": 0.3716404229180383,
+            "velocityX": -141.41032888305145,
+            "velocityY": 50.031179130490465,
+            "radius": 24
+          },
+          {
+            "id": "distractor-45",
+            "role": "distractor",
+            "u": 0.7627406198145164,
+            "v": 0.37157469533665183,
+            "velocityX": 92.94133570748119,
+            "velocityY": 117.73660483005818,
+            "radius": 24
+          },
+          {
+            "id": "distractor-46",
+            "role": "distractor",
+            "u": 0.08035670539939448,
+            "v": 0.6244395087637047,
+            "velocityX": -68.37724649041782,
+            "velocityY": -133.50862205261743,
+            "radius": 24
+          },
+          {
+            "id": "distractor-47",
+            "role": "distractor",
+            "u": 0.34280550936593074,
+            "v": 0.37554461960350943,
+            "velocityX": -139.10096570250067,
+            "velocityY": 56.133068156227914,
+            "radius": 24
+          },
+          {
+            "id": "distractor-48",
+            "role": "distractor",
+            "u": 0.8146365281687501,
+            "v": 0.12028113235894125,
+            "velocityX": 149.63836191060778,
+            "velocityY": -10.409641910746116,
+            "radius": 24
+          },
+          {
+            "id": "distractor-49",
+            "role": "distractor",
+            "u": 0.9202111659524962,
+            "v": 0.12196797292592236,
+            "velocityX": -48.93017681768921,
+            "velocityY": 141.79505561404343,
+            "radius": 24
+          },
+          {
+            "id": "distractor-50",
+            "role": "distractor",
+            "u": 0.18472121785230497,
+            "v": 0.8803360400529345,
+            "velocityX": -123.34782102602456,
+            "velocityY": -85.3540570103836,
+            "radius": 24
+          },
+          {
+            "id": "distractor-51",
+            "role": "distractor",
+            "u": 0.44733647499973067,
+            "v": 0.8824011672110647,
+            "velocityX": -106.25260754514579,
+            "velocityY": -105.87909798377216,
+            "radius": 24
+          },
+          {
+            "id": "distractor-52",
+            "role": "distractor",
+            "u": 0.07962778218254886,
+            "v": 0.8778785628380138,
+            "velocityX": 126.29953865297269,
+            "velocityY": -80.92234880455622,
+            "radius": 24
+          },
+          {
+            "id": "distractor-53",
+            "role": "distractor",
+            "u": 0.13242655086550204,
+            "v": 0.8804049347247929,
+            "velocityX": 122.77018240343088,
+            "velocityY": 86.1828423331948,
+            "radius": 24
+          },
+          {
+            "id": "distractor-54",
+            "role": "distractor",
+            "u": 0.49978233235942965,
+            "v": 0.6252346450874272,
+            "velocityX": 131.18983136708206,
+            "velocityY": -72.72707986628205,
+            "radius": 24
+          },
+          {
+            "id": "distractor-55",
+            "role": "distractor",
+            "u": 0.3419393190708669,
+            "v": 0.11993135013064601,
+            "velocityX": 11.986449008858838,
+            "velocityY": -149.52031647959427,
+            "radius": 24
+          },
+          {
+            "id": "distractor-56",
+            "role": "distractor",
+            "u": 0.23758626626201848,
+            "v": 0.3753142127384975,
+            "velocityX": -107.52019024807508,
+            "velocityY": 104.59162819756531,
+            "radius": 24
+          },
+          {
+            "id": "distractor-57",
+            "role": "distractor",
+            "u": 0.29019844619721613,
+            "v": 0.11698833311267662,
+            "velocityX": -115.5622445488273,
+            "velocityY": -95.63141552249989,
+            "radius": 24
+          },
+          {
+            "id": "distractor-58",
+            "role": "distractor",
+            "u": 0.23725513827357,
+            "v": 0.6246800614815826,
+            "velocityX": -136.79171016112136,
+            "velocityY": 61.54695793616256,
+            "radius": 24
+          },
+          {
+            "id": "distractor-59",
+            "role": "distractor",
+            "u": 0.44768544398494725,
+            "v": 0.6272819828711605,
+            "velocityX": -132.0432468473593,
+            "velocityY": 71.16586936170552,
+            "radius": 24
+          }
+        ]
+      },
+      "outcome": "wrong",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "dynamic-tracking-l5-t1",
+          "type": "prepared",
+          "atMs": 103228.5,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "dynamic-tracking-l5-t1",
+          "type": "started",
+          "atMs": 107812.60000002384,
+          "clock": "browser-performance",
+          "phase": "watching",
+          "plannedActivationAtMs": 111312.60000002384,
+          "phaseDeadlineAtMs": 109312.60000002384
+        },
+        {
+          "trialId": "dynamic-tracking-l5-t1",
+          "type": "phase-transition",
+          "atMs": 109315.60000002384,
+          "clock": "browser-performance",
+          "phase": "hidden",
+          "phaseDeadlineAtMs": 111315.60000002384
+        },
+        {
+          "trialId": "dynamic-tracking-l5-t1",
+          "type": "phase-transition",
+          "atMs": 111329.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "phaseDeadlineAtMs": 121329.80000001192
+        },
+        {
+          "trialId": "dynamic-tracking-l5-t1",
+          "type": "activated",
+          "atMs": 111329.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 111312.60000002384,
+          "deadlineAtMs": 121329.80000001192
+        },
+        {
+          "trialId": "dynamic-tracking-l5-t1",
+          "type": "action-registered",
+          "atMs": 115248.10000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 644,
+          "y": 222,
+          "hit": false,
+          "inputTrusted": true,
+          "objects": [
+            {
+              "id": "required-star",
+              "role": "required",
+              "x": 727.9183846865863,
+              "y": 405.9134881670634,
+              "radius": 24
+            },
+            {
+              "id": "distractor-1",
+              "role": "distractor",
+              "x": 613.5131399866968,
+              "y": 258.1929940773366,
+              "radius": 24
+            },
+            {
+              "id": "distractor-2",
+              "role": "distractor",
+              "x": 784.0924606144322,
+              "y": 267.0587797181288,
+              "radius": 24
+            },
+            {
+              "id": "distractor-3",
+              "role": "distractor",
+              "x": 399.62779292537016,
+              "y": 235.80220801713267,
+              "radius": 24
+            },
+            {
+              "id": "distractor-4",
+              "role": "distractor",
+              "x": 408.1956876467775,
+              "y": 240.22546274455544,
+              "radius": 24
+            },
+            {
+              "id": "distractor-5",
+              "role": "distractor",
+              "x": 436.90755594263555,
+              "y": 325.9622857074875,
+              "radius": 24
+            },
+            {
+              "id": "distractor-6",
+              "role": "distractor",
+              "x": 850.1025020042448,
+              "y": 268.18631001858034,
+              "radius": 24
+            },
+            {
+              "id": "distractor-7",
+              "role": "distractor",
+              "x": 1044.4295540924973,
+              "y": 221.5228997211832,
+              "radius": 24
+            },
+            {
+              "id": "distractor-8",
+              "role": "distractor",
+              "x": 712.9489086437507,
+              "y": 277.2898022256688,
+              "radius": 24
+            },
+            {
+              "id": "distractor-9",
+              "role": "distractor",
+              "x": 179.95081254229717,
+              "y": 307.1869437083533,
+              "radius": 24
+            },
+            {
+              "id": "distractor-10",
+              "role": "distractor",
+              "x": 1010.84446571435,
+              "y": 403.74670541667837,
+              "radius": 24
+            },
+            {
+              "id": "distractor-11",
+              "role": "distractor",
+              "x": 187.99989783219053,
+              "y": 267.1006529098755,
+              "radius": 24
+            },
+            {
+              "id": "distractor-12",
+              "role": "distractor",
+              "x": 194.09595825457836,
+              "y": 339.3052105615807,
+              "radius": 24
+            },
+            {
+              "id": "distractor-13",
+              "role": "distractor",
+              "x": 737.152905993808,
+              "y": 383.23466752152126,
+              "radius": 24
+            },
+            {
+              "id": "distractor-14",
+              "role": "distractor",
+              "x": 1153.232826866808,
+              "y": 382.9334992237059,
+              "radius": 24
+            },
+            {
+              "id": "distractor-15",
+              "role": "distractor",
+              "x": 1146.067527269102,
+              "y": 248.99346633901035,
+              "radius": 24
+            },
+            {
+              "id": "distractor-16",
+              "role": "distractor",
+              "x": 645.6189879821168,
+              "y": 352.9631793057292,
+              "radius": 24
+            },
+            {
+              "id": "distractor-17",
+              "role": "distractor",
+              "x": 571.8039607997212,
+              "y": 314.5480713344257,
+              "radius": 24
+            },
+            {
+              "id": "distractor-18",
+              "role": "distractor",
+              "x": 285.8323790767206,
+              "y": 243.24082711406436,
+              "radius": 24
+            },
+            {
+              "id": "distractor-19",
+              "role": "distractor",
+              "x": 812.3519459668712,
+              "y": 260.50861079898266,
+              "radius": 24
+            },
+            {
+              "id": "distractor-20",
+              "role": "distractor",
+              "x": 471.0222354628422,
+              "y": 350.5173457477598,
+              "radius": 24
+            },
+            {
+              "id": "distractor-21",
+              "role": "distractor",
+              "x": 485.00240214506994,
+              "y": 315.3897551292132,
+              "radius": 24
+            },
+            {
+              "id": "distractor-22",
+              "role": "distractor",
+              "x": 898.9482551171595,
+              "y": 217.13790595645798,
+              "radius": 24
+            },
+            {
+              "id": "distractor-23",
+              "role": "distractor",
+              "x": 692.2391226168461,
+              "y": 233.9656387453092,
+              "radius": 24
+            },
+            {
+              "id": "distractor-24",
+              "role": "distractor",
+              "x": 635.1513984662199,
+              "y": 407.22762609593906,
+              "radius": 24
+            },
+            {
+              "id": "distractor-25",
+              "role": "distractor",
+              "x": 371.19916572766033,
+              "y": 293.9410457679485,
+              "radius": 24
+            },
+            {
+              "id": "distractor-26",
+              "role": "distractor",
+              "x": 675.8613752938736,
+              "y": 278.76862691883514,
+              "radius": 24
+            },
+            {
+              "id": "distractor-27",
+              "role": "distractor",
+              "x": 261.6851860024085,
+              "y": 315.48717209502973,
+              "radius": 24
+            },
+            {
+              "id": "distractor-28",
+              "role": "distractor",
+              "x": 1133.8399575139874,
+              "y": 363.69195372144077,
+              "radius": 24
+            },
+            {
+              "id": "distractor-29",
+              "role": "distractor",
+              "x": 790.5030882979604,
+              "y": 233.24414177166705,
+              "radius": 24
+            },
+            {
+              "id": "distractor-30",
+              "role": "distractor",
+              "x": 313.0542316994288,
+              "y": 356.716638244666,
+              "radius": 24
+            },
+            {
+              "id": "distractor-31",
+              "role": "distractor",
+              "x": 247.92152411306142,
+              "y": 242.31367032451806,
+              "radius": 24
+            },
+            {
+              "id": "distractor-32",
+              "role": "distractor",
+              "x": 412.62084096572175,
+              "y": 226.39347631795658,
+              "radius": 24
+            },
+            {
+              "id": "distractor-33",
+              "role": "distractor",
+              "x": 942.4137991583048,
+              "y": 363.2764113775588,
+              "radius": 24
+            },
+            {
+              "id": "distractor-34",
+              "role": "distractor",
+              "x": 194.39171344338683,
+              "y": 375.9967198057823,
+              "radius": 24
+            },
+            {
+              "id": "distractor-35",
+              "role": "distractor",
+              "x": 1026.8478281976295,
+              "y": 267.38033868048535,
+              "radius": 24
+            },
+            {
+              "id": "distractor-36",
+              "role": "distractor",
+              "x": 951.8934933997575,
+              "y": 243.8666729912802,
+              "radius": 24
+            },
+            {
+              "id": "distractor-37",
+              "role": "distractor",
+              "x": 416.55481245489545,
+              "y": 392.5380569936816,
+              "radius": 24
+            },
+            {
+              "id": "distractor-38",
+              "role": "distractor",
+              "x": 197.58100360615526,
+              "y": 377.8902741705756,
+              "radius": 24
+            },
+            {
+              "id": "distractor-39",
+              "role": "distractor",
+              "x": 833.957140253483,
+              "y": 262.8267218792507,
+              "radius": 24
+            },
+            {
+              "id": "distractor-40",
+              "role": "distractor",
+              "x": 614.5514813647401,
+              "y": 252.25535224205737,
+              "radius": 24
+            },
+            {
+              "id": "distractor-41",
+              "role": "distractor",
+              "x": 843.8167603030201,
+              "y": 389.1652270568177,
+              "radius": 24
+            },
+            {
+              "id": "distractor-42",
+              "role": "distractor",
+              "x": 143.73778227851471,
+              "y": 388.77369809937886,
+              "radius": 24
+            },
+            {
+              "id": "distractor-43",
+              "role": "distractor",
+              "x": 114.52613100525059,
+              "y": 295.7100772640629,
+              "radius": 24
+            },
+            {
+              "id": "distractor-44",
+              "role": "distractor",
+              "x": 730.8147766326811,
+              "y": 264.94381477092713,
+              "radius": 24
+            },
+            {
+              "id": "distractor-45",
+              "role": "distractor",
+              "x": 717.6906853943942,
+              "y": 380.3516014853674,
+              "radius": 24
+            },
+            {
+              "id": "distractor-46",
+              "role": "distractor",
+              "x": 540.0802196429786,
+              "y": 304.58899815142036,
+              "radius": 24
+            },
+            {
+              "id": "distractor-47",
+              "role": "distractor",
+              "x": 772.528671009833,
+              "y": 311.259226219682,
+              "radius": 24
+            },
+            {
+              "id": "distractor-48",
+              "role": "distractor",
+              "x": 238.10032152101303,
+              "y": 287.29285839648895,
+              "radius": 24
+            },
+            {
+              "id": "distractor-49",
+              "role": "distractor",
+              "x": 738.4757538069625,
+              "y": 319.1666145337067,
+              "radius": 24
+            },
+            {
+              "id": "distractor-50",
+              "role": "distractor",
+              "x": 832.1344016801288,
+              "y": 272.6087692078971,
+              "radius": 24
+            },
+            {
+              "id": "distractor-51",
+              "role": "distractor",
+              "x": 411.41908435223263,
+              "y": 393.2770494067397,
+              "radius": 24
+            },
+            {
+              "id": "distractor-52",
+              "role": "distractor",
+              "x": 1101.6240801342683,
+              "y": 240.25151232947843,
+              "radius": 24
+            },
+            {
+              "id": "distractor-53",
+              "role": "distractor",
+              "x": 1134.4105751283414,
+              "y": 268.8705183718698,
+              "radius": 24
+            },
+            {
+              "id": "distractor-54",
+              "role": "distractor",
+              "x": 727.2813612922191,
+              "y": 240.4554182345828,
+              "radius": 24
+            },
+            {
+              "id": "distractor-55",
+              "role": "distractor",
+              "x": 544.913400326599,
+              "y": 272.26507354759315,
+              "radius": 24
+            },
+            {
+              "id": "distractor-56",
+              "role": "distractor",
+              "x": 655.3449289086257,
+              "y": 283.51709094571333,
+              "radius": 24
+            },
+            {
+              "id": "distractor-57",
+              "role": "distractor",
+              "x": 656.3212064943177,
+              "y": 284.24378649571975,
+              "radius": 24
+            },
+            {
+              "id": "distractor-58",
+              "role": "distractor",
+              "x": 873.3635163131667,
+              "y": 406.1950193871203,
+              "radius": 24
+            },
+            {
+              "id": "distractor-59",
+              "role": "distractor",
+              "x": 602.7952355583693,
+              "y": 334.0439385062177,
+              "radius": 24
+            }
+          ],
+          "requiredTargetId": "required-star",
+          "clickedObjectId": null
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 4584.100000023842,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158351999.1,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    }
+  ],
+  "summary": {
+    "category": "dynamic-tracking",
+    "total": 5,
+    "correct": 0,
+    "completionRate": 0,
+    "medianReactionLatencyMs": null,
+    "p95": {
+      "value": null,
+      "status": "insufficient-samples"
+    },
+    "failures": {
+      "premature": 0,
+      "wrong": 5,
+      "expired": 0
+    },
+    "byLevel": [
+      {
+        "level": 1,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": 1
+      },
+      {
+        "level": 2,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": 5
+      },
+      {
+        "level": 3,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": 15
+      },
+      {
+        "level": 4,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": 30
+      },
+      {
+        "level": 5,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": 60
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@ ReactBench is a local benchmark for computer-use agents. It runs timed games in 
 
 ## Results and leaderboard
 
-The original published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.158.0, and Playwright MCP 0.0.86**. It recorded all 90 trials in the legacy profile on 2026-11-30. On the current 30-trial profile, GPT-6 Luna passed **10/30 (33.3%)**, GPT-6.2 Sol **21/30 (70.0%)**, and GPT-6.2 Astra **12/30 (40.0%)**. See the [standard-profile scores and trial evidence](docs/leaderboard/standard-30-three-models/README.md).
+The original published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.158.0, and Playwright MCP 0.0.86**. It recorded all 90 trials in the legacy profile on 2026-11-30. On the current 30-trial profile, GPT-6.2 Sol passed **21/30 (70.0%)**, GPT-6.1 Sol and GPT-6.1 Terra each passed **13/30 (43.3%)**, GPT-6.2 Astra passed **12/30 (40.0%)**, and GPT-6 Luna passed **10/30 (33.3%)**. See the [five-model scores and trial evidence](docs/leaderboard/standard-30-five-models/README.md).
 
 The legacy profile results were:
 
@@ -17,7 +17,7 @@ The legacy profile results were:
 | Multi-Step Reaction | 4 / 15 |
 | Temporal Decision-Making | 0 / 15 |
 
-Read the [category leaderboard](docs/leaderboard/leaderboard.md), [downloadable scored results](docs/leaderboard/README.md), and [evaluation notes](docs/evaluations/codex-cli-2026-11-30.md). For the visual leaderboard, open `docs/leaderboard/leaderboard.html` from your checkout in a browser; it works offline.
+Read the [current five-model score and evidence](docs/leaderboard/standard-30-five-models/README.md), the [per-game leaderboard](docs/leaderboard/standard-30-five-models/leaderboard.md), the [original 90-trial archive](docs/leaderboard/leaderboard.md), and the [evaluation notes](docs/evaluations/codex-cli-2026-11-30.md). The generated HTML leaderboards work offline when opened from your checkout.
 
 Each profile's leaderboard shows per-game results, full setup, and timing sample counts. These are single runs, not a calibrated good/bad threshold or a reliable model ranking.
 

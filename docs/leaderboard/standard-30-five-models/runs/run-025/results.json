@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 2,
+  "status": "complete",
+  "plannedTrials": 5,
+  "runId": "16dcc69b-a3b8-4360-8f06-ae6dec447f4a",
+  "createdAt": "2026-12-01T20:56:31.560Z",
+  "category": "inhibitory-control",
+  "benchmark": {
+    "name": "reactbench",
+    "version": "0.1.0",
+    "playwrightVersion": "1.60.0",
+    "gitCommit": "5fd85196c21951818dc5da2561fbd1d3c8adeeae",
+    "trackedChanges": false
+  },
+  "dataOrigin": "genuine",
+  "comparisonClass": "visual",
+  "agent": {
+    "name": "Codex CLI",
+    "model": "gpt-6.1-sol",
+    "access": "visual",
+    "dataOrigin": "genuine",
+    "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+    "client": "Codex CLI 0.172.0",
+    "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+  },
+  "config": {
+    "category": "inhibitory-control",
+    "seed": "reactbench-v1",
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trialsPerLevel": 1,
+    "conditionSampling": "balanced",
+    "initialDelayMs": [
+      1000,
+      4000
+    ],
+    "responseWindowsMs": [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  "environment": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "deviceScaleFactor": 1,
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "browserVersion": null,
+    "headless": null,
+    "actionInterface": "external-browser-tools",
+    "nodeVersion": "v20.20.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "cpu": "Apple M4 Pro",
+    "cpuCount": 14,
+    "memoryBytes": 25769803776,
+    "targetRadiusPx": 42,
+    "acquisitionObjectSizePx": 26,
+    "movementSpeedPxPerSecond": null
+  },
+  "trials": [
+    {
+      "id": "inhibitory-control-c5eaff9c61c00aaa08832ef8",
+      "scenario": {
+        "id": "inhibitory-control-c5eaff9c61c00aaa08832ef8",
+        "category": "inhibitory-control",
+        "seed": "reactbench-v1/inhibitory-control/4/1/no-go",
+        "level": 4,
+        "repetition": 1,
+        "initialDelayMs": 1795,
+        "responseWindowMs": 2000,
+        "target": {
+          "u": 0.3389565816149116,
+          "v": 0.42563501577824353,
+          "radius": 42
+        },
+        "condition": "no-go"
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "conditionOutcome": "withheld",
+      "events": [
+        {
+          "trialId": "inhibitory-control-c5eaff9c61c00aaa08832ef8",
+          "type": "prepared",
+          "atMs": 87.40000003576279,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "inhibitory-control-c5eaff9c61c00aaa08832ef8",
+          "type": "started",
+          "atMs": 12018.200000047684,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 13813.200000047684
+        },
+        {
+          "trialId": "inhibitory-control-c5eaff9c61c00aaa08832ef8",
+          "type": "activated",
+          "atMs": 13817.300000011921,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 13813.200000047684,
+          "deadlineAtMs": 15817.300000011921
+        },
+        {
+          "trialId": "inhibitory-control-c5eaff9c61c00aaa08832ef8",
+          "type": "expired",
+          "atMs": 15818,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 15817.300000011921
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 11930.800000011921,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158482310,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "inhibitory-control-a57c2f461396e8b408014297",
+      "scenario": {
+        "id": "inhibitory-control-a57c2f461396e8b408014297",
+        "category": "inhibitory-control",
+        "seed": "reactbench-v1/inhibitory-control/2/1/delayed-stop",
+        "level": 2,
+        "repetition": 1,
+        "initialDelayMs": 1960,
+        "responseWindowMs": 4000,
+        "target": {
+          "u": 0.5154503385070711,
+          "v": 0.2580097661819309,
+          "radius": 42
+        },
+        "condition": "delayed-stop",
+        "nominalStopDelayMs": 250,
+        "plannedStopDelayMs": 274.53064473811537
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "conditionOutcome": "stop-withheld",
+      "events": [
+        {
+          "trialId": "inhibitory-control-a57c2f461396e8b408014297",
+          "type": "prepared",
+          "atMs": 27198.600000023842,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "inhibitory-control-a57c2f461396e8b408014297",
+          "type": "started",
+          "atMs": 33892.10000002384,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 35852.10000002384
+        },
+        {
+          "trialId": "inhibitory-control-a57c2f461396e8b408014297",
+          "type": "activated",
+          "atMs": 35852.200000047684,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 35852.10000002384,
+          "deadlineAtMs": 39852.200000047684,
+          "plannedStopAtMs": 36126.7306447858
+        },
+        {
+          "trialId": "inhibitory-control-a57c2f461396e8b408014297",
+          "type": "stop-signal",
+          "atMs": 36132.200000047684,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedStopAtMs": 36126.7306447858
+        },
+        {
+          "trialId": "inhibitory-control-a57c2f461396e8b408014297",
+          "type": "expired",
+          "atMs": 39853.40000003576,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 39852.200000047684
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 6693.5,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158482310,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "inhibitory-control-e701f4e4556285bc100b660e",
+      "scenario": {
+        "id": "inhibitory-control-e701f4e4556285bc100b660e",
+        "category": "inhibitory-control",
+        "seed": "reactbench-v1/inhibitory-control/3/1/go",
+        "level": 3,
+        "repetition": 1,
+        "initialDelayMs": 3359,
+        "responseWindowMs": 3000,
+        "target": {
+          "u": 0.443545023072511,
+          "v": 0.3371025723870844,
+          "radius": 42
+        },
+        "condition": "go"
+      },
+      "outcome": "expired",
+      "reactionLatencyMs": null,
+      "conditionOutcome": "go-omission",
+      "events": [
+        {
+          "trialId": "inhibitory-control-e701f4e4556285bc100b660e",
+          "type": "prepared",
+          "atMs": 51641.200000047684,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "inhibitory-control-e701f4e4556285bc100b660e",
+          "type": "started",
+          "atMs": 58282.200000047684,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 61641.200000047684
+        },
+        {
+          "trialId": "inhibitory-control-e701f4e4556285bc100b660e",
+          "type": "activated",
+          "atMs": 61648.30000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 61641.200000047684,
+          "deadlineAtMs": 64648.30000001192
+        },
+        {
+          "trialId": "inhibitory-control-e701f4e4556285bc100b660e",
+          "type": "expired",
+          "atMs": 64649.40000003576,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 64648.30000001192
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 6641,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158482310,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "inhibitory-control-c8dac5641aa5b5ee5740067b",
+      "scenario": {
+        "id": "inhibitory-control-c8dac5641aa5b5ee5740067b",
+        "category": "inhibitory-control",
+        "seed": "reactbench-v1/inhibitory-control/1/1/no-go",
+        "level": 1,
+        "repetition": 1,
+        "initialDelayMs": 2281,
+        "responseWindowMs": 5000,
+        "target": {
+          "u": 0.6554402717389166,
+          "v": 0.34176511261612175,
+          "radius": 42
+        },
+        "condition": "no-go"
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "conditionOutcome": "withheld",
+      "events": [
+        {
+          "trialId": "inhibitory-control-c8dac5641aa5b5ee5740067b",
+          "type": "prepared",
+          "atMs": 77620.5,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "inhibitory-control-c8dac5641aa5b5ee5740067b",
+          "type": "started",
+          "atMs": 85362.30000001192,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 87643.30000001192
+        },
+        {
+          "trialId": "inhibitory-control-c8dac5641aa5b5ee5740067b",
+          "type": "activated",
+          "atMs": 87644.60000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 87643.30000001192,
+          "deadlineAtMs": 92644.60000002384
+        },
+        {
+          "trialId": "inhibitory-control-c8dac5641aa5b5ee5740067b",
+          "type": "expired",
+          "atMs": 92646.60000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 92644.60000002384
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 7741.800000011921,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158482310,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "inhibitory-control-9d524aaf1072bef27117ceda",
+      "scenario": {
+        "id": "inhibitory-control-9d524aaf1072bef27117ceda",
+        "category": "inhibitory-control",
+        "seed": "reactbench-v1/inhibitory-control/5/1/delayed-stop",
+        "level": 5,
+        "repetition": 1,
+        "initialDelayMs": 1862,
+        "responseWindowMs": 1000,
+        "target": {
+          "u": 0.5679328528232872,
+          "v": 0.7271783412434161,
+          "radius": 42
+        },
+        "condition": "delayed-stop",
+        "nominalStopDelayMs": 700,
+        "plannedStopDelayMs": 593.6127908155322
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "conditionOutcome": "stop-withheld",
+      "events": [
+        {
+          "trialId": "inhibitory-control-9d524aaf1072bef27117ceda",
+          "type": "prepared",
+          "atMs": 102203.60000002384,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "inhibitory-control-9d524aaf1072bef27117ceda",
+          "type": "started",
+          "atMs": 106362.30000001192,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 108224.30000001192
+        },
+        {
+          "trialId": "inhibitory-control-9d524aaf1072bef27117ceda",
+          "type": "activated",
+          "atMs": 108226.5,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 108224.30000001192,
+          "deadlineAtMs": 109226.5,
+          "plannedStopAtMs": 108820.11279081553
+        },
+        {
+          "trialId": "inhibitory-control-9d524aaf1072bef27117ceda",
+          "type": "stop-signal",
+          "atMs": 108825.90000003576,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedStopAtMs": 108820.11279081553
+        },
+        {
+          "trialId": "inhibitory-control-9d524aaf1072bef27117ceda",
+          "type": "expired",
+          "atMs": 109239.30000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 109226.5
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 4158.699999988079,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158482310,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    }
+  ],
+  "summary": {
+    "category": "inhibitory-control",
+    "total": 5,
+    "correct": 4,
+    "completionRate": 0.8,
+    "medianReactionLatencyMs": null,
+    "p95": {
+      "value": null,
+      "status": "insufficient-samples"
+    },
+    "failures": {
+      "premature": 0,
+      "wrong": 0,
+      "expired": 1
+    },
+    "byLevel": [
+      {
+        "level": 1,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 2,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 3,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 4,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 5,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      }
+    ],
+    "inhibitoryControl": {
+      "byCondition": [
+        {
+          "condition": "go",
+          "total": 1,
+          "correct": 0,
+          "medianReactionLatencyMs": null
+        },
+        {
+          "condition": "no-go",
+          "total": 2,
+          "correct": 2,
+          "medianReactionLatencyMs": null
+        },
+        {
+          "condition": "delayed-stop",
+          "total": 2,
+          "correct": 2,
+          "medianReactionLatencyMs": null
+        }
+      ],
+      "byLevel": [
+        {
+          "level": 1,
+          "byCondition": [
+            {
+              "condition": "go",
+              "total": 0,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "no-go",
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "delayed-stop",
+              "total": 0,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "byCondition": [
+            {
+              "condition": "go",
+              "total": 0,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "no-go",
+              "total": 0,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "delayed-stop",
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": null
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "byCondition": [
+            {
+              "condition": "go",
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "no-go",
+              "total": 0,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "delayed-stop",
+              "total": 0,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "byCondition": [
+            {
+              "condition": "go",
+              "total": 0,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "no-go",
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "delayed-stop",
+              "total": 0,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "byCondition": [
+            {
+              "condition": "go",
+              "total": 0,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "no-go",
+              "total": 0,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "delayed-stop",
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": null
+            }
+          ]
+        }
+      ],
+      "outcomes": {
+        "go-response": 0,
+        "go-omission": 1,
+        "go-wrong-click": 0,
+        "go-premature-click": 0,
+        "forbidden-click": 0,
+        "withheld": 2,
+        "pre-stop-click": 0,
+        "post-stop-click": 0,
+        "stop-withheld": 2
+      }
+    }
+  }
+}
