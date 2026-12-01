@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 2,
+  "status": "complete",
+  "plannedTrials": 5,
+  "runId": "68e3c90b-838f-43ed-b78e-d02f4b53cfc4",
+  "createdAt": "2026-12-01T00:55:34.461Z",
+  "category": "temporal-decision-making",
+  "benchmark": {
+    "name": "reactbench",
+    "version": "0.1.0",
+    "playwrightVersion": "1.60.0",
+    "gitCommit": "f6d4f73a7178cd2eea9354029afa1ef4cc918a83",
+    "trackedChanges": false
+  },
+  "dataOrigin": "genuine",
+  "comparisonClass": "visual",
+  "agent": {
+    "name": "Codex CLI",
+    "model": "gpt-6.2-astra",
+    "access": "visual",
+    "dataOrigin": "genuine",
+    "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+    "client": "Codex CLI 0.172.0",
+    "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+  },
+  "config": {
+    "category": "temporal-decision-making",
+    "seed": "reactbench-v1",
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trialsPerLevel": 1,
+    "initialDelayMs": [
+      1000,
+      4000
+    ],
+    "lateResponseMs": 2000
+  },
+  "environment": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "deviceScaleFactor": 1,
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "browserVersion": null,
+    "headless": null,
+    "actionInterface": "external-browser-tools",
+    "nodeVersion": "v20.20.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "cpu": "Apple M4 Pro",
+    "cpuCount": 14,
+    "memoryBytes": 25769803776,
+    "targetRadiusPx": 0,
+    "acquisitionObjectSizePx": 26,
+    "movementSpeedPxPerSecond": null
+  },
+  "trials": [
+    {
+      "id": "temporal-decision-making-l4-t1",
+      "scenario": {
+        "id": "temporal-decision-making-l4-t1",
+        "category": "temporal-decision-making",
+        "seed": "reactbench-v1/temporal-decision-making/4/1",
+        "level": 4,
+        "repetition": 1,
+        "initialDelayMs": 3286,
+        "activationWindowMs": 1000,
+        "lateResponseMs": 2000
+      },
+      "outcome": "wrong",
+      "reactionLatencyMs": null,
+      "temporalDecision": {
+        "outcome": "late",
+        "signedCenterErrorMs": 2451,
+        "absoluteCenterErrorMs": 2451,
+        "centerSource": "actual-window"
+      },
+      "events": [
+        {
+          "trialId": "temporal-decision-making-l4-t1",
+          "type": "prepared",
+          "atMs": 103.5,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "temporal-decision-making-l4-t1",
+          "type": "started",
+          "atMs": 10869.5,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 14155.5
+        },
+        {
+          "trialId": "temporal-decision-making-l4-t1",
+          "type": "activated",
+          "atMs": 14169.300000011921,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 14155.5,
+          "deadlineAtMs": 15169.300000011921,
+          "windowCenterAtMs": 14669.300000011921
+        },
+        {
+          "trialId": "temporal-decision-making-l4-t1",
+          "type": "phase-transition",
+          "atMs": 15169.600000023842,
+          "clock": "browser-performance",
+          "phase": "late",
+          "phaseDeadlineAtMs": 17169.30000001192
+        },
+        {
+          "trialId": "temporal-decision-making-l4-t1",
+          "type": "action-registered",
+          "atMs": 17120.30000001192,
+          "clock": "browser-performance",
+          "phase": "late",
+          "x": 507,
+          "y": 276,
+          "hit": true,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 10766,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796086420692.1,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "activation-window-center-to-input-handler"
+      }
+    },
+    {
+      "id": "temporal-decision-making-l2-t1",
+      "scenario": {
+        "id": "temporal-decision-making-l2-t1",
+        "category": "temporal-decision-making",
+        "seed": "reactbench-v1/temporal-decision-making/2/1",
+        "level": 2,
+        "repetition": 1,
+        "initialDelayMs": 3864,
+        "activationWindowMs": 3000,
+        "lateResponseMs": 2000
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "temporalDecision": {
+        "outcome": "valid",
+        "signedCenterErrorMs": 1390.5999999642372,
+        "absoluteCenterErrorMs": 1390.5999999642372,
+        "centerSource": "actual-window"
+      },
+      "events": [
+        {
+          "trialId": "temporal-decision-making-l2-t1",
+          "type": "prepared",
+          "atMs": 29061.5,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "temporal-decision-making-l2-t1",
+          "type": "started",
+          "atMs": 36045.60000002384,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 39909.60000002384
+        },
+        {
+          "trialId": "temporal-decision-making-l2-t1",
+          "type": "activated",
+          "atMs": 39912.200000047684,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 39909.60000002384,
+          "deadlineAtMs": 42912.200000047684,
+          "windowCenterAtMs": 41412.200000047684
+        },
+        {
+          "trialId": "temporal-decision-making-l2-t1",
+          "type": "action-registered",
+          "atMs": 42802.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 671,
+          "y": 276,
+          "hit": true,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 6984.100000023842,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796086420692.1,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "activation-window-center-to-input-handler"
+      }
+    },
+    {
+      "id": "temporal-decision-making-l3-t1",
+      "scenario": {
+        "id": "temporal-decision-making-l3-t1",
+        "category": "temporal-decision-making",
+        "seed": "reactbench-v1/temporal-decision-making/3/1",
+        "level": 3,
+        "repetition": 1,
+        "initialDelayMs": 1116,
+        "activationWindowMs": 2000,
+        "lateResponseMs": 2000
+      },
+      "outcome": "wrong",
+      "reactionLatencyMs": null,
+      "temporalDecision": {
+        "outcome": "late",
+        "signedCenterErrorMs": 1369.3999999761581,
+        "absoluteCenterErrorMs": 1369.3999999761581,
+        "centerSource": "actual-window"
+      },
+      "events": [
+        {
+          "trialId": "temporal-decision-making-l3-t1",
+          "type": "prepared",
+          "atMs": 57653,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "temporal-decision-making-l3-t1",
+          "type": "started",
+          "atMs": 68017.20000004768,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 69133.20000004768
+        },
+        {
+          "trialId": "temporal-decision-making-l3-t1",
+          "type": "activated",
+          "atMs": 69137.10000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 69133.20000004768,
+          "deadlineAtMs": 71137.10000002384,
+          "windowCenterAtMs": 70137.10000002384
+        },
+        {
+          "trialId": "temporal-decision-making-l3-t1",
+          "type": "phase-transition",
+          "atMs": 71153,
+          "clock": "browser-performance",
+          "phase": "late",
+          "phaseDeadlineAtMs": 73137.10000002384
+        },
+        {
+          "trialId": "temporal-decision-making-l3-t1",
+          "type": "action-registered",
+          "atMs": 71506.5,
+          "clock": "browser-performance",
+          "phase": "late",
+          "x": 330,
+          "y": 276,
+          "hit": true,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 10364.200000047684,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796086420692.1,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "activation-window-center-to-input-handler"
+      }
+    },
+    {
+      "id": "temporal-decision-making-l1-t1",
+      "scenario": {
+        "id": "temporal-decision-making-l1-t1",
+        "category": "temporal-decision-making",
+        "seed": "reactbench-v1/temporal-decision-making/1/1",
+        "level": 1,
+        "repetition": 1,
+        "initialDelayMs": 2566,
+        "activationWindowMs": 4000,
+        "lateResponseMs": 2000
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "temporalDecision": {
+        "outcome": "valid",
+        "signedCenterErrorMs": -769.3999999761581,
+        "absoluteCenterErrorMs": 769.3999999761581,
+        "centerSource": "actual-window"
+      },
+      "events": [
+        {
+          "trialId": "temporal-decision-making-l1-t1",
+          "type": "prepared",
+          "atMs": 84069.20000004768,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "temporal-decision-making-l1-t1",
+          "type": "started",
+          "atMs": 88363.20000004768,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 90929.20000004768
+        },
+        {
+          "trialId": "temporal-decision-making-l1-t1",
+          "type": "activated",
+          "atMs": 90932,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 90929.20000004768,
+          "deadlineAtMs": 94932,
+          "windowCenterAtMs": 92932
+        },
+        {
+          "trialId": "temporal-decision-making-l1-t1",
+          "type": "action-registered",
+          "atMs": 92162.60000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 587,
+          "y": 276,
+          "hit": true,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 4294,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796086420692.1,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "activation-window-center-to-input-handler"
+      }
+    },
+    {
+      "id": "temporal-decision-making-l5-t1",
+      "scenario": {
+        "id": "temporal-decision-making-l5-t1",
+        "category": "temporal-decision-making",
+        "seed": "reactbench-v1/temporal-decision-making/5/1",
+        "level": 5,
+        "repetition": 1,
+        "initialDelayMs": 2446,
+        "activationWindowMs": 500,
+        "lateResponseMs": 2000
+      },
+      "outcome": "wrong",
+      "reactionLatencyMs": null,
+      "temporalDecision": {
+        "outcome": "late",
+        "signedCenterErrorMs": 1860.800000011921,
+        "absoluteCenterErrorMs": 1860.800000011921,
+        "centerSource": "actual-window"
+      },
+      "events": [
+        {
+          "trialId": "temporal-decision-making-l5-t1",
+          "type": "prepared",
+          "atMs": 103363,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "temporal-decision-making-l5-t1",
+          "type": "started",
+          "atMs": 109190.70000004768,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 111636.70000004768
+        },
+        {
+          "trialId": "temporal-decision-making-l5-t1",
+          "type": "activated",
+          "atMs": 111645.40000003576,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 111636.70000004768,
+          "deadlineAtMs": 112145.40000003576,
+          "windowCenterAtMs": 111895.40000003576
+        },
+        {
+          "trialId": "temporal-decision-making-l5-t1",
+          "type": "phase-transition",
+          "atMs": 112152.40000003576,
+          "clock": "browser-performance",
+          "phase": "late",
+          "phaseDeadlineAtMs": 114145.40000003576
+        },
+        {
+          "trialId": "temporal-decision-making-l5-t1",
+          "type": "action-registered",
+          "atMs": 113756.20000004768,
+          "clock": "browser-performance",
+          "phase": "late",
+          "x": 391,
+          "y": 276,
+          "hit": true,
+          "inputTrusted": true
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 5827.700000047684,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796086420692.1,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "activation-window-center-to-input-handler"
+      }
+    }
+  ],
+  "summary": {
+    "category": "temporal-decision-making",
+    "total": 5,
+    "correct": 2,
+    "completionRate": 0.4,
+    "medianReactionLatencyMs": null,
+    "p95": {
+      "value": null,
+      "status": "insufficient-samples"
+    },
+    "failures": {
+      "premature": 0,
+      "wrong": 3,
+      "expired": 0
+    },
+    "byLevel": [
+      {
+        "level": 1,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 2,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 3,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 4,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 5,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      }
+    ],
+    "temporalDecision": {
+      "outcomes": {
+        "early": 0,
+        "valid": 2,
+        "late": 3,
+        "omitted": 0
+      },
+      "medianSignedCenterErrorMs": 1390.5999999642372,
+      "medianAbsoluteCenterErrorMs": 1390.5999999642372,
+      "byLevel": [
+        {
+          "level": 1,
+          "total": 1,
+          "outcomes": {
+            "early": 0,
+            "valid": 1,
+            "late": 0,
+            "omitted": 0
+          },
+          "medianSignedCenterErrorMs": -769.3999999761581,
+          "medianAbsoluteCenterErrorMs": 769.3999999761581
+        },
+        {
+          "level": 2,
+          "total": 1,
+          "outcomes": {
+            "early": 0,
+            "valid": 1,
+            "late": 0,
+            "omitted": 0
+          },
+          "medianSignedCenterErrorMs": 1390.5999999642372,
+          "medianAbsoluteCenterErrorMs": 1390.5999999642372
+        },
+        {
+          "level": 3,
+          "total": 1,
+          "outcomes": {
+            "early": 0,
+            "valid": 0,
+            "late": 1,
+            "omitted": 0
+          },
+          "medianSignedCenterErrorMs": 1369.3999999761581,
+          "medianAbsoluteCenterErrorMs": 1369.3999999761581
+        },
+        {
+          "level": 4,
+          "total": 1,
+          "outcomes": {
+            "early": 0,
+            "valid": 0,
+            "late": 1,
+            "omitted": 0
+          },
+          "medianSignedCenterErrorMs": 2451,
+          "medianAbsoluteCenterErrorMs": 2451
+        },
+        {
+          "level": 5,
+          "total": 1,
+          "outcomes": {
+            "early": 0,
+            "valid": 0,
+            "late": 1,
+            "omitted": 0
+          },
+          "medianSignedCenterErrorMs": 1860.800000011921,
+          "medianAbsoluteCenterErrorMs": 1860.800000011921
+        }
+      ]
+    }
+  }
+}

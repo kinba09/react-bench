@@ -1,0 +1,1349 @@
+{
+  "schemaVersion": 2,
+  "status": "complete",
+  "plannedTrials": 5,
+  "runId": "9b39f87e-4a5c-44e2-b478-2a2cdbf4f3b0",
+  "createdAt": "2026-11-30T22:23:51.488Z",
+  "category": "multi-step-reaction",
+  "benchmark": {
+    "name": "reactbench",
+    "version": "0.1.0",
+    "playwrightVersion": "1.60.0",
+    "gitCommit": "041bbed249ac98c53b58ed67b6a4ad27fbeca2f8",
+    "trackedChanges": false
+  },
+  "dataOrigin": "genuine",
+  "comparisonClass": "visual",
+  "agent": {
+    "name": "Codex CLI",
+    "model": "gpt-6.2-sol",
+    "access": "visual",
+    "dataOrigin": "genuine",
+    "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+    "client": "Codex CLI 0.172.0",
+    "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+  },
+  "config": {
+    "category": "multi-step-reaction",
+    "seed": "reactbench-v1",
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trialsPerLevel": 1,
+    "initialDelayMs": [
+      1000,
+      4000
+    ]
+  },
+  "environment": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "deviceScaleFactor": 1,
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "browserVersion": null,
+    "headless": null,
+    "actionInterface": "external-browser-tools",
+    "nodeVersion": "v20.20.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "cpu": "Apple M4 Pro",
+    "cpuCount": 14,
+    "memoryBytes": 25769803776,
+    "targetRadiusPx": 42,
+    "acquisitionObjectSizePx": 26,
+    "movementSpeedPxPerSecond": null
+  },
+  "trials": [
+    {
+      "id": "multi-step-reaction-l4-t1",
+      "scenario": {
+        "id": "multi-step-reaction-l4-t1",
+        "category": "multi-step-reaction",
+        "seed": "reactbench-v1/multi-step-reaction/4/1",
+        "level": 4,
+        "repetition": 1,
+        "initialDelayMs": 2259,
+        "responseWindowMs": 31750,
+        "sequence": [
+          "right",
+          "left",
+          "left",
+          "up",
+          "left",
+          "down"
+        ],
+        "stepDurationMs": 5000,
+        "interStepDelayMs": 350
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "multiStepSteps": [
+        {
+          "stepIndex": 0,
+          "cue": "right",
+          "activationAtMs": 11002.300000011921,
+          "actionAtMs": 12995.899999976158,
+          "outcome": "success",
+          "reactionLatencyMs": 1993.5999999642372
+        },
+        {
+          "stepIndex": 1,
+          "cue": "left",
+          "activationAtMs": 13350,
+          "actionAtMs": 15547.300000011921,
+          "outcome": "success",
+          "reactionLatencyMs": 2197.300000011921
+        },
+        {
+          "stepIndex": 2,
+          "cue": "left",
+          "activationAtMs": 15897.600000023842,
+          "actionAtMs": 17964.69999998808,
+          "outcome": "success",
+          "reactionLatencyMs": 2067.099999964237
+        },
+        {
+          "stepIndex": 3,
+          "cue": "up",
+          "activationAtMs": 18325.30000001192,
+          "actionAtMs": 20218.80000001192,
+          "outcome": "success",
+          "reactionLatencyMs": 1893.5
+        },
+        {
+          "stepIndex": 4,
+          "cue": "left",
+          "activationAtMs": 20579.399999976158,
+          "actionAtMs": 22785.399999976158,
+          "outcome": "success",
+          "reactionLatencyMs": 2206
+        },
+        {
+          "stepIndex": 5,
+          "cue": "down",
+          "activationAtMs": 23139.600000023842,
+          "actionAtMs": 25072.600000023842,
+          "outcome": "success",
+          "reactionLatencyMs": 1933
+        }
+      ],
+      "events": [
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "prepared",
+          "atMs": 51.5,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "started",
+          "atMs": 8741.100000023842,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 11000.100000023842
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "activated",
+          "atMs": 11002.300000011921,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 11000.100000023842,
+          "deadlineAtMs": 16002.300000011921,
+          "stepIndex": 0,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "action-registered",
+          "atMs": 12995.899999976158,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 493,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 1,
+          "stepIndex": 0,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "activated",
+          "atMs": 13350,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 13345.899999976158,
+          "deadlineAtMs": 18350,
+          "stepIndex": 1,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "action-registered",
+          "atMs": 15547.300000011921,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1052,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 3,
+          "stepIndex": 1,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "activated",
+          "atMs": 15897.600000023842,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 15897.300000011921,
+          "deadlineAtMs": 20897.600000023842,
+          "stepIndex": 2,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "action-registered",
+          "atMs": 17964.69999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1052,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 3,
+          "stepIndex": 2,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "activated",
+          "atMs": 18325.30000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 18314.69999998808,
+          "deadlineAtMs": 23325.30000001192,
+          "stepIndex": 3,
+          "cue": "up"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "action-registered",
+          "atMs": 20218.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 214,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 0,
+          "stepIndex": 3,
+          "cue": "up"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "activated",
+          "atMs": 20579.399999976158,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 20568.80000001192,
+          "deadlineAtMs": 25579.399999976158,
+          "stepIndex": 4,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "action-registered",
+          "atMs": 22785.399999976158,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1052,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 3,
+          "stepIndex": 4,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "activated",
+          "atMs": 23139.600000023842,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 23135.399999976158,
+          "deadlineAtMs": 28139.600000023842,
+          "stepIndex": 5,
+          "cue": "down"
+        },
+        {
+          "trialId": "multi-step-reaction-l4-t1",
+          "type": "action-registered",
+          "atMs": 25072.600000023842,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 772,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 2,
+          "stepIndex": 5,
+          "cue": "down"
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 8689.600000023842,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796077316862,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "multi-step-reaction-l2-t1",
+      "scenario": {
+        "id": "multi-step-reaction-l2-t1",
+        "category": "multi-step-reaction",
+        "seed": "reactbench-v1/multi-step-reaction/2/1",
+        "level": 2,
+        "repetition": 1,
+        "initialDelayMs": 2464,
+        "responseWindowMs": 15700,
+        "sequence": [
+          "up",
+          "right",
+          "right"
+        ],
+        "stepDurationMs": 5000,
+        "interStepDelayMs": 350
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "multiStepSteps": [
+        {
+          "stepIndex": 0,
+          "cue": "up",
+          "activationAtMs": 36331.89999997616,
+          "actionAtMs": 38511.80000001192,
+          "outcome": "success",
+          "reactionLatencyMs": 2179.900000035763
+        },
+        {
+          "stepIndex": 1,
+          "cue": "right",
+          "activationAtMs": 38865.89999997616,
+          "actionAtMs": 40753.39999997616,
+          "outcome": "success",
+          "reactionLatencyMs": 1887.5
+        },
+        {
+          "stepIndex": 2,
+          "cue": "right",
+          "activationAtMs": 41106.80000001192,
+          "actionAtMs": 43023.30000001192,
+          "outcome": "success",
+          "reactionLatencyMs": 1916.5
+        }
+      ],
+      "events": [
+        {
+          "trialId": "multi-step-reaction-l2-t1",
+          "type": "prepared",
+          "atMs": 30590,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "multi-step-reaction-l2-t1",
+          "type": "started",
+          "atMs": 33866.5,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 36330.5
+        },
+        {
+          "trialId": "multi-step-reaction-l2-t1",
+          "type": "activated",
+          "atMs": 36331.89999997616,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 36330.5,
+          "deadlineAtMs": 41331.89999997616,
+          "stepIndex": 0,
+          "cue": "up"
+        },
+        {
+          "trialId": "multi-step-reaction-l2-t1",
+          "type": "action-registered",
+          "atMs": 38511.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 214,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 0,
+          "stepIndex": 0,
+          "cue": "up"
+        },
+        {
+          "trialId": "multi-step-reaction-l2-t1",
+          "type": "activated",
+          "atMs": 38865.89999997616,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 38861.80000001192,
+          "deadlineAtMs": 43865.89999997616,
+          "stepIndex": 1,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l2-t1",
+          "type": "action-registered",
+          "atMs": 40753.39999997616,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 493,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 1,
+          "stepIndex": 1,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l2-t1",
+          "type": "activated",
+          "atMs": 41106.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 41103.39999997616,
+          "deadlineAtMs": 46106.80000001192,
+          "stepIndex": 2,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l2-t1",
+          "type": "action-registered",
+          "atMs": 43023.30000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 493,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 1,
+          "stepIndex": 2,
+          "cue": "right"
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 3276.5,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796077316862,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "multi-step-reaction-l3-t1",
+      "scenario": {
+        "id": "multi-step-reaction-l3-t1",
+        "category": "multi-step-reaction",
+        "seed": "reactbench-v1/multi-step-reaction/3/1",
+        "level": 3,
+        "repetition": 1,
+        "initialDelayMs": 1236,
+        "responseWindowMs": 21050,
+        "sequence": [
+          "up",
+          "left",
+          "left",
+          "down"
+        ],
+        "stepDurationMs": 5000,
+        "interStepDelayMs": 350
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "multiStepSteps": [
+        {
+          "stepIndex": 0,
+          "cue": "up",
+          "activationAtMs": 52324.39999997616,
+          "actionAtMs": 55984.80000001192,
+          "outcome": "success",
+          "reactionLatencyMs": 3660.400000035763
+        },
+        {
+          "stepIndex": 1,
+          "cue": "left",
+          "activationAtMs": 56339.69999998808,
+          "actionAtMs": 58313.60000002384,
+          "outcome": "success",
+          "reactionLatencyMs": 1973.9000000357628
+        },
+        {
+          "stepIndex": 2,
+          "cue": "left",
+          "activationAtMs": 58673.5,
+          "actionAtMs": 60646,
+          "outcome": "success",
+          "reactionLatencyMs": 1972.5
+        },
+        {
+          "stepIndex": 3,
+          "cue": "down",
+          "activationAtMs": 61007.69999998808,
+          "actionAtMs": 63530.10000002384,
+          "outcome": "success",
+          "reactionLatencyMs": 2522.400000035763
+        }
+      ],
+      "events": [
+        {
+          "trialId": "multi-step-reaction-l3-t1",
+          "type": "prepared",
+          "atMs": 48249.80000001192,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "multi-step-reaction-l3-t1",
+          "type": "started",
+          "atMs": 51077.60000002384,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 52313.60000002384
+        },
+        {
+          "trialId": "multi-step-reaction-l3-t1",
+          "type": "activated",
+          "atMs": 52324.39999997616,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 52313.60000002384,
+          "deadlineAtMs": 57324.39999997616,
+          "stepIndex": 0,
+          "cue": "up"
+        },
+        {
+          "trialId": "multi-step-reaction-l3-t1",
+          "type": "action-registered",
+          "atMs": 55984.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 214,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 0,
+          "stepIndex": 0,
+          "cue": "up"
+        },
+        {
+          "trialId": "multi-step-reaction-l3-t1",
+          "type": "activated",
+          "atMs": 56339.69999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 56334.80000001192,
+          "deadlineAtMs": 61339.69999998808,
+          "stepIndex": 1,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l3-t1",
+          "type": "action-registered",
+          "atMs": 58313.60000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1052,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 3,
+          "stepIndex": 1,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l3-t1",
+          "type": "activated",
+          "atMs": 58673.5,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 58663.60000002384,
+          "deadlineAtMs": 63673.5,
+          "stepIndex": 2,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l3-t1",
+          "type": "action-registered",
+          "atMs": 60646,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1052,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 3,
+          "stepIndex": 2,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l3-t1",
+          "type": "activated",
+          "atMs": 61007.69999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 60996,
+          "deadlineAtMs": 66007.69999998808,
+          "stepIndex": 3,
+          "cue": "down"
+        },
+        {
+          "trialId": "multi-step-reaction-l3-t1",
+          "type": "action-registered",
+          "atMs": 63530.10000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 772,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 2,
+          "stepIndex": 3,
+          "cue": "down"
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 2827.800000011921,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796077316862,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "multi-step-reaction-l1-t1",
+      "scenario": {
+        "id": "multi-step-reaction-l1-t1",
+        "category": "multi-step-reaction",
+        "seed": "reactbench-v1/multi-step-reaction/1/1",
+        "level": 1,
+        "repetition": 1,
+        "initialDelayMs": 3546,
+        "responseWindowMs": 10350,
+        "sequence": [
+          "right",
+          "right"
+        ],
+        "stepDurationMs": 5000,
+        "interStepDelayMs": 350
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "multiStepSteps": [
+        {
+          "stepIndex": 0,
+          "cue": "right",
+          "activationAtMs": 76066.89999997616,
+          "actionAtMs": 78722.69999998808,
+          "outcome": "success",
+          "reactionLatencyMs": 2655.800000011921
+        },
+        {
+          "stepIndex": 1,
+          "cue": "right",
+          "activationAtMs": 79081.69999998808,
+          "actionAtMs": 81336.39999997616,
+          "outcome": "success",
+          "reactionLatencyMs": 2254.699999988079
+        }
+      ],
+      "events": [
+        {
+          "trialId": "multi-step-reaction-l1-t1",
+          "type": "prepared",
+          "atMs": 69383.19999998808,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "multi-step-reaction-l1-t1",
+          "type": "started",
+          "atMs": 72509,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 76055
+        },
+        {
+          "trialId": "multi-step-reaction-l1-t1",
+          "type": "activated",
+          "atMs": 76066.89999997616,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 76055,
+          "deadlineAtMs": 81066.89999997616,
+          "stepIndex": 0,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l1-t1",
+          "type": "action-registered",
+          "atMs": 78722.69999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 493,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 1,
+          "stepIndex": 0,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l1-t1",
+          "type": "activated",
+          "atMs": 79081.69999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 79072.69999998808,
+          "deadlineAtMs": 84081.69999998808,
+          "stepIndex": 1,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l1-t1",
+          "type": "action-registered",
+          "atMs": 81336.39999997616,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 493,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 1,
+          "stepIndex": 1,
+          "cue": "right"
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 3125.800000011921,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796077316862,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "multi-step-reaction-l5-t1",
+      "scenario": {
+        "id": "multi-step-reaction-l5-t1",
+        "category": "multi-step-reaction",
+        "seed": "reactbench-v1/multi-step-reaction/5/1",
+        "level": 5,
+        "repetition": 1,
+        "initialDelayMs": 3125,
+        "responseWindowMs": 42450,
+        "sequence": [
+          "right",
+          "down",
+          "down",
+          "left",
+          "up",
+          "left",
+          "down",
+          "right"
+        ],
+        "stepDurationMs": 5000,
+        "interStepDelayMs": 350
+      },
+      "outcome": "success",
+      "reactionLatencyMs": null,
+      "multiStepSteps": [
+        {
+          "stepIndex": 0,
+          "cue": "right",
+          "activationAtMs": 92712.5,
+          "actionAtMs": 96338.5,
+          "outcome": "success",
+          "reactionLatencyMs": 3626
+        },
+        {
+          "stepIndex": 1,
+          "cue": "down",
+          "activationAtMs": 96701.30000001192,
+          "actionAtMs": 98817.19999998808,
+          "outcome": "success",
+          "reactionLatencyMs": 2115.899999976158
+        },
+        {
+          "stepIndex": 2,
+          "cue": "down",
+          "activationAtMs": 99168.80000001192,
+          "actionAtMs": 101334.10000002384,
+          "outcome": "success",
+          "reactionLatencyMs": 2165.300000011921
+        },
+        {
+          "stepIndex": 3,
+          "cue": "left",
+          "activationAtMs": 101689.5,
+          "actionAtMs": 104187.30000001192,
+          "outcome": "success",
+          "reactionLatencyMs": 2497.800000011921
+        },
+        {
+          "stepIndex": 4,
+          "cue": "up",
+          "activationAtMs": 104544,
+          "actionAtMs": 106514.80000001192,
+          "outcome": "success",
+          "reactionLatencyMs": 1970.800000011921
+        },
+        {
+          "stepIndex": 5,
+          "cue": "left",
+          "activationAtMs": 106864.80000001192,
+          "actionAtMs": 108882.80000001192,
+          "outcome": "success",
+          "reactionLatencyMs": 2018
+        },
+        {
+          "stepIndex": 6,
+          "cue": "down",
+          "activationAtMs": 109239,
+          "actionAtMs": 111674.80000001192,
+          "outcome": "success",
+          "reactionLatencyMs": 2435.800000011921
+        },
+        {
+          "stepIndex": 7,
+          "cue": "right",
+          "activationAtMs": 112026.5,
+          "actionAtMs": 114598.60000002384,
+          "outcome": "success",
+          "reactionLatencyMs": 2572.100000023842
+        }
+      ],
+      "events": [
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "prepared",
+          "atMs": 86687.80000001192,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "started",
+          "atMs": 89582.60000002384,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 92707.60000002384
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "activated",
+          "atMs": 92712.5,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 92707.60000002384,
+          "deadlineAtMs": 97712.5,
+          "stepIndex": 0,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "action-registered",
+          "atMs": 96338.5,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 493,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 1,
+          "stepIndex": 0,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "activated",
+          "atMs": 96701.30000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 96688.5,
+          "deadlineAtMs": 101701.30000001192,
+          "stepIndex": 1,
+          "cue": "down"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "action-registered",
+          "atMs": 98817.19999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 772,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 2,
+          "stepIndex": 1,
+          "cue": "down"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "activated",
+          "atMs": 99168.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 99167.19999998808,
+          "deadlineAtMs": 104168.80000001192,
+          "stepIndex": 2,
+          "cue": "down"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "action-registered",
+          "atMs": 101334.10000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 772,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 2,
+          "stepIndex": 2,
+          "cue": "down"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "activated",
+          "atMs": 101689.5,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 101684.10000002384,
+          "deadlineAtMs": 106689.5,
+          "stepIndex": 3,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "action-registered",
+          "atMs": 104187.30000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1052,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 3,
+          "stepIndex": 3,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "activated",
+          "atMs": 104544,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 104537.30000001192,
+          "deadlineAtMs": 109544,
+          "stepIndex": 4,
+          "cue": "up"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "action-registered",
+          "atMs": 106514.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 214,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 0,
+          "stepIndex": 4,
+          "cue": "up"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "activated",
+          "atMs": 106864.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 106864.80000001192,
+          "deadlineAtMs": 111864.80000001192,
+          "stepIndex": 5,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "action-registered",
+          "atMs": 108882.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 1052,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 3,
+          "stepIndex": 5,
+          "cue": "left"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "activated",
+          "atMs": 109239,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 109232.80000001192,
+          "deadlineAtMs": 114239,
+          "stepIndex": 6,
+          "cue": "down"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "action-registered",
+          "atMs": 111674.80000001192,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 772,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 2,
+          "stepIndex": 6,
+          "cue": "down"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "activated",
+          "atMs": 112026.5,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 112024.80000001192,
+          "deadlineAtMs": 117026.5,
+          "stepIndex": 7,
+          "cue": "right"
+        },
+        {
+          "trialId": "multi-step-reaction-l5-t1",
+          "type": "action-registered",
+          "atMs": 114598.60000002384,
+          "clock": "browser-performance",
+          "phase": "active",
+          "x": 493,
+          "y": 265,
+          "hit": true,
+          "inputTrusted": true,
+          "objectIndex": 1,
+          "stepIndex": 7,
+          "cue": "right"
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 2894.800000011921,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796077316862,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    }
+  ],
+  "summary": {
+    "category": "multi-step-reaction",
+    "total": 5,
+    "correct": 5,
+    "completionRate": 1,
+    "medianReactionLatencyMs": 2165.300000011921,
+    "p95": {
+      "value": null,
+      "status": "insufficient-samples"
+    },
+    "failures": {
+      "premature": 0,
+      "wrong": 0,
+      "expired": 0
+    },
+    "byLevel": [
+      {
+        "level": 1,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": 2455.25,
+        "objectsPerTrial": null,
+        "sequenceLength": 2
+      },
+      {
+        "level": 2,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": 1916.5,
+        "objectsPerTrial": null,
+        "sequenceLength": 3
+      },
+      {
+        "level": 3,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": 2248.150000035763,
+        "objectsPerTrial": null,
+        "sequenceLength": 4
+      },
+      {
+        "level": 4,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": 2030.3499999642372,
+        "objectsPerTrial": null,
+        "sequenceLength": 6
+      },
+      {
+        "level": 5,
+        "total": 1,
+        "correct": 1,
+        "medianReactionLatencyMs": 2300.550000011921,
+        "objectsPerTrial": null,
+        "sequenceLength": 8
+      }
+    ],
+    "multiStepReaction": {
+      "byStep": [
+        {
+          "level": 1,
+          "stepIndex": 1,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2655.800000011921
+        },
+        {
+          "level": 1,
+          "stepIndex": 2,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2254.699999988079
+        },
+        {
+          "level": 2,
+          "stepIndex": 1,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2179.900000035763
+        },
+        {
+          "level": 2,
+          "stepIndex": 2,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 1887.5
+        },
+        {
+          "level": 2,
+          "stepIndex": 3,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 1916.5
+        },
+        {
+          "level": 3,
+          "stepIndex": 1,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 3660.400000035763
+        },
+        {
+          "level": 3,
+          "stepIndex": 2,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 1973.9000000357628
+        },
+        {
+          "level": 3,
+          "stepIndex": 3,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 1972.5
+        },
+        {
+          "level": 3,
+          "stepIndex": 4,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2522.400000035763
+        },
+        {
+          "level": 4,
+          "stepIndex": 1,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 1993.5999999642372
+        },
+        {
+          "level": 4,
+          "stepIndex": 2,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2197.300000011921
+        },
+        {
+          "level": 4,
+          "stepIndex": 3,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2067.099999964237
+        },
+        {
+          "level": 4,
+          "stepIndex": 4,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 1893.5
+        },
+        {
+          "level": 4,
+          "stepIndex": 5,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2206
+        },
+        {
+          "level": 4,
+          "stepIndex": 6,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 1933
+        },
+        {
+          "level": 5,
+          "stepIndex": 1,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 3626
+        },
+        {
+          "level": 5,
+          "stepIndex": 2,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2115.899999976158
+        },
+        {
+          "level": 5,
+          "stepIndex": 3,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2165.300000011921
+        },
+        {
+          "level": 5,
+          "stepIndex": 4,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2497.800000011921
+        },
+        {
+          "level": 5,
+          "stepIndex": 5,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 1970.800000011921
+        },
+        {
+          "level": 5,
+          "stepIndex": 6,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2018
+        },
+        {
+          "level": 5,
+          "stepIndex": 7,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2435.800000011921
+        },
+        {
+          "level": 5,
+          "stepIndex": 8,
+          "total": 1,
+          "correct": 1,
+          "medianReactionLatencyMs": 2572.100000023842
+        }
+      ]
+    }
+  }
+}
