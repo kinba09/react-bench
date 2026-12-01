@@ -4,7 +4,9 @@ ReactBench is a local benchmark for computer-use agents. It runs timed games in 
 
 ## Results and leaderboard
 
-The first published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.158.0, and Playwright MCP 0.0.86**. It recorded all 90 trials in the original profile on 2026-11-30:
+The original published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.158.0, and Playwright MCP 0.0.86**. It recorded all 90 trials in the legacy profile on 2026-11-30. On the current 30-trial profile, GPT-6 Luna passed **10/30 (33.3%)**, GPT-6.2 Sol **21/30 (70.0%)**, and GPT-6.2 Astra **12/30 (40.0%)**. See the [standard-profile scores and trial evidence](docs/leaderboard/standard-30-three-models/README.md).
+
+The legacy profile results were:
 
 | Game | Correct / total |
 | --- | ---: |
@@ -17,7 +19,7 @@ The first published agent run used **gpt-6-luna, xhigh reasoning, Codex CLI 0.15
 
 Read the [category leaderboard](docs/leaderboard/leaderboard.md), [downloadable scored results](docs/leaderboard/README.md), and [evaluation notes](docs/evaluations/codex-cli-2026-11-30.md). For the visual leaderboard, open `docs/leaderboard/leaderboard.html` from your checkout in a browser; it works offline.
 
-There is one evaluated setup so far. Each category has its own table, with the full setup and timing sample counts. Inhibitory Control's ten successes were withholding trials; all five go trials were missed. These initial samples do not establish a competitive model ranking across setups.
+Each profile's leaderboard shows per-game results, full setup, and timing sample counts. These are single runs, not a calibrated good/bad threshold or a reliable model ranking.
 
 ## Get started
 

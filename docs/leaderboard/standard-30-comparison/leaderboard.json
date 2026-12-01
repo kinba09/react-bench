@@ -1,0 +1,2693 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-30T22:26:39.282Z",
+  "rules": [
+    "Each table ranks individual runs by correct / total within one compatible category profile. Equal accuracy shares a rank; latency never breaks ties. Every supplied run is shown, without selecting a best attempt or pooling repetitions.",
+    "Category, seed, full configuration, source revision, benchmark/Playwright version, access class, and actual browser/display/input profile must match. Different profiles get separate tables.",
+    "Only complete, declared genuine schema-2 visual-agent runs with setup metadata and a clean source revision are eligible. Seeded plans, event grades, and summaries are checked locally; this is evidence consistency, not independent authentication of the participant.",
+    "Scores describe the complete model, client, browser tool, context policy, and runner setup. A single entry is a baseline, not a competitive ranking. Initial samples do not establish reliable model rankings or P95.",
+    "No combined score or overall ranking is calculated. Software reaction timing includes the whole agent loop; internal model-request latency remains unknown unless separately measured."
+  ],
+  "profiles": [
+    {
+      "id": "profile-01",
+      "schemaVersion": 2,
+      "category": "visual-reaction",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "visual-reaction",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "initialDelayMs": [
+          1000,
+          4000
+        ],
+        "responseWindowsMs": [
+          5000,
+          4000,
+          3000,
+          2000,
+          1000
+        ]
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "cf0062497bd9b154524d298c1b57b57076f6769a",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "e25ce735-9325-407a-b856-07c3d7e33181"
+      ]
+    },
+    {
+      "id": "profile-02",
+      "schemaVersion": 2,
+      "category": "target-acquisition",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "target-acquisition",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "initialDelayMs": [
+          1000,
+          4000
+        ]
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "cf0062497bd9b154524d298c1b57b57076f6769a",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "1d477edb-0384-4326-904e-4707e16eb813"
+      ]
+    },
+    {
+      "id": "profile-03",
+      "schemaVersion": 2,
+      "category": "dynamic-tracking",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "dynamic-tracking",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "clickWindowMs": 10000,
+        "initialDelayMs": [
+          1000,
+          4000
+        ]
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "cf0062497bd9b154524d298c1b57b57076f6769a",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "3bd54c25-5de0-4fc1-ba1c-44e1a444e4e9"
+      ]
+    },
+    {
+      "id": "profile-04",
+      "schemaVersion": 2,
+      "category": "inhibitory-control",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "inhibitory-control",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "conditionSampling": "balanced",
+        "initialDelayMs": [
+          1000,
+          4000
+        ],
+        "responseWindowsMs": [
+          5000,
+          4000,
+          3000,
+          2000,
+          1000
+        ]
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "cf0062497bd9b154524d298c1b57b57076f6769a",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "1bc601ce-7edf-4e52-a41e-9d3da343b09c"
+      ]
+    },
+    {
+      "id": "profile-05",
+      "schemaVersion": 2,
+      "category": "multi-step-reaction",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "multi-step-reaction",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "initialDelayMs": [
+          1000,
+          4000
+        ]
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "cf0062497bd9b154524d298c1b57b57076f6769a",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "6bd7705b-34cd-47a1-890e-2d49e103835a"
+      ]
+    },
+    {
+      "id": "profile-06",
+      "schemaVersion": 2,
+      "category": "temporal-decision-making",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "temporal-decision-making",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "initialDelayMs": [
+          1000,
+          4000
+        ],
+        "lateResponseMs": 2000
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "cf0062497bd9b154524d298c1b57b57076f6769a",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "322fcf89-42df-43fc-85cd-e411fbe01927"
+      ]
+    },
+    {
+      "id": "profile-07",
+      "schemaVersion": 2,
+      "category": "visual-reaction",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "visual-reaction",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "initialDelayMs": [
+          1000,
+          4000
+        ],
+        "responseWindowsMs": [
+          5000,
+          4000,
+          3000,
+          2000,
+          1000
+        ]
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "041bbed249ac98c53b58ed67b6a4ad27fbeca2f8",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "e78a81f5-c379-4e74-84d3-e4a4b921a6c0"
+      ]
+    },
+    {
+      "id": "profile-08",
+      "schemaVersion": 2,
+      "category": "target-acquisition",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "target-acquisition",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "initialDelayMs": [
+          1000,
+          4000
+        ]
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "041bbed249ac98c53b58ed67b6a4ad27fbeca2f8",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "66eaab87-63ca-4071-8900-5778975899d6"
+      ]
+    },
+    {
+      "id": "profile-09",
+      "schemaVersion": 2,
+      "category": "dynamic-tracking",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "dynamic-tracking",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "clickWindowMs": 10000,
+        "initialDelayMs": [
+          1000,
+          4000
+        ]
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "041bbed249ac98c53b58ed67b6a4ad27fbeca2f8",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "adc5df83-4a3e-4763-a32c-f64bb9542333"
+      ]
+    },
+    {
+      "id": "profile-10",
+      "schemaVersion": 2,
+      "category": "inhibitory-control",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "inhibitory-control",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "conditionSampling": "balanced",
+        "initialDelayMs": [
+          1000,
+          4000
+        ],
+        "responseWindowsMs": [
+          5000,
+          4000,
+          3000,
+          2000,
+          1000
+        ]
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "041bbed249ac98c53b58ed67b6a4ad27fbeca2f8",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "ba1da645-a60d-407a-bf06-5c25b947030b"
+      ]
+    },
+    {
+      "id": "profile-11",
+      "schemaVersion": 2,
+      "category": "multi-step-reaction",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "multi-step-reaction",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "initialDelayMs": [
+          1000,
+          4000
+        ]
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "041bbed249ac98c53b58ed67b6a4ad27fbeca2f8",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "9b39f87e-4a5c-44e2-b478-2a2cdbf4f3b0"
+      ]
+    },
+    {
+      "id": "profile-12",
+      "schemaVersion": 2,
+      "category": "temporal-decision-making",
+      "comparisonClass": "visual",
+      "dataOrigin": "genuine",
+      "config": {
+        "category": "temporal-decision-making",
+        "seed": "reactbench-v1",
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trialsPerLevel": 1,
+        "initialDelayMs": [
+          1000,
+          4000
+        ],
+        "lateResponseMs": 2000
+      },
+      "benchmark": {
+        "schemaVersion": 2,
+        "name": "reactbench",
+        "version": "0.1.0",
+        "playwrightVersion": "1.60.0",
+        "gitCommit": "041bbed249ac98c53b58ed67b6a4ad27fbeca2f8",
+        "trackedChanges": false
+      },
+      "browserDisplay": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "perTrialDisplays": [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "deviceScaleFactor": 1,
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          }
+        ]
+      },
+      "runIds": [
+        "0cf67edd-015d-4d10-9560-2c1ab3164466"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "rank": 1,
+      "profileId": "profile-01",
+      "metrics": {
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4,
+        "metricLabel": "Median successful response latency",
+        "metricValueMs": 2990.800000011921,
+        "metricSamples": 2,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-001/results.json",
+      "reportPath": "runs/run-001/report.html",
+      "runId": "e25ce735-9325-407a-b856-07c3d7e33181",
+      "createdAt": "2026-11-30T21:35:22.374Z",
+      "category": "visual-reaction",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6-luna",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.158.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 42,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": null
+      },
+      "summary": {
+        "category": "visual-reaction",
+        "total": 5,
+        "correct": 2,
+        "completionRate": 0.4,
+        "medianReactionLatencyMs": 2990.800000011921,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 0,
+          "expired": 3
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 3560.699999988079,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 2420.900000035763,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-02",
+      "metrics": {
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8,
+        "metricLabel": "Median successful response latency",
+        "metricValueMs": 5733.300000011921,
+        "metricSamples": 4,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-002/results.json",
+      "reportPath": "runs/run-002/report.html",
+      "runId": "1d477edb-0384-4326-904e-4707e16eb813",
+      "createdAt": "2026-11-30T21:37:48.815Z",
+      "category": "target-acquisition",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6-luna",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.158.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 13,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": null
+      },
+      "summary": {
+        "category": "target-acquisition",
+        "total": 5,
+        "correct": 4,
+        "completionRate": 0.8,
+        "medianReactionLatencyMs": 5733.300000011921,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 1,
+          "expired": 0
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": 6
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 4251.599999964237,
+            "objectsPerTrial": 16
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 8106.5,
+            "objectsPerTrial": 36
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 5449.800000011921,
+            "objectsPerTrial": 64
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 6016.800000011921,
+            "objectsPerTrial": 100
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-03",
+      "metrics": {
+        "correct": 0,
+        "total": 5,
+        "accuracy": 0,
+        "metricLabel": "Median successful response latency",
+        "metricValueMs": null,
+        "metricSamples": 0,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-003/results.json",
+      "reportPath": "runs/run-003/report.html",
+      "runId": "3bd54c25-5de0-4fc1-ba1c-44e1a444e4e9",
+      "createdAt": "2026-11-30T21:40:40.395Z",
+      "category": "dynamic-tracking",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6-luna",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.158.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 24,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": 150
+      },
+      "summary": {
+        "category": "dynamic-tracking",
+        "total": 5,
+        "correct": 0,
+        "completionRate": 0,
+        "medianReactionLatencyMs": null,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 3,
+          "expired": 2
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": 1
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": 5
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": 15
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": 30
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": 60
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-04",
+      "metrics": {
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8,
+        "metricLabel": "Median successful response latency",
+        "metricValueMs": null,
+        "metricSamples": 0,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-004/results.json",
+      "reportPath": "runs/run-004/report.html",
+      "runId": "1bc601ce-7edf-4e52-a41e-9d3da343b09c",
+      "createdAt": "2026-11-30T21:43:02.821Z",
+      "category": "inhibitory-control",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6-luna",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.158.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 42,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": null
+      },
+      "summary": {
+        "category": "inhibitory-control",
+        "total": 5,
+        "correct": 4,
+        "completionRate": 0.8,
+        "medianReactionLatencyMs": null,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 0,
+          "expired": 1
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          }
+        ],
+        "inhibitoryControl": {
+          "byCondition": [
+            {
+              "condition": "go",
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "no-go",
+              "total": 2,
+              "correct": 2,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "delayed-stop",
+              "total": 2,
+              "correct": 2,
+              "medianReactionLatencyMs": null
+            }
+          ],
+          "byLevel": [
+            {
+              "level": 1,
+              "byCondition": [
+                {
+                  "condition": "go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "no-go",
+                  "total": 1,
+                  "correct": 1,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "delayed-stop",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                }
+              ]
+            },
+            {
+              "level": 2,
+              "byCondition": [
+                {
+                  "condition": "go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "no-go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "delayed-stop",
+                  "total": 1,
+                  "correct": 1,
+                  "medianReactionLatencyMs": null
+                }
+              ]
+            },
+            {
+              "level": 3,
+              "byCondition": [
+                {
+                  "condition": "go",
+                  "total": 1,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "no-go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "delayed-stop",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                }
+              ]
+            },
+            {
+              "level": 4,
+              "byCondition": [
+                {
+                  "condition": "go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "no-go",
+                  "total": 1,
+                  "correct": 1,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "delayed-stop",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                }
+              ]
+            },
+            {
+              "level": 5,
+              "byCondition": [
+                {
+                  "condition": "go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "no-go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "delayed-stop",
+                  "total": 1,
+                  "correct": 1,
+                  "medianReactionLatencyMs": null
+                }
+              ]
+            }
+          ],
+          "outcomes": {
+            "go-response": 0,
+            "go-omission": 1,
+            "go-wrong-click": 0,
+            "go-premature-click": 0,
+            "forbidden-click": 0,
+            "withheld": 2,
+            "pre-stop-click": 0,
+            "post-stop-click": 0,
+            "stop-withheld": 2
+          }
+        }
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-05",
+      "metrics": {
+        "correct": 0,
+        "total": 5,
+        "accuracy": 0,
+        "metricLabel": "Median successful cue-response latency",
+        "metricValueMs": 3467.599999964237,
+        "metricSamples": 1,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-005/results.json",
+      "reportPath": "runs/run-005/report.html",
+      "runId": "6bd7705b-34cd-47a1-890e-2d49e103835a",
+      "createdAt": "2026-11-30T21:46:12.171Z",
+      "category": "multi-step-reaction",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6-luna",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.158.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 42,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": null
+      },
+      "summary": {
+        "category": "multi-step-reaction",
+        "total": 5,
+        "correct": 0,
+        "completionRate": 0,
+        "medianReactionLatencyMs": 3467.599999964237,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 0,
+          "expired": 5
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null,
+            "sequenceLength": 2
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": 3467.599999964237,
+            "objectsPerTrial": null,
+            "sequenceLength": 3
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null,
+            "sequenceLength": 4
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null,
+            "sequenceLength": 6
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null,
+            "sequenceLength": 8
+          }
+        ],
+        "multiStepReaction": {
+          "byStep": [
+            {
+              "level": 1,
+              "stepIndex": 1,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 1,
+              "stepIndex": 2,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 2,
+              "stepIndex": 1,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 3467.599999964237
+            },
+            {
+              "level": 2,
+              "stepIndex": 2,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 2,
+              "stepIndex": 3,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 3,
+              "stepIndex": 1,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 3,
+              "stepIndex": 2,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 3,
+              "stepIndex": 3,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 3,
+              "stepIndex": 4,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 4,
+              "stepIndex": 1,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 4,
+              "stepIndex": 2,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 4,
+              "stepIndex": 3,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 4,
+              "stepIndex": 4,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 4,
+              "stepIndex": 5,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 4,
+              "stepIndex": 6,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 5,
+              "stepIndex": 1,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 5,
+              "stepIndex": 2,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 5,
+              "stepIndex": 3,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 5,
+              "stepIndex": 4,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 5,
+              "stepIndex": 5,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 5,
+              "stepIndex": 6,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 5,
+              "stepIndex": 7,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "level": 5,
+              "stepIndex": 8,
+              "total": 1,
+              "correct": 0,
+              "medianReactionLatencyMs": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-06",
+      "metrics": {
+        "correct": 0,
+        "total": 5,
+        "accuracy": 0,
+        "metricLabel": "Median absolute activation-center error",
+        "metricValueMs": null,
+        "metricSamples": 0,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-006/results.json",
+      "reportPath": "runs/run-006/report.html",
+      "runId": "322fcf89-42df-43fc-85cd-e411fbe01927",
+      "createdAt": "2026-11-30T21:50:42.374Z",
+      "category": "temporal-decision-making",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6-luna",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.158.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 0,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": null
+      },
+      "summary": {
+        "category": "temporal-decision-making",
+        "total": 5,
+        "correct": 0,
+        "completionRate": 0,
+        "medianReactionLatencyMs": null,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 0,
+          "expired": 5
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          }
+        ],
+        "temporalDecision": {
+          "outcomes": {
+            "early": 0,
+            "valid": 0,
+            "late": 0,
+            "omitted": 5
+          },
+          "medianSignedCenterErrorMs": null,
+          "medianAbsoluteCenterErrorMs": null,
+          "byLevel": [
+            {
+              "level": 1,
+              "total": 1,
+              "outcomes": {
+                "early": 0,
+                "valid": 0,
+                "late": 0,
+                "omitted": 1
+              },
+              "medianSignedCenterErrorMs": null,
+              "medianAbsoluteCenterErrorMs": null
+            },
+            {
+              "level": 2,
+              "total": 1,
+              "outcomes": {
+                "early": 0,
+                "valid": 0,
+                "late": 0,
+                "omitted": 1
+              },
+              "medianSignedCenterErrorMs": null,
+              "medianAbsoluteCenterErrorMs": null
+            },
+            {
+              "level": 3,
+              "total": 1,
+              "outcomes": {
+                "early": 0,
+                "valid": 0,
+                "late": 0,
+                "omitted": 1
+              },
+              "medianSignedCenterErrorMs": null,
+              "medianAbsoluteCenterErrorMs": null
+            },
+            {
+              "level": 4,
+              "total": 1,
+              "outcomes": {
+                "early": 0,
+                "valid": 0,
+                "late": 0,
+                "omitted": 1
+              },
+              "medianSignedCenterErrorMs": null,
+              "medianAbsoluteCenterErrorMs": null
+            },
+            {
+              "level": 5,
+              "total": 1,
+              "outcomes": {
+                "early": 0,
+                "valid": 0,
+                "late": 0,
+                "omitted": 1
+              },
+              "medianSignedCenterErrorMs": null,
+              "medianAbsoluteCenterErrorMs": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-07",
+      "metrics": {
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4,
+        "metricLabel": "Median successful response latency",
+        "metricValueMs": 2788.6500000059605,
+        "metricSamples": 2,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-007/results.json",
+      "reportPath": "runs/run-007/report.html",
+      "runId": "e78a81f5-c379-4e74-84d3-e4a4b921a6c0",
+      "createdAt": "2026-11-30T22:16:38.072Z",
+      "category": "visual-reaction",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6.2-sol",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.172.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 42,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": null
+      },
+      "summary": {
+        "category": "visual-reaction",
+        "total": 5,
+        "correct": 2,
+        "completionRate": 0.4,
+        "medianReactionLatencyMs": 2788.6500000059605,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 0,
+          "expired": 3
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 2891.900000035763,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 2685.399999976158,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-08",
+      "metrics": {
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1,
+        "metricLabel": "Median successful response latency",
+        "metricValueMs": 4306.300000011921,
+        "metricSamples": 5,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-008/results.json",
+      "reportPath": "runs/run-008/report.html",
+      "runId": "66eaab87-63ca-4071-8900-5778975899d6",
+      "createdAt": "2026-11-30T22:18:48.693Z",
+      "category": "target-acquisition",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6.2-sol",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.172.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 13,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": null
+      },
+      "summary": {
+        "category": "target-acquisition",
+        "total": 5,
+        "correct": 5,
+        "completionRate": 1,
+        "medianReactionLatencyMs": 4306.300000011921,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 0,
+          "expired": 0
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 4239.5,
+            "objectsPerTrial": 6
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 5364.300000011921,
+            "objectsPerTrial": 16
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 4306.300000011921,
+            "objectsPerTrial": 36
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 5147.699999988079,
+            "objectsPerTrial": 64
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 4301.5,
+            "objectsPerTrial": 100
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-09",
+      "metrics": {
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4,
+        "metricLabel": "Median successful response latency",
+        "metricValueMs": 5542.300000011921,
+        "metricSamples": 2,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-009/results.json",
+      "reportPath": "runs/run-009/report.html",
+      "runId": "adc5df83-4a3e-4763-a32c-f64bb9542333",
+      "createdAt": "2026-11-30T22:20:25.354Z",
+      "category": "dynamic-tracking",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6.2-sol",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.172.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 24,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": 150
+      },
+      "summary": {
+        "category": "dynamic-tracking",
+        "total": 5,
+        "correct": 2,
+        "completionRate": 0.4,
+        "medianReactionLatencyMs": 5542.300000011921,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 3,
+          "expired": 0
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 5577,
+            "objectsPerTrial": 1
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": 5
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": 15
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": 30
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 5507.600000023842,
+            "objectsPerTrial": 60
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-10",
+      "metrics": {
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1,
+        "metricLabel": "Median successful response latency",
+        "metricValueMs": 2900,
+        "metricSamples": 1,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-010/results.json",
+      "reportPath": "runs/run-010/report.html",
+      "runId": "ba1da645-a60d-407a-bf06-5c25b947030b",
+      "createdAt": "2026-11-30T22:21:43.332Z",
+      "category": "inhibitory-control",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6.2-sol",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.172.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 42,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": null
+      },
+      "summary": {
+        "category": "inhibitory-control",
+        "total": 5,
+        "correct": 5,
+        "completionRate": 1,
+        "medianReactionLatencyMs": 2900,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 0,
+          "expired": 0
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 2900,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          }
+        ],
+        "inhibitoryControl": {
+          "byCondition": [
+            {
+              "condition": "go",
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2900
+            },
+            {
+              "condition": "no-go",
+              "total": 2,
+              "correct": 2,
+              "medianReactionLatencyMs": null
+            },
+            {
+              "condition": "delayed-stop",
+              "total": 2,
+              "correct": 2,
+              "medianReactionLatencyMs": null
+            }
+          ],
+          "byLevel": [
+            {
+              "level": 1,
+              "byCondition": [
+                {
+                  "condition": "go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "no-go",
+                  "total": 1,
+                  "correct": 1,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "delayed-stop",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                }
+              ]
+            },
+            {
+              "level": 2,
+              "byCondition": [
+                {
+                  "condition": "go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "no-go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "delayed-stop",
+                  "total": 1,
+                  "correct": 1,
+                  "medianReactionLatencyMs": null
+                }
+              ]
+            },
+            {
+              "level": 3,
+              "byCondition": [
+                {
+                  "condition": "go",
+                  "total": 1,
+                  "correct": 1,
+                  "medianReactionLatencyMs": 2900
+                },
+                {
+                  "condition": "no-go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "delayed-stop",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                }
+              ]
+            },
+            {
+              "level": 4,
+              "byCondition": [
+                {
+                  "condition": "go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "no-go",
+                  "total": 1,
+                  "correct": 1,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "delayed-stop",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                }
+              ]
+            },
+            {
+              "level": 5,
+              "byCondition": [
+                {
+                  "condition": "go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "no-go",
+                  "total": 0,
+                  "correct": 0,
+                  "medianReactionLatencyMs": null
+                },
+                {
+                  "condition": "delayed-stop",
+                  "total": 1,
+                  "correct": 1,
+                  "medianReactionLatencyMs": null
+                }
+              ]
+            }
+          ],
+          "outcomes": {
+            "go-response": 1,
+            "go-omission": 0,
+            "go-wrong-click": 0,
+            "go-premature-click": 0,
+            "forbidden-click": 0,
+            "withheld": 2,
+            "pre-stop-click": 0,
+            "post-stop-click": 0,
+            "stop-withheld": 2
+          }
+        }
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-11",
+      "metrics": {
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1,
+        "metricLabel": "Median successful cue-response latency",
+        "metricValueMs": 2165.300000011921,
+        "metricSamples": 23,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-011/results.json",
+      "reportPath": "runs/run-011/report.html",
+      "runId": "9b39f87e-4a5c-44e2-b478-2a2cdbf4f3b0",
+      "createdAt": "2026-11-30T22:23:51.488Z",
+      "category": "multi-step-reaction",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6.2-sol",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.172.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 42,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": null
+      },
+      "summary": {
+        "category": "multi-step-reaction",
+        "total": 5,
+        "correct": 5,
+        "completionRate": 1,
+        "medianReactionLatencyMs": 2165.300000011921,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 0,
+          "expired": 0
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 2455.25,
+            "objectsPerTrial": null,
+            "sequenceLength": 2
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 1916.5,
+            "objectsPerTrial": null,
+            "sequenceLength": 3
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 2248.150000035763,
+            "objectsPerTrial": null,
+            "sequenceLength": 4
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 2030.3499999642372,
+            "objectsPerTrial": null,
+            "sequenceLength": 6
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": 2300.550000011921,
+            "objectsPerTrial": null,
+            "sequenceLength": 8
+          }
+        ],
+        "multiStepReaction": {
+          "byStep": [
+            {
+              "level": 1,
+              "stepIndex": 1,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2655.800000011921
+            },
+            {
+              "level": 1,
+              "stepIndex": 2,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2254.699999988079
+            },
+            {
+              "level": 2,
+              "stepIndex": 1,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2179.900000035763
+            },
+            {
+              "level": 2,
+              "stepIndex": 2,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 1887.5
+            },
+            {
+              "level": 2,
+              "stepIndex": 3,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 1916.5
+            },
+            {
+              "level": 3,
+              "stepIndex": 1,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 3660.400000035763
+            },
+            {
+              "level": 3,
+              "stepIndex": 2,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 1973.9000000357628
+            },
+            {
+              "level": 3,
+              "stepIndex": 3,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 1972.5
+            },
+            {
+              "level": 3,
+              "stepIndex": 4,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2522.400000035763
+            },
+            {
+              "level": 4,
+              "stepIndex": 1,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 1993.5999999642372
+            },
+            {
+              "level": 4,
+              "stepIndex": 2,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2197.300000011921
+            },
+            {
+              "level": 4,
+              "stepIndex": 3,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2067.099999964237
+            },
+            {
+              "level": 4,
+              "stepIndex": 4,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 1893.5
+            },
+            {
+              "level": 4,
+              "stepIndex": 5,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2206
+            },
+            {
+              "level": 4,
+              "stepIndex": 6,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 1933
+            },
+            {
+              "level": 5,
+              "stepIndex": 1,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 3626
+            },
+            {
+              "level": 5,
+              "stepIndex": 2,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2115.899999976158
+            },
+            {
+              "level": 5,
+              "stepIndex": 3,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2165.300000011921
+            },
+            {
+              "level": 5,
+              "stepIndex": 4,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2497.800000011921
+            },
+            {
+              "level": 5,
+              "stepIndex": 5,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 1970.800000011921
+            },
+            {
+              "level": 5,
+              "stepIndex": 6,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2018
+            },
+            {
+              "level": 5,
+              "stepIndex": 7,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2435.800000011921
+            },
+            {
+              "level": 5,
+              "stepIndex": 8,
+              "total": 1,
+              "correct": 1,
+              "medianReactionLatencyMs": 2572.100000023842
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": 1,
+      "profileId": "profile-12",
+      "metrics": {
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4,
+        "metricLabel": "Median absolute activation-center error",
+        "metricValueMs": 1015.6999999880791,
+        "metricSamples": 5,
+        "p95Status": "insufficient-samples"
+      },
+      "resultPath": "runs/run-012/results.json",
+      "reportPath": "runs/run-012/report.html",
+      "runId": "0cf67edd-015d-4d10-9560-2c1ab3164466",
+      "createdAt": "2026-11-30T22:25:48.276Z",
+      "category": "temporal-decision-making",
+      "agent": {
+        "name": "Codex CLI",
+        "model": "gpt-6.2-sol",
+        "access": "visual",
+        "dataOrigin": "genuine",
+        "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+        "client": "Codex CLI 0.172.0",
+        "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+      },
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "browserVersion": null,
+        "headless": null,
+        "actionInterface": "external-browser-tools",
+        "nodeVersion": "v20.20.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "cpu": "Apple M4 Pro",
+        "cpuCount": 14,
+        "memoryBytes": 25769803776,
+        "targetRadiusPx": 0,
+        "acquisitionObjectSizePx": 26,
+        "movementSpeedPxPerSecond": null
+      },
+      "summary": {
+        "category": "temporal-decision-making",
+        "total": 5,
+        "correct": 2,
+        "completionRate": 0.4,
+        "medianReactionLatencyMs": null,
+        "p95": {
+          "value": null,
+          "status": "insufficient-samples"
+        },
+        "failures": {
+          "premature": 0,
+          "wrong": 3,
+          "expired": 0
+        },
+        "byLevel": [
+          {
+            "level": 1,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 2,
+            "total": 1,
+            "correct": 1,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 3,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 4,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          },
+          {
+            "level": 5,
+            "total": 1,
+            "correct": 0,
+            "medianReactionLatencyMs": null,
+            "objectsPerTrial": null
+          }
+        ],
+        "temporalDecision": {
+          "outcomes": {
+            "early": 0,
+            "valid": 2,
+            "late": 3,
+            "omitted": 0
+          },
+          "medianSignedCenterErrorMs": 569.6000000238419,
+          "medianAbsoluteCenterErrorMs": 1015.6999999880791,
+          "byLevel": [
+            {
+              "level": 1,
+              "total": 1,
+              "outcomes": {
+                "early": 0,
+                "valid": 1,
+                "late": 0,
+                "omitted": 0
+              },
+              "medianSignedCenterErrorMs": -1015.6999999880791,
+              "medianAbsoluteCenterErrorMs": 1015.6999999880791
+            },
+            {
+              "level": 2,
+              "total": 1,
+              "outcomes": {
+                "early": 0,
+                "valid": 1,
+                "late": 0,
+                "omitted": 0
+              },
+              "medianSignedCenterErrorMs": 569.6000000238419,
+              "medianAbsoluteCenterErrorMs": 569.6000000238419
+            },
+            {
+              "level": 3,
+              "total": 1,
+              "outcomes": {
+                "early": 0,
+                "valid": 0,
+                "late": 1,
+                "omitted": 0
+              },
+              "medianSignedCenterErrorMs": 1279.300000011921,
+              "medianAbsoluteCenterErrorMs": 1279.300000011921
+            },
+            {
+              "level": 4,
+              "total": 1,
+              "outcomes": {
+                "early": 0,
+                "valid": 0,
+                "late": 1,
+                "omitted": 0
+              },
+              "medianSignedCenterErrorMs": 1783.8999999761581,
+              "medianAbsoluteCenterErrorMs": 1783.8999999761581
+            },
+            {
+              "level": 5,
+              "total": 1,
+              "outcomes": {
+                "early": 0,
+                "valid": 0,
+                "late": 1,
+                "omitted": 0
+              },
+              "medianSignedCenterErrorMs": 458.0999999642372,
+              "medianAbsoluteCenterErrorMs": 458.0999999642372
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
