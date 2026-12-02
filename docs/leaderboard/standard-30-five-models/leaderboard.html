@@ -1,0 +1,1176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReactBench leaderboard</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#f5f6f8;color:#20252e;font:15px/1.6 'Avenir Next','Segoe UI',sans-serif}main{max-width:1120px;margin:48px auto;padding:0 40px}h1{font-size:36px;line-height:1.15;letter-spacing:-.03em;margin:0 0 18px}h2{font-size:24px;line-height:1.25;margin:0 0 8px}h3{font-size:18px;margin-top:28px}p{max-width:74ch}a{color:#245b8b;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid #216eab;outline-offset:4px;border-radius:3px}::selection{background:#344a62;color:white}nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 36px}section{background:#fff;border:1px solid #dce0e5;border-radius:12px;padding:26px;margin:24px 0 32px;scroll-margin-top:24px}.meta,caption{color:#53606e}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}caption{text-align:left;caption-side:bottom;font-size:13px;padding:14px 0 4px;max-width:74ch}th,td{text-align:left;vertical-align:top;padding:15px 10px;border-bottom:1px solid #dce0e5}thead th{font-size:12px}tbody th{font-size:15px}td span,th span{display:block;font-size:12px;font-weight:400;color:#53606e}.breakdown{max-width:28ch;overflow-wrap:anywhere}details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:32px}summary:hover{color:#245b8b}dl{display:grid;grid-template-columns:100px 1fr;gap:8px 16px}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}footer{margin-top:40px;font-size:13px;color:#53606e}li{max-width:74ch;margin-bottom:10px}
+@media(max-width:650px){main{margin:30px auto;padding:0 16px}h1{font-size:29px}section{padding:20px 16px}h2{font-size:22px}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tbody,tr{display:block}tbody th,tbody td{display:grid;grid-template-columns:minmax(95px,36%) 1fr;gap:8px;padding:10px 0;border:0;font-size:14px}tbody th::before,tbody td::before{content:attr(data-label);font-size:12px;font-weight:400;color:#53606e}tbody td span,tbody th span{grid-column:2}tr{padding:8px 0;border-bottom:1px solid #dce0e5}td a{grid-column:2}td br{display:none}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:12px}nav{gap:10px 18px}}
+</style></head><body><main><h1>ReactBench leaderboard</h1><p>Recorded visual-agent results, one game at a time. Open a trial report to inspect levels, failures, and browser event traces, or download the scored results.</p><p><strong>30 category runs · 150 recorded trials.</strong> Only matching profiles share a table.</p><p><a href="leaderboard.json">Download leaderboard data</a> · <a href="leaderboard.md">Read as Markdown</a></p><nav aria-label="Jump to a game"><a href="#profile-01">Visual Reaction</a><a href="#profile-02">Target Acquisition</a><a href="#profile-03">Dynamic Tracking</a><a href="#profile-04">Inhibitory Control</a><a href="#profile-05">Multi-Step Reaction</a><a href="#profile-06">Temporal Decision-Making</a><a href="#profile-07">Visual Reaction</a><a href="#profile-08">Target Acquisition</a><a href="#profile-09">Dynamic Tracking</a><a href="#profile-10">Inhibitory Control</a><a href="#profile-11">Multi-Step Reaction</a><a href="#profile-12">Temporal Decision-Making</a><a href="#profile-13">Visual Reaction</a><a href="#profile-14">Target Acquisition</a><a href="#profile-15">Dynamic Tracking</a><a href="#profile-16">Inhibitory Control</a><a href="#profile-17">Multi-Step Reaction</a><a href="#profile-18">Temporal Decision-Making</a><a href="#profile-19">Visual Reaction</a><a href="#profile-20">Target Acquisition</a><a href="#profile-21">Dynamic Tracking</a><a href="#profile-22">Inhibitory Control</a><a href="#profile-23">Multi-Step Reaction</a><a href="#profile-24">Temporal Decision-Making</a></nav><section id="profile-01" aria-labelledby="profile-01-title"><h2 id="profile-01-title">Visual Reaction</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-01</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6-luna<span>Codex CLI 0.158.0</span></th><td data-label="Correct / total"><strong>2 / 5 (40.0%)</strong><span class="breakdown">3 expired</span></td><td data-label="Timing">2990.8 ms<span>n = 2</span></td><td data-label="Evidence"><a href="runs/run-001/report.html">Trial report</a><br><a href="runs/run-001/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6-luna: outcomes and full setup</summary><p>3 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T21:35:22.374Z · run e25ce735-9325-407a-b856-07c3d7e33181</dd></dl><p>By level: L1: 1/1 · L2: 0/1 · L3: 1/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;visual-reaction&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;responseWindowsMs&quot;: [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;cf0062497bd9b154524d298c1b57b57076f6769a&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-02" aria-labelledby="profile-02-title"><h2 id="profile-02-title">Target Acquisition</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-02</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6-luna<span>Codex CLI 0.158.0</span></th><td data-label="Correct / total"><strong>4 / 5 (80.0%)</strong><span class="breakdown">1 wrong</span></td><td data-label="Timing">5733.3 ms<span>n = 4</span></td><td data-label="Evidence"><a href="runs/run-002/report.html">Trial report</a><br><a href="runs/run-002/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6-luna: outcomes and full setup</summary><p>1 wrong</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T21:37:48.815Z · run 1d477edb-0384-4326-904e-4707e16eb813</dd></dl><p>By level: L1: 0/1 · L2: 1/1 · L3: 1/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;target-acquisition&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;cf0062497bd9b154524d298c1b57b57076f6769a&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-03" aria-labelledby="profile-03-title"><h2 id="profile-03-title">Dynamic Tracking</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-03</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6-luna<span>Codex CLI 0.158.0</span></th><td data-label="Correct / total"><strong>0 / 5 (0.0%)</strong><span class="breakdown">3 wrong · 2 expired</span></td><td data-label="Timing">Unavailable<span>n = 0</span></td><td data-label="Evidence"><a href="runs/run-003/report.html">Trial report</a><br><a href="runs/run-003/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6-luna: outcomes and full setup</summary><p>3 wrong · 2 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T21:40:40.395Z · run 3bd54c25-5de0-4fc1-ba1c-44e1a444e4e9</dd></dl><p>By level: L1: 0/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;dynamic-tracking&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;clickWindowMs&quot;: 10000,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;cf0062497bd9b154524d298c1b57b57076f6769a&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-04" aria-labelledby="profile-04-title"><h2 id="profile-04-title">Inhibitory Control</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-04</p><table><caption>Median successful go-response latency. Correct no-go and delayed-stop withholding has no click latency; inspect each condition separately.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6-luna<span>Codex CLI 0.158.0</span></th><td data-label="Correct / total"><strong>4 / 5 (80.0%)</strong><span class="breakdown">go: 0/1 · no-go: 2/2 · delayed-stop: 2/2</span></td><td data-label="Timing">Unavailable<span>n = 0</span></td><td data-label="Evidence"><a href="runs/run-004/report.html">Trial report</a><br><a href="runs/run-004/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6-luna: outcomes and full setup</summary><p>go: 0/1 · no-go: 2/2 · delayed-stop: 2/2</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T21:43:02.821Z · run 1bc601ce-7edf-4e52-a41e-9d3da343b09c</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 0/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;inhibitory-control&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;conditionSampling&quot;: &quot;balanced&quot;,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;responseWindowsMs&quot;: [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;cf0062497bd9b154524d298c1b57b57076f6769a&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-05" aria-labelledby="profile-05-title"><h2 id="profile-05-title">Multi-Step Reaction</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-05</p><table><caption>Median latency of successful individual cues, including cues in sequences that later failed. Accuracy counts complete sequences.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6-luna<span>Codex CLI 0.158.0</span></th><td data-label="Correct / total"><strong>0 / 5 (0.0%)</strong><span class="breakdown">5 expired</span></td><td data-label="Timing">3467.6 ms<span>n = 1</span></td><td data-label="Evidence"><a href="runs/run-005/report.html">Trial report</a><br><a href="runs/run-005/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6-luna: outcomes and full setup</summary><p>5 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T21:46:12.171Z · run 6bd7705b-34cd-47a1-890e-2d49e103835a</dd></dl><p>By level: L1: 0/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;multi-step-reaction&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;cf0062497bd9b154524d298c1b57b57076f6769a&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-06" aria-labelledby="profile-06-title"><h2 id="profile-06-title">Temporal Decision-Making</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-06</p><table><caption>Median absolute center error across all registered clicks, including early and late failures. Omissions have no timing sample.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median error</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6-luna<span>Codex CLI 0.158.0</span></th><td data-label="Correct / total"><strong>0 / 5 (0.0%)</strong><span class="breakdown">5 omitted</span></td><td data-label="Timing">Unavailable<span>n = 0</span></td><td data-label="Evidence"><a href="runs/run-006/report.html">Trial report</a><br><a href="runs/run-006/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6-luna: outcomes and full setup</summary><p>5 omitted</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T21:50:42.374Z · run 322fcf89-42df-43fc-85cd-e411fbe01927</dd></dl><p>By level: L1: 0/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;temporal-decision-making&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;lateResponseMs&quot;: 2000
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;cf0062497bd9b154524d298c1b57b57076f6769a&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-07" aria-labelledby="profile-07-title"><h2 id="profile-07-title">Visual Reaction</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-07</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>2 / 5 (40.0%)</strong><span class="breakdown">3 expired</span></td><td data-label="Timing">2788.7 ms<span>n = 2</span></td><td data-label="Evidence"><a href="runs/run-007/report.html">Trial report</a><br><a href="runs/run-007/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-sol: outcomes and full setup</summary><p>3 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T22:16:38.072Z · run e78a81f5-c379-4e74-84d3-e4a4b921a6c0</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;visual-reaction&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;responseWindowsMs&quot;: [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;041bbed249ac98c53b58ed67b6a4ad27fbeca2f8&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-08" aria-labelledby="profile-08-title"><h2 id="profile-08-title">Target Acquisition</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-08</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>5 / 5 (100.0%)</strong><span class="breakdown">No failures</span></td><td data-label="Timing">4306.3 ms<span>n = 5</span></td><td data-label="Evidence"><a href="runs/run-008/report.html">Trial report</a><br><a href="runs/run-008/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-sol: outcomes and full setup</summary><p>No failures</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T22:18:48.693Z · run 66eaab87-63ca-4071-8900-5778975899d6</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 1/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;target-acquisition&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;041bbed249ac98c53b58ed67b6a4ad27fbeca2f8&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-09" aria-labelledby="profile-09-title"><h2 id="profile-09-title">Dynamic Tracking</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-09</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>2 / 5 (40.0%)</strong><span class="breakdown">3 wrong</span></td><td data-label="Timing">5542.3 ms<span>n = 2</span></td><td data-label="Evidence"><a href="runs/run-009/report.html">Trial report</a><br><a href="runs/run-009/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-sol: outcomes and full setup</summary><p>3 wrong</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T22:20:25.354Z · run adc5df83-4a3e-4763-a32c-f64bb9542333</dd></dl><p>By level: L1: 1/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;dynamic-tracking&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;clickWindowMs&quot;: 10000,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;041bbed249ac98c53b58ed67b6a4ad27fbeca2f8&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-10" aria-labelledby="profile-10-title"><h2 id="profile-10-title">Inhibitory Control</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-10</p><table><caption>Median successful go-response latency. Correct no-go and delayed-stop withholding has no click latency; inspect each condition separately.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>5 / 5 (100.0%)</strong><span class="breakdown">go: 1/1 · no-go: 2/2 · delayed-stop: 2/2</span></td><td data-label="Timing">2900.0 ms<span>n = 1</span></td><td data-label="Evidence"><a href="runs/run-010/report.html">Trial report</a><br><a href="runs/run-010/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-sol: outcomes and full setup</summary><p>go: 1/1 · no-go: 2/2 · delayed-stop: 2/2</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T22:21:43.332Z · run ba1da645-a60d-407a-bf06-5c25b947030b</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 1/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;inhibitory-control&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;conditionSampling&quot;: &quot;balanced&quot;,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;responseWindowsMs&quot;: [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;041bbed249ac98c53b58ed67b6a4ad27fbeca2f8&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-11" aria-labelledby="profile-11-title"><h2 id="profile-11-title">Multi-Step Reaction</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-11</p><table><caption>Median latency of successful individual cues, including cues in sequences that later failed. Accuracy counts complete sequences.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>5 / 5 (100.0%)</strong><span class="breakdown">No failures</span></td><td data-label="Timing">2165.3 ms<span>n = 23</span></td><td data-label="Evidence"><a href="runs/run-011/report.html">Trial report</a><br><a href="runs/run-011/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-sol: outcomes and full setup</summary><p>No failures</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T22:23:51.488Z · run 9b39f87e-4a5c-44e2-b478-2a2cdbf4f3b0</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 1/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;multi-step-reaction&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;041bbed249ac98c53b58ed67b6a4ad27fbeca2f8&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-12" aria-labelledby="profile-12-title"><h2 id="profile-12-title">Temporal Decision-Making</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-12</p><table><caption>Median absolute center error across all registered clicks, including early and late failures. Omissions have no timing sample.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median error</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>2 / 5 (40.0%)</strong><span class="breakdown">2 valid · 3 late</span></td><td data-label="Timing">1015.7 ms<span>n = 5</span></td><td data-label="Evidence"><a href="runs/run-012/report.html">Trial report</a><br><a href="runs/run-012/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-sol: outcomes and full setup</summary><p>2 valid · 3 late</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T22:25:48.276Z · run 0cf67edd-015d-4d10-9560-2c1ab3164466</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;temporal-decision-making&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;lateResponseMs&quot;: 2000
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;041bbed249ac98c53b58ed67b6a4ad27fbeca2f8&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-13" aria-labelledby="profile-13-title"><h2 id="profile-13-title">Visual Reaction</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-13</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-astra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>1 / 5 (20.0%)</strong><span class="breakdown">4 expired</span></td><td data-label="Timing">4960.3 ms<span>n = 1</span></td><td data-label="Evidence"><a href="runs/run-013/report.html">Trial report</a><br><a href="runs/run-013/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-astra: outcomes and full setup</summary><p>4 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-11-30T22:42:14.386Z · run 9076b252-27a5-4c1f-9585-9c0c399a2102</dd></dl><p>By level: L1: 1/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;visual-reaction&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;responseWindowsMs&quot;: [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;f6d4f73a7178cd2eea9354029afa1ef4cc918a83&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-14" aria-labelledby="profile-14-title"><h2 id="profile-14-title">Target Acquisition</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-14</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-astra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>5 / 5 (100.0%)</strong><span class="breakdown">No failures</span></td><td data-label="Timing">3925.9 ms<span>n = 5</span></td><td data-label="Evidence"><a href="runs/run-014/report.html">Trial report</a><br><a href="runs/run-014/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-astra: outcomes and full setup</summary><p>No failures</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T00:45:55.267Z · run 9388f7d0-ce80-428c-976a-df1f514bb54f</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 1/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;target-acquisition&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;f6d4f73a7178cd2eea9354029afa1ef4cc918a83&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-15" aria-labelledby="profile-15-title"><h2 id="profile-15-title">Dynamic Tracking</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-15</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-astra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>0 / 5 (0.0%)</strong><span class="breakdown">3 wrong · 2 expired</span></td><td data-label="Timing">Unavailable<span>n = 0</span></td><td data-label="Evidence"><a href="runs/run-015/report.html">Trial report</a><br><a href="runs/run-015/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-astra: outcomes and full setup</summary><p>3 wrong · 2 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T00:49:00.733Z · run 6279b5dd-b790-4732-a848-26b1758a82d1</dd></dl><p>By level: L1: 0/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;dynamic-tracking&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;clickWindowMs&quot;: 10000,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;f6d4f73a7178cd2eea9354029afa1ef4cc918a83&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-16" aria-labelledby="profile-16-title"><h2 id="profile-16-title">Inhibitory Control</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-16</p><table><caption>Median successful go-response latency. Correct no-go and delayed-stop withholding has no click latency; inspect each condition separately.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-astra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>4 / 5 (80.0%)</strong><span class="breakdown">go: 0/1 · no-go: 2/2 · delayed-stop: 2/2</span></td><td data-label="Timing">Unavailable<span>n = 0</span></td><td data-label="Evidence"><a href="runs/run-016/report.html">Trial report</a><br><a href="runs/run-016/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-astra: outcomes and full setup</summary><p>go: 0/1 · no-go: 2/2 · delayed-stop: 2/2</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T00:51:08.234Z · run 6559b874-2945-497a-baf3-2369e97e272b</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 0/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;inhibitory-control&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;conditionSampling&quot;: &quot;balanced&quot;,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;responseWindowsMs&quot;: [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;f6d4f73a7178cd2eea9354029afa1ef4cc918a83&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-17" aria-labelledby="profile-17-title"><h2 id="profile-17-title">Multi-Step Reaction</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-17</p><table><caption>Median latency of successful individual cues, including cues in sequences that later failed. Accuracy counts complete sequences.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-astra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>0 / 5 (0.0%)</strong><span class="breakdown">5 expired</span></td><td data-label="Timing">3388.8 ms<span>n = 2</span></td><td data-label="Evidence"><a href="runs/run-017/report.html">Trial report</a><br><a href="runs/run-017/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-astra: outcomes and full setup</summary><p>5 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T00:53:23.538Z · run 50e6092b-809e-4a2c-92b9-813b8582e721</dd></dl><p>By level: L1: 0/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;multi-step-reaction&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;f6d4f73a7178cd2eea9354029afa1ef4cc918a83&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-18" aria-labelledby="profile-18-title"><h2 id="profile-18-title">Temporal Decision-Making</h2><p class="meta">One recorded baseline · seed reactbench-v1 · profile-18</p><table><caption>Median absolute center error across all registered clicks, including early and late failures. Omissions have no timing sample.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median error</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">Baseline</td><th scope="row" data-label="Setup">gpt-6.2-astra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>2 / 5 (40.0%)</strong><span class="breakdown">2 valid · 3 late</span></td><td data-label="Timing">1390.6 ms<span>n = 5</span></td><td data-label="Evidence"><a href="runs/run-018/report.html">Trial report</a><br><a href="runs/run-018/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.2-astra: outcomes and full setup</summary><p>2 valid · 3 late</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T00:55:34.461Z · run 68e3c90b-838f-43ed-b78e-d02f4b53cfc4</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;temporal-decision-making&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;lateResponseMs&quot;: 2000
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;f6d4f73a7178cd2eea9354029afa1ef4cc918a83&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-19" aria-labelledby="profile-19-title"><h2 id="profile-19-title">Visual Reaction</h2><p class="meta">2 recorded runs · seed reactbench-v1 · profile-19</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">1</td><th scope="row" data-label="Setup">gpt-6.1-terra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>0 / 5 (0.0%)</strong><span class="breakdown">5 expired</span></td><td data-label="Timing">Unavailable<span>n = 0</span></td><td data-label="Evidence"><a href="runs/run-019/report.html">Trial report</a><br><a href="runs/run-019/results.json">Results JSON</a></td></tr><tr><td data-label="Position">1</td><th scope="row" data-label="Setup">gpt-6.1-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>0 / 5 (0.0%)</strong><span class="breakdown">5 expired</span></td><td data-label="Timing">Unavailable<span>n = 0</span></td><td data-label="Evidence"><a href="runs/run-020/report.html">Trial report</a><br><a href="runs/run-020/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.1-terra: outcomes and full setup</summary><p>5 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T21:03:34.567Z · run 4eec2077-892f-4a5b-82e9-b07233a76139</dd></dl><p>By level: L1: 0/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>gpt-6.1-sol: outcomes and full setup</summary><p>5 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T20:50:09.567Z · run 75eaad8a-daf0-4f87-b6e2-f1e0d2db7182</dd></dl><p>By level: L1: 0/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;visual-reaction&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;responseWindowsMs&quot;: [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;5fd85196c21951818dc5da2561fbd1d3c8adeeae&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-20" aria-labelledby="profile-20-title"><h2 id="profile-20-title">Target Acquisition</h2><p class="meta">2 recorded runs · seed reactbench-v1 · profile-20</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">1</td><th scope="row" data-label="Setup">gpt-6.1-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>5 / 5 (100.0%)</strong><span class="breakdown">No failures</span></td><td data-label="Timing">3623.3 ms<span>n = 5</span></td><td data-label="Evidence"><a href="runs/run-021/report.html">Trial report</a><br><a href="runs/run-021/results.json">Results JSON</a></td></tr><tr><td data-label="Position">1</td><th scope="row" data-label="Setup">gpt-6.1-terra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>5 / 5 (100.0%)</strong><span class="breakdown">No failures</span></td><td data-label="Timing">3334.0 ms<span>n = 5</span></td><td data-label="Evidence"><a href="runs/run-022/report.html">Trial report</a><br><a href="runs/run-022/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.1-sol: outcomes and full setup</summary><p>No failures</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T20:52:14.901Z · run 81ce7939-e8b9-42ff-af4a-0dfc25929105</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 1/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>gpt-6.1-terra: outcomes and full setup</summary><p>No failures</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T21:05:30.905Z · run be1a055b-1c82-4004-ad7f-dd5b4ffc0eea</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 1/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;target-acquisition&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;5fd85196c21951818dc5da2561fbd1d3c8adeeae&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-21" aria-labelledby="profile-21-title"><h2 id="profile-21-title">Dynamic Tracking</h2><p class="meta">2 recorded runs · seed reactbench-v1 · profile-21</p><table><caption>Median activation-to-click latency among successful responses. Failed trials remain in the accuracy denominator.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">1</td><th scope="row" data-label="Setup">gpt-6.1-terra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>1 / 5 (20.0%)</strong><span class="breakdown">4 wrong</span></td><td data-label="Timing">3411.6 ms<span>n = 1</span></td><td data-label="Evidence"><a href="runs/run-023/report.html">Trial report</a><br><a href="runs/run-023/results.json">Results JSON</a></td></tr><tr><td data-label="Position">2</td><th scope="row" data-label="Setup">gpt-6.1-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>0 / 5 (0.0%)</strong><span class="breakdown">5 wrong</span></td><td data-label="Timing">Unavailable<span>n = 0</span></td><td data-label="Evidence"><a href="runs/run-024/report.html">Trial report</a><br><a href="runs/run-024/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.1-terra: outcomes and full setup</summary><p>4 wrong</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T21:07:35.955Z · run 7b670e0a-9c8e-4243-81ea-97471917410f</dd></dl><p>By level: L1: 0/1 · L2: 0/1 · L3: 0/1 · L4: 1/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>gpt-6.1-sol: outcomes and full setup</summary><p>5 wrong</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T20:54:27.255Z · run b7aa4b3f-6cf6-4d3a-92c6-957bd1506d20</dd></dl><p>By level: L1: 0/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;dynamic-tracking&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;clickWindowMs&quot;: 10000,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;5fd85196c21951818dc5da2561fbd1d3c8adeeae&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-22" aria-labelledby="profile-22-title"><h2 id="profile-22-title">Inhibitory Control</h2><p class="meta">2 recorded runs · seed reactbench-v1 · profile-22</p><table><caption>Median successful go-response latency. Correct no-go and delayed-stop withholding has no click latency; inspect each condition separately.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">1</td><th scope="row" data-label="Setup">gpt-6.1-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>4 / 5 (80.0%)</strong><span class="breakdown">go: 0/1 · no-go: 2/2 · delayed-stop: 2/2</span></td><td data-label="Timing">Unavailable<span>n = 0</span></td><td data-label="Evidence"><a href="runs/run-025/report.html">Trial report</a><br><a href="runs/run-025/results.json">Results JSON</a></td></tr><tr><td data-label="Position">1</td><th scope="row" data-label="Setup">gpt-6.1-terra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>4 / 5 (80.0%)</strong><span class="breakdown">go: 0/1 · no-go: 2/2 · delayed-stop: 2/2</span></td><td data-label="Timing">Unavailable<span>n = 0</span></td><td data-label="Evidence"><a href="runs/run-026/report.html">Trial report</a><br><a href="runs/run-026/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.1-sol: outcomes and full setup</summary><p>go: 0/1 · no-go: 2/2 · delayed-stop: 2/2</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T20:56:31.560Z · run 16dcc69b-a3b8-4360-8f06-ae6dec447f4a</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 0/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>gpt-6.1-terra: outcomes and full setup</summary><p>go: 0/1 · no-go: 2/2 · delayed-stop: 2/2</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T21:09:34.551Z · run 5b818c34-ead0-449f-b106-1c43d79a83d6</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 0/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;inhibitory-control&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;conditionSampling&quot;: &quot;balanced&quot;,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;responseWindowsMs&quot;: [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;5fd85196c21951818dc5da2561fbd1d3c8adeeae&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-23" aria-labelledby="profile-23-title"><h2 id="profile-23-title">Multi-Step Reaction</h2><p class="meta">2 recorded runs · seed reactbench-v1 · profile-23</p><table><caption>Median latency of successful individual cues, including cues in sequences that later failed. Accuracy counts complete sequences.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median latency</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">1</td><th scope="row" data-label="Setup">gpt-6.1-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>3 / 5 (60.0%)</strong><span class="breakdown">2 expired</span></td><td data-label="Timing">3452.9 ms<span>n = 17</span></td><td data-label="Evidence"><a href="runs/run-027/report.html">Trial report</a><br><a href="runs/run-027/results.json">Results JSON</a></td></tr><tr><td data-label="Position">2</td><th scope="row" data-label="Setup">gpt-6.1-terra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>0 / 5 (0.0%)</strong><span class="breakdown">5 expired</span></td><td data-label="Timing">3931.2 ms<span>n = 2</span></td><td data-label="Evidence"><a href="runs/run-028/report.html">Trial report</a><br><a href="runs/run-028/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.1-sol: outcomes and full setup</summary><p>2 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T20:59:19.000Z · run a7f72767-8ac7-4d69-88fe-e33629422b47</dd></dl><p>By level: L1: 0/1 · L2: 1/1 · L3: 0/1 · L4: 1/1 · L5: 1/1. P95: insufficient samples.</p></details><details><summary>gpt-6.1-terra: outcomes and full setup</summary><p>5 expired</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T21:11:56.320Z · run 1801ad21-cb42-416e-b6d7-d63965958cd1</dd></dl><p>By level: L1: 0/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;multi-step-reaction&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ]
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;5fd85196c21951818dc5da2561fbd1d3c8adeeae&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><section id="profile-24" aria-labelledby="profile-24-title"><h2 id="profile-24-title">Temporal Decision-Making</h2><p class="meta">2 recorded runs · seed reactbench-v1 · profile-24</p><table><caption>Median absolute center error across all registered clicks, including early and late failures. Omissions have no timing sample.</caption><thead><tr><th>Position</th><th>Model / client</th><th>Correct / total</th><th>Median error</th><th>Evidence</th></tr></thead><tbody><tr><td data-label="Position">1</td><th scope="row" data-label="Setup">gpt-6.1-terra<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>3 / 5 (60.0%)</strong><span class="breakdown">3 valid · 2 late</span></td><td data-label="Timing">624.3 ms<span>n = 5</span></td><td data-label="Evidence"><a href="runs/run-029/report.html">Trial report</a><br><a href="runs/run-029/results.json">Results JSON</a></td></tr><tr><td data-label="Position">2</td><th scope="row" data-label="Setup">gpt-6.1-sol<span>Codex CLI 0.172.0</span></th><td data-label="Correct / total"><strong>1 / 5 (20.0%)</strong><span class="breakdown">1 valid · 3 late · 1 omitted</span></td><td data-label="Timing">1910.5 ms<span>n = 4</span></td><td data-label="Evidence"><a href="runs/run-030/report.html">Trial report</a><br><a href="runs/run-030/results.json">Results JSON</a></td></tr></tbody></table><details><summary>gpt-6.1-terra: outcomes and full setup</summary><p>3 valid · 2 late</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T21:13:46.926Z · run 892c9b2f-e1e0-459e-88b3-4896bf63f88a</dd></dl><p>By level: L1: 1/1 · L2: 1/1 · L3: 1/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>gpt-6.1-sol: outcomes and full setup</summary><p>1 valid · 3 late · 1 omitted</p><dl><dt>Agent</dt><dd>Codex CLI</dd><dt>Browser tool</dt><dd>Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)</dd><dt>Context</dt><dd>Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning</dd><dt>Runner</dt><dd>darwin arm64 · Apple M4 Pro</dd><dt>Recorded</dt><dd>2026-12-01T21:01:24.405Z · run fb43fe8b-3235-47e0-8177-40d53c06b8cf</dd></dl><p>By level: L1: 1/1 · L2: 0/1 · L3: 0/1 · L4: 0/1 · L5: 0/1. P95: insufficient samples.</p></details><details><summary>Shared task, source, and display profile</summary><pre>{
+  &quot;config&quot;: {
+    &quot;category&quot;: &quot;temporal-decision-making&quot;,
+    &quot;seed&quot;: &quot;reactbench-v1&quot;,
+    &quot;levels&quot;: [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;trialsPerLevel&quot;: 1,
+    &quot;initialDelayMs&quot;: [
+      1000,
+      4000
+    ],
+    &quot;lateResponseMs&quot;: 2000
+  },
+  &quot;benchmark&quot;: {
+    &quot;schemaVersion&quot;: 2,
+    &quot;name&quot;: &quot;reactbench&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;playwrightVersion&quot;: &quot;1.60.0&quot;,
+    &quot;gitCommit&quot;: &quot;5fd85196c21951818dc5da2561fbd1d3c8adeeae&quot;,
+    &quot;trackedChanges&quot;: false
+  },
+  &quot;browserDisplay&quot;: {
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1280,
+      &quot;height&quot;: 720
+    },
+    &quot;deviceScaleFactor&quot;: 1,
+    &quot;browser&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;,
+    &quot;browserVersion&quot;: null,
+    &quot;headless&quot;: null,
+    &quot;actionInterface&quot;: &quot;external-browser-tools&quot;,
+    &quot;perTrialDisplays&quot;: [
+      {
+        &quot;viewport&quot;: {
+          &quot;width&quot;: 1280,
+          &quot;height&quot;: 720
+        },
+        &quot;deviceScaleFactor&quot;: 1,
+        &quot;userAgent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36&quot;
+      }
+    ]
+  }
+}</pre></details></section><h2>How to read these results</h2><ul><li>Each table ranks individual runs by correct / total within one compatible category profile. Equal accuracy shares a rank; latency never breaks ties. Every supplied run is shown, without selecting a best attempt or pooling repetitions.</li><li>Category, seed, full configuration, source revision, benchmark/Playwright version, access class, and actual browser/display/input profile must match. Different profiles get separate tables.</li><li>Only complete, declared genuine schema-2 visual-agent runs with setup metadata and a clean source revision are eligible. Seeded plans, event grades, and summaries are checked locally; this is evidence consistency, not independent authentication of the participant.</li><li>Scores describe the complete model, client, browser tool, context policy, and runner setup. A single entry is a baseline, not a competitive ranking. Initial samples do not establish reliable model rankings or P95.</li><li>No combined score or overall ranking is calculated. Software reaction timing includes the whole agent loop; internal model-request latency remains unknown unless separately measured.</li></ul><footer>Generated 2026-12-01T21:15:54.032Z. This page works offline and uses no external assets.</footer></main></body></html>

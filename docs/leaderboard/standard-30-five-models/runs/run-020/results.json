@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 2,
+  "status": "complete",
+  "plannedTrials": 5,
+  "runId": "75eaad8a-daf0-4f87-b6e2-f1e0d2db7182",
+  "createdAt": "2026-12-01T20:50:09.567Z",
+  "category": "visual-reaction",
+  "benchmark": {
+    "name": "reactbench",
+    "version": "0.1.0",
+    "playwrightVersion": "1.60.0",
+    "gitCommit": "5fd85196c21951818dc5da2561fbd1d3c8adeeae",
+    "trackedChanges": false
+  },
+  "dataOrigin": "genuine",
+  "comparisonClass": "visual",
+  "agent": {
+    "name": "Codex CLI",
+    "model": "gpt-6.1-sol",
+    "access": "visual",
+    "dataOrigin": "genuine",
+    "tool": "Playwright MCP 0.0.86 (vision; screenshots and coordinate clicks)",
+    "client": "Codex CLI 0.172.0",
+    "contextPolicy": "Fresh ephemeral Codex CLI conversation and isolated Chromium profile per category; one context for all five category trials; pending input settled between trials; xhigh reasoning"
+  },
+  "config": {
+    "category": "visual-reaction",
+    "seed": "reactbench-v1",
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trialsPerLevel": 1,
+    "initialDelayMs": [
+      1000,
+      4000
+    ],
+    "responseWindowsMs": [
+      5000,
+      4000,
+      3000,
+      2000,
+      1000
+    ]
+  },
+  "environment": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "deviceScaleFactor": 1,
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "browserVersion": null,
+    "headless": null,
+    "actionInterface": "external-browser-tools",
+    "nodeVersion": "v20.20.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "cpu": "Apple M4 Pro",
+    "cpuCount": 14,
+    "memoryBytes": 25769803776,
+    "targetRadiusPx": 42,
+    "acquisitionObjectSizePx": 26,
+    "movementSpeedPxPerSecond": null
+  },
+  "trials": [
+    {
+      "id": "visual-reaction-l4-t1",
+      "scenario": {
+        "id": "visual-reaction-l4-t1",
+        "category": "visual-reaction",
+        "seed": "reactbench-v1/visual-reaction/4/1",
+        "level": 4,
+        "repetition": 1,
+        "initialDelayMs": 1857,
+        "responseWindowMs": 2000,
+        "target": {
+          "u": 0.7105247661471368,
+          "v": 0.4533431722782552,
+          "radius": 42
+        }
+      },
+      "outcome": "expired",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "visual-reaction-l4-t1",
+          "type": "prepared",
+          "atMs": 115.79999995231628,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "visual-reaction-l4-t1",
+          "type": "started",
+          "atMs": 11358.599999964237,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 13215.599999964237
+        },
+        {
+          "trialId": "visual-reaction-l4-t1",
+          "type": "activated",
+          "atMs": 13223,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 13215.599999964237,
+          "deadlineAtMs": 15223
+        },
+        {
+          "trialId": "visual-reaction-l4-t1",
+          "type": "expired",
+          "atMs": 15223.899999976158,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 15223
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 11242.800000011921,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158106085.7,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "visual-reaction-l2-t1",
+      "scenario": {
+        "id": "visual-reaction-l2-t1",
+        "category": "visual-reaction",
+        "seed": "reactbench-v1/visual-reaction/2/1",
+        "level": 2,
+        "repetition": 1,
+        "initialDelayMs": 3732,
+        "responseWindowMs": 4000,
+        "target": {
+          "u": 0.6675555895548313,
+          "v": 0.3401314376387745,
+          "radius": 42
+        }
+      },
+      "outcome": "expired",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "visual-reaction-l2-t1",
+          "type": "prepared",
+          "atMs": 29114.399999976158,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "visual-reaction-l2-t1",
+          "type": "started",
+          "atMs": 36195.299999952316,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 39927.299999952316
+        },
+        {
+          "trialId": "visual-reaction-l2-t1",
+          "type": "activated",
+          "atMs": 39939.69999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 39927.299999952316,
+          "deadlineAtMs": 43939.69999998808
+        },
+        {
+          "trialId": "visual-reaction-l2-t1",
+          "type": "expired",
+          "atMs": 43941.299999952316,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 43939.69999998808
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 7080.899999976158,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158106085.7,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "visual-reaction-l3-t1",
+      "scenario": {
+        "id": "visual-reaction-l3-t1",
+        "category": "visual-reaction",
+        "seed": "reactbench-v1/visual-reaction/3/1",
+        "level": 3,
+        "repetition": 1,
+        "initialDelayMs": 3015,
+        "responseWindowMs": 3000,
+        "target": {
+          "u": 0.5694829663727432,
+          "v": 0.5670411362312734,
+          "radius": 42
+        }
+      },
+      "outcome": "expired",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "visual-reaction-l3-t1",
+          "type": "prepared",
+          "atMs": 53590.799999952316,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "visual-reaction-l3-t1",
+          "type": "started",
+          "atMs": 58003,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 61018
+        },
+        {
+          "trialId": "visual-reaction-l3-t1",
+          "type": "activated",
+          "atMs": 61027.59999996424,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 61018,
+          "deadlineAtMs": 64027.59999996424
+        },
+        {
+          "trialId": "visual-reaction-l3-t1",
+          "type": "expired",
+          "atMs": 64028.69999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 64027.59999996424
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 4412.200000047684,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158106085.7,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "visual-reaction-l1-t1",
+      "scenario": {
+        "id": "visual-reaction-l1-t1",
+        "category": "visual-reaction",
+        "seed": "reactbench-v1/visual-reaction/1/1",
+        "level": 1,
+        "repetition": 1,
+        "initialDelayMs": 1080,
+        "responseWindowMs": 5000,
+        "target": {
+          "u": 0.5948111243546009,
+          "v": 0.2304632694926113,
+          "radius": 42
+        }
+      },
+      "outcome": "expired",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "visual-reaction-l1-t1",
+          "type": "prepared",
+          "atMs": 73185.79999995232,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "visual-reaction-l1-t1",
+          "type": "started",
+          "atMs": 77614.09999996424,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 78694.09999996424
+        },
+        {
+          "trialId": "visual-reaction-l1-t1",
+          "type": "activated",
+          "atMs": 78700.69999998808,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 78694.09999996424,
+          "deadlineAtMs": 83700.69999998808
+        },
+        {
+          "trialId": "visual-reaction-l1-t1",
+          "type": "expired",
+          "atMs": 83702.59999996424,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 83700.69999998808
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 4428.300000011921,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158106085.7,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    },
+    {
+      "id": "visual-reaction-l5-t1",
+      "scenario": {
+        "id": "visual-reaction-l5-t1",
+        "category": "visual-reaction",
+        "seed": "reactbench-v1/visual-reaction/5/1",
+        "level": 5,
+        "repetition": 1,
+        "initialDelayMs": 2448,
+        "responseWindowMs": 1000,
+        "target": {
+          "u": 0.7961206525098532,
+          "v": 0.4248561781365424,
+          "radius": 42
+        }
+      },
+      "outcome": "expired",
+      "reactionLatencyMs": null,
+      "events": [
+        {
+          "trialId": "visual-reaction-l5-t1",
+          "type": "prepared",
+          "atMs": 94014.69999998808,
+          "clock": "browser-performance",
+          "phase": "prepared"
+        },
+        {
+          "trialId": "visual-reaction-l5-t1",
+          "type": "started",
+          "atMs": 100018.09999996424,
+          "clock": "browser-performance",
+          "phase": "waiting",
+          "plannedActivationAtMs": 102466.09999996424
+        },
+        {
+          "trialId": "visual-reaction-l5-t1",
+          "type": "activated",
+          "atMs": 102469.59999996424,
+          "clock": "browser-performance",
+          "phase": "active",
+          "plannedActivationAtMs": 102466.09999996424,
+          "deadlineAtMs": 103469.59999996424
+        },
+        {
+          "trialId": "visual-reaction-l5-t1",
+          "type": "expired",
+          "atMs": 103470.59999996424,
+          "clock": "browser-performance",
+          "phase": "active",
+          "deadlineAtMs": 103469.59999996424
+        }
+      ],
+      "actions": [],
+      "display": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "deviceScaleFactor": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+      },
+      "timing": {
+        "preparationMs": 6003.399999976158,
+        "preparationClock": "browser-performance",
+        "reactionLatencyMs": null,
+        "modelProcessingMs": null,
+        "browserTimeOriginMs": 1796158106085.7,
+        "runnerClock": "runner-performance",
+        "reactionClock": "browser-performance",
+        "measurement": "software-activation-to-input-handler"
+      }
+    }
+  ],
+  "summary": {
+    "category": "visual-reaction",
+    "total": 5,
+    "correct": 0,
+    "completionRate": 0,
+    "medianReactionLatencyMs": null,
+    "p95": {
+      "value": null,
+      "status": "insufficient-samples"
+    },
+    "failures": {
+      "premature": 0,
+      "wrong": 0,
+      "expired": 5
+    },
+    "byLevel": [
+      {
+        "level": 1,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 2,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 3,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 4,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      },
+      {
+        "level": 5,
+        "total": 1,
+        "correct": 0,
+        "medianReactionLatencyMs": null,
+        "objectsPerTrial": null
+      }
+    ]
+  }
+}
